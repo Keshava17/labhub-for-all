@@ -1,0 +1,1466 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ImmunoSight</title>
+<meta name="description" content="Antibodies, ELISA and ANA patterns, explained visually.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect x=%222%22 y=%222%22 width=%2296%22 height=%2296%22 rx=%2222%22 fill=%22%23fff%22/%3E%3Cg stroke=%22%232f8f8a%22 stroke-width=%229%22 stroke-linecap=%22round%22 fill=%22none%22%3E%3Cpath d=%22M50 84V52%22/%3E%3Cpath d=%22M50 52L30 30%22/%3E%3Cpath d=%22M50 52L70 30%22/%3E%3C/g%3E%3Cg stroke=%22%23e08a3c%22 stroke-width=%225%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M33 40L24 50%22/%3E%3Cpath d=%22M67 40L76 50%22/%3E%3C/g%3E%3Ccircle cx=%2227%22 cy=%2225%22 r=%227%22 fill=%22%23e0598a%22/%3E%3Ccircle cx=%2273%22 cy=%2225%22 r=%227%22 fill=%22%23e0598a%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap">
+<script>(function(){var t='auto';try{t=JSON.parse(localStorage.getItem('ims.theme'))||'light'}catch(e){}if(t==='dark'||(t==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dk')})();</script>
+<style>
+:root{
+  --bg:#e9ebee; --bg-2:#e5e8eb; --card:#f3f4f6; --card-2:#f0f2f4; --frame-1:#f3f4f6; --frame-2:#f0f2f3;
+  --ink:#1e2934; --ink-2:#334050; --muted:#4a5764; --line:#d2d7dd; --line-2:#c8cfd5; --head:#121a22;
+  --accent:#2a7f7a; --good:#2f8a57; --bad:#b9483a; --mark:#a8701a; --hi:255,255,255; --shc:28,44,60; --bg-glow:#ebeef1;
+  --k-g:#2a7f7a; --k-a:#c0702a; --k-m:#8a4fb0; --k-e:#b8901a; --k-d:#5a6fb8; --k-ag:#c4505f;
+  --el:var(--k-g);
+  --f-display:"Sora","Segoe UI",system-ui,sans-serif; --f-body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif; --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+html.dk{
+  --bg:#1e2934; --bg-2:#18212b; --card:#2d3c4d; --card-2:#344559; --frame-1:#2a3749; --frame-2:#233041;
+  --ink:#e2e8ee; --ink-2:#c2ccd6; --muted:#a0aab6; --line:#46596f; --line-2:#576b81; --head:#f0f4f8;
+  --accent:#5fd3c6; --good:#4fcf8a; --bad:#f07d6c; --mark:#e4a94e; --hi:52,64,78; --shc:0,0,0; --bg-glow:#2a3d52;
+  --k-g:#5fd3c6; --k-a:#f0a670; --k-m:#cf9ff0; --k-e:#e6c25e; --k-d:#94acf0; --k-ag:#f08592;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{background:radial-gradient(1200px 700px at 15% -10%,var(--bg-glow),transparent 60%),var(--bg);background-attachment:fixed;min-height:100%}
+body{margin:0;color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5;min-height:100dvh;
+  padding:0 max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px))}
+.wrap{width:100%;max-width:1680px;margin:0 auto;display:flex;flex-direction:column;min-height:calc(100dvh - 24px)}
+button,input,select{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+[hidden]{display:none!important}
+h2,h3,h4{font-family:var(--f-display);color:var(--head);letter-spacing:-.015em}
+
+/* header */
+header.top{position:sticky;top:max(8px,env(safe-area-inset-top,0px));z-index:15;display:flex;align-items:center;gap:10px 18px;margin:10px 0 14px;padding:9px 12px;border:1px solid var(--line-2);border-radius:18px;
+  background:linear-gradient(180deg,color-mix(in oklab,var(--frame-1) 92%,transparent),color-mix(in oklab,var(--frame-2) 92%,transparent));-webkit-backdrop-filter:blur(12px) saturate(1.2);backdrop-filter:blur(12px) saturate(1.2);
+  box-shadow:inset 0 1px 0 rgba(var(--hi),.7),0 10px 24px -16px rgba(var(--shc),.45),0 0 0 7px var(--bg)}
+.brand{display:flex;align-items:center;gap:10px;border:0;background:none;padding:0;cursor:pointer;flex:0 0 auto}
+.brand img{width:40px;height:40px;transform:rotate(-6deg);filter:drop-shadow(0 3px 5px rgba(var(--shc),.25));transition:transform .4s cubic-bezier(.34,1.5,.5,1)}
+.brand:hover img{transform:rotate(6deg) scale(1.05)}
+.brand h1{margin:0;font-family:var(--f-display);font-weight:700;font-size:clamp(19px,1.8vw,24px);letter-spacing:-.015em;color:var(--head);white-space:nowrap}
+.tabs{display:flex;gap:4px;margin-left:auto;padding:4px;background:var(--card-2);border:1px solid var(--line);border-radius:999px;overflow-x:auto;scrollbar-width:none;min-width:0}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{border:0;background:none;padding:7px 13px;border-radius:999px;cursor:pointer;color:var(--muted);font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;transition:color .2s,background-color .25s}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--card);box-shadow:0 4px 12px -5px rgba(var(--shc),.6)}
+.hbtns{display:flex;gap:8px;flex:0 0 auto}
+.iconbtn{position:relative;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:linear-gradient(180deg,var(--card),var(--card-2));display:grid;place-items:center;cursor:pointer;color:var(--ink);box-shadow:inset 0 1px 0 rgba(var(--hi),.55);padding:0;flex:0 0 auto}
+.iconbtn svg{width:18px;height:18px}
+.iconbtn .pav{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--card);font:800 13px/1 var(--f-display)}
+.iconbtn .tag{position:absolute;top:-3px;right:-3px;min-width:15px;height:15px;padding:0 3px;border-radius:999px;background:var(--ink);color:var(--card);font:700 9px/15px var(--f-mono);text-align:center}
+
+/* generic */
+.card{border:1px solid var(--line-2);border-radius:20px;padding:16px;background:linear-gradient(180deg,var(--frame-1),var(--frame-2));box-shadow:inset 0 1px 0 rgba(var(--hi),.6),0 14px 30px -28px rgba(var(--shc),.6)}
+.eyebrow{font:600 11px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.sh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 2px 8px}
+.sh h3{margin:0;font:700 12px var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:7px 14px;border-radius:999px;border:1px solid var(--line-2);background:var(--card);cursor:pointer;font:700 12px var(--f-body);letter-spacing:.05em;text-transform:uppercase;color:var(--ink);text-decoration:none;white-space:nowrap}
+.btn:hover{background:var(--card-2)}
+.btn.dark{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:default}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:color-mix(in oklab,var(--card) 70%,transparent);font-size:13px;font-weight:600;color:var(--ink-2);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.chip i{width:9px;height:9px;border-radius:50%;background:var(--sw,var(--muted))}
+.seg{display:inline-flex;padding:3px;border-radius:999px;background:var(--card-2);border:1px solid var(--line)}
+.seg button{border:0;background:none;padding:5px 12px;border-radius:999px;cursor:pointer;font-weight:700;font-size:12px;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--card)}
+.pagehead{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 16px;margin:0 2px 12px}
+.pagehead h2{margin:2px 0 0;font-size:clamp(22px,2.2vw,30px);font-weight:800}
+.pagehead p{margin:4px 0 0;color:var(--muted);max-width:70ch}
+.pagehead .tools{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.dt{display:none}
+body.detailed .dt{display:block}
+body.detailed span.dt,body.detailed li.dt{display:revert}
+body.detailed .sm{display:none}
+.note{display:flex;gap:10px;padding:10px 12px;border-radius:14px;border:1px dashed var(--line-2);background:color-mix(in oklab,var(--card) 60%,transparent);font-size:13.5px;color:var(--ink-2)}
+.note b{color:var(--head)}
+dl.facts{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0;font-size:13.5px}
+dl.facts dt{color:var(--muted);font-weight:600}
+dl.facts dd{margin:0;color:var(--ink);font-family:var(--f-mono);font-size:12.8px}
+ul.tight{margin:6px 0 0;padding-left:18px}
+ul.tight li{margin:3px 0}
+.kv{font:600 11px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--el)}
+@keyframes cin{from{opacity:0;transform:translateY(8px)}}
+.view{animation:cin .35s both}
+
+/* home */
+.home{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);gap:14px;align-items:start}
+.hero{position:relative;overflow:hidden;min-height:clamp(380px,62vh,640px);border:1px solid var(--line-2);border-radius:24px;
+  background:radial-gradient(700px 360px at 0% 0%,color-mix(in oklab,var(--k-g) 16%,transparent),transparent 70%),radial-gradient(600px 360px at 100% 100%,color-mix(in oklab,var(--k-m) 14%,transparent),transparent 70%),linear-gradient(180deg,var(--frame-1),var(--frame-2));
+  box-shadow:inset 0 1px 0 rgba(var(--hi),.7),0 18px 40px -28px rgba(var(--shc),.55)}
+.hero .greet{position:absolute;left:clamp(20px,4vw,60px);top:50%;transform:translateY(-50%);z-index:2;max-width:46%}
+.hero .g1{display:flex;align-items:center;gap:10px;color:var(--muted);font-family:var(--f-display);font-weight:600;font-size:clamp(17px,1.7vw,26px)}
+.hero .g1 svg{width:30px;height:30px}
+.hero h2{margin:6px 0 0;font-weight:800;font-size:clamp(36px,5vw,84px);line-height:1.02;letter-spacing:-.035em;overflow-wrap:anywhere}
+.hero .sub{margin:12px 0 0;color:var(--ink-2);font-size:clamp(14px,1.05vw,17px);max-width:40ch}
+.toon{position:absolute;width:var(--w,110px);cursor:pointer;border:0;background:none;padding:0;animation:bob var(--d,5s) ease-in-out infinite;animation-delay:var(--dl,0s);z-index:1}
+.toon svg{width:100%;height:auto;overflow:visible;display:block;transition:transform .35s cubic-bezier(.34,1.6,.5,1)}
+.toon:hover svg{transform:scale(1.1) rotate(-6deg)}
+.toon.talk svg{animation:hop .7s cubic-bezier(.34,1.6,.5,1)}
+.toon .shd{opacity:.9}
+.eyes{transform-box:fill-box;transform-origin:center;animation:blink 4.6s infinite}
+.bubble{position:absolute;z-index:3;max-width:250px;padding:8px 12px;border-radius:14px;background:var(--card);border:1px solid var(--line-2);font-size:13px;font-weight:600;color:var(--head);box-shadow:0 10px 20px -12px rgba(var(--shc),.5);opacity:0;transform:translateY(6px) scale(.96);transition:opacity .25s,transform .3s cubic-bezier(.34,1.6,.5,1);pointer-events:none}
+.bubble.on{opacity:1;transform:none}
+.bubble::after{content:"";position:absolute;bottom:-6px;left:calc(var(--tx,50%) - 6px);width:11px;height:11px;background:var(--card);border-right:1px solid var(--line-2);border-bottom:1px solid var(--line-2);transform:rotate(45deg)}
+.dots span{position:absolute;border-radius:50%;border:2px solid color-mix(in oklab,var(--k-g) 35%,transparent);animation:bob 7s ease-in-out infinite}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -10px}}
+@keyframes hop{0%{transform:none}35%{transform:translateY(-14px) scale(1.06,.94)}60%{transform:translateY(0) scale(.96,1.05)}100%{transform:none}}
+@keyframes blink{0%,91%,100%{transform:scaleY(1)}94%{transform:scaleY(.1)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hside{display:flex;flex-direction:column;gap:10px}
+.mini{position:relative;display:flex;gap:12px;align-items:center;cursor:pointer;text-align:left;width:100%;color:var(--ink)}
+.mini .thumb{width:76px;height:76px;flex:0 0 auto;border-radius:16px;overflow:hidden;background:#05090a;display:grid;place-items:center}
+.mini .thumb.lt{background:var(--card-2)}
+.mini .thumb svg{width:100%;height:100%}
+.mini h4{margin:2px 0 2px;font-size:17px}
+.mini p{margin:0;font-size:13px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mini .go{position:absolute;right:12px;top:12px;color:var(--muted);font-weight:700}
+.qq h4{margin:0 0 6px;font-size:15px}
+.qq .qopts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.qq .qopts button{border:1px solid var(--line-2);background:var(--card);border-radius:10px;padding:7px 9px;text-align:left;font-size:13px;font-weight:600;cursor:pointer}
+.qq .qopts button.ok{background:color-mix(in oklab,var(--good) 22%,var(--card));border-color:var(--good)}
+.qq .qopts button.no{background:color-mix(in oklab,var(--bad) 18%,var(--card));border-color:var(--bad)}
+.qq .qx{margin-top:8px;font-size:13px;color:var(--ink-2)}
+.explore{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+.go-card{position:relative;display:flex;flex-direction:column;gap:3px;text-align:left;border:1px solid var(--line-2);border-radius:16px;padding:13px 14px;cursor:pointer;color:var(--ink);background:linear-gradient(180deg,var(--frame-1),var(--frame-2));box-shadow:inset 0 1px 0 rgba(var(--hi),.6);transition:transform .18s cubic-bezier(.34,1.5,.5,1)}
+.go-card:hover{transform:translateY(-3px)}
+.go-card .ic{font-size:22px;line-height:1}
+.go-card b{font-family:var(--f-display);font-size:16px;color:var(--head)}
+.go-card small{color:var(--muted);font-size:12.5px}
+.go-card .ch{position:absolute;right:12px;top:10px;color:var(--muted);font-weight:800}
+
+/* antibodies */
+.ab{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px;align-items:start}
+.abstage{position:relative;min-height:420px;display:grid;place-items:center}
+.abstage svg{width:min(100%,560px);height:auto;max-height:62vh}
+.part{cursor:pointer;transition:opacity .2s,filter .2s}
+.ab-dim .part{opacity:.28}
+.ab-dim .part.hl{opacity:1;filter:drop-shadow(0 0 6px rgba(255,255,255,.6))}
+.partlist{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.classes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.cls{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px 8px;border-radius:16px;border:1px solid var(--line-2);background:linear-gradient(180deg,var(--frame-1),var(--frame-2));cursor:pointer;color:var(--ink)}
+.cls svg{width:64px;height:64px}
+.cls b{font-family:var(--f-display);font-size:16px;color:var(--head)}
+.cls small{font:500 11px var(--f-mono);color:var(--muted)}
+.cls[aria-pressed="true"]{border-color:var(--el);box-shadow:0 0 0 2px color-mix(in oklab,var(--el) 40%,transparent),inset 0 1px 0 rgba(var(--hi),.6)}
+.clsview{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:16px;align-items:start}
+.clsart{display:grid;place-items:center;min-height:300px;border-radius:18px;background:radial-gradient(circle at 50% 45%,color-mix(in oklab,var(--el) 14%,transparent),transparent 65%)}
+.clsart svg{width:min(100%,320px);height:auto}
+.bars{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.bars .r{display:grid;grid-template-columns:44px 1fr 56px;align-items:center;gap:8px;font:600 12px var(--f-mono)}
+.bars .t{height:10px;border-radius:999px;background:var(--line);overflow:hidden}
+.bars .t i{display:block;height:100%;border-radius:inherit}
+table.cmp{width:100%;border-collapse:collapse;font-size:13px}
+table.cmp th,table.cmp td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.cmp th{font:600 11px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+table.cmp td:first-child{font-weight:800;font-family:var(--f-display)}
+.tblwrap{overflow-x:auto}
+.resp svg{width:100%;height:auto}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--ink-2)}
+.legend i{display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}
+
+/* elisa */
+.el{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px;align-items:start}
+.wellbox{position:relative;border-radius:20px;overflow:hidden;background:linear-gradient(180deg,color-mix(in oklab,var(--card) 70%,#fff 0%),var(--card-2));border:1px solid var(--line-2)}
+.wellbox svg{display:block;width:100%;height:min(58vh,540px)}
+.mol{transition:opacity .45s,transform .6s cubic-bezier(.34,1.3,.5,1)}
+.mol.off{opacity:0;transform:translateY(-40px)}
+.liquid{transition:fill .8s,opacity .6s}
+.steps{display:flex;flex-direction:column;gap:6px;margin:10px 0}
+.steps button{display:flex;gap:10px;align-items:center;text-align:left;border:1px solid var(--line);background:color-mix(in oklab,var(--card) 60%,transparent);border-radius:12px;padding:7px 10px;cursor:pointer;font-size:13.5px;color:var(--ink-2)}
+.steps button .n{width:24px;height:24px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;background:var(--card-2);border:1px solid var(--line-2);font:700 12px var(--f-mono)}
+.steps button.done .n{background:var(--el);border-color:var(--el);color:#fff}
+.steps button.cur{border-color:var(--el);background:color-mix(in oklab,var(--el) 12%,var(--card));color:var(--head);font-weight:700}
+.stepnow h3{margin:2px 0 4px;font-size:20px}
+.stepnow p{margin:0;color:var(--ink-2)}
+.ctrls{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.reader{display:flex;align-items:center;gap:14px;margin-top:12px;padding:12px;border-radius:14px;border:1px solid var(--line-2);background:var(--card)}
+.reader .od{font:700 28px var(--f-mono);color:var(--head)}
+.reader .verdict{font-weight:800;font-family:var(--f-display)}
+.plate{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;padding:10px;border-radius:14px;background:var(--card-2);border:1px solid var(--line)}
+.plate i{aspect-ratio:1;border-radius:50%;border:1px solid var(--line-2);background:#f3f6f8}
+
+/* ana */
+.ana{display:grid;grid-template-columns:260px minmax(0,1.3fr) minmax(0,1fr);gap:14px;align-items:start}
+.plist{display:flex;flex-direction:column;gap:6px;max-height:calc(100dvh - 210px);overflow:auto;padding-right:2px}
+.pitem{display:flex;gap:10px;align-items:center;text-align:left;border:1px solid var(--line);background:color-mix(in oklab,var(--card) 60%,transparent);border-radius:14px;padding:6px;cursor:pointer;color:var(--ink)}
+.pitem .th{width:46px;height:46px;flex:0 0 auto;border-radius:10px;overflow:hidden;background:#05090a}
+.pitem .th svg{width:100%;height:100%}
+.pitem b{display:block;font-size:13.5px;color:var(--head)}
+.pitem small{font:500 11px var(--f-mono);color:var(--muted)}
+.pitem[aria-pressed="true"]{border-color:var(--k-g);background:color-mix(in oklab,var(--k-g) 12%,var(--card))}
+.scope{position:relative;border-radius:22px;overflow:hidden;background:#030607;border:1px solid var(--line-2);box-shadow:inset 0 0 60px rgba(0,0,0,.8)}
+.scope svg{display:block;width:100%;height:min(64vh,600px)}
+.caseview .scope svg,.qimg svg{height:auto}
+.scope .lab{position:absolute;left:14px;bottom:12px;font:600 11px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:#7fe0a0;opacity:.85}
+.scope .tit{position:absolute;right:14px;top:12px;font:600 12px var(--f-mono);color:#7fe0a0;padding:3px 9px;border:1px solid rgba(127,224,160,.4);border-radius:999px}
+.titre{display:flex;gap:4px;margin-top:10px}
+.titre button{flex:1;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:6px 2px;font:600 12px var(--f-mono);cursor:pointer}
+.titre button[aria-pressed="true"]{background:var(--ink);color:var(--card)}
+
+/* cases & quiz */
+.cfilt{display:flex;flex-wrap:wrap;gap:6px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px}
+.ccard{position:relative;display:flex;flex-direction:column;gap:4px;text-align:left;border:1px solid var(--line-2);border-radius:18px;padding:14px;cursor:pointer;color:var(--ink);background:linear-gradient(180deg,var(--frame-1),var(--frame-2));transition:transform .18s}
+.ccard:hover{transform:translateY(-3px)}
+.ccard b{font-family:var(--f-display);font-size:16px;color:var(--head)}
+.ccard p{margin:0;font-size:13px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ccard .done{position:absolute;right:12px;top:12px;font:700 11px var(--f-mono);color:var(--good)}
+.caseview{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:14px;align-items:start}
+.qopts2{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.qopts2 button{border:1px solid var(--line-2);background:var(--card);border-radius:12px;padding:10px 12px;text-align:left;font-size:14px;font-weight:600;cursor:pointer}
+.qopts2 button.ok{background:color-mix(in oklab,var(--good) 22%,var(--card));border-color:var(--good)}
+.qopts2 button.no{background:color-mix(in oklab,var(--bad) 18%,var(--card));border-color:var(--bad)}
+.expl{margin-top:10px;padding:12px;border-radius:14px;background:var(--card);border:1px solid var(--line-2);font-size:14px}
+.progress{display:flex;gap:4px;margin:8px 0}
+.progress i{flex:1;height:5px;border-radius:999px;background:var(--line)}
+.progress i.on{background:var(--el)}
+.quiz{max-width:980px;margin:0 auto;width:100%}
+.qhead{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.score{display:flex;gap:18px;margin-left:auto;text-align:center}
+.score b{display:block;font:800 24px var(--f-display);color:var(--head)}
+.score small{font:600 10px var(--f-mono);letter-spacing:.1em;color:var(--muted)}
+.qbody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:18px;align-items:center;margin-top:12px}
+.qbody.noimg{grid-template-columns:minmax(0,1fr)}
+.qimg{border-radius:20px;overflow:hidden;background:#030607;border:1px solid var(--line-2)}
+.qimg.lt{background:var(--card-2)}
+.qimg svg{display:block;width:100%;height:auto}
+.qq2 h3{margin:4px 0 0;font-size:clamp(18px,1.7vw,24px)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.grid2 button{border:1px solid var(--line-2);background:var(--card);border-radius:12px;padding:12px;font-size:14px;font-weight:700;cursor:pointer;text-align:center}
+.grid2 button.ok{background:color-mix(in oklab,var(--good) 22%,var(--card));border-color:var(--good)}
+.grid2 button.no{background:color-mix(in oklab,var(--bad) 18%,var(--card));border-color:var(--bad)}
+
+/* footer */
+footer.foot{margin-top:auto;padding-top:18px}
+.march{position:relative;height:58px;overflow:hidden;border:1px solid var(--line-2);border-bottom:0;border-radius:16px 16px 0 0;background:linear-gradient(180deg,color-mix(in oklab,var(--k-g) 10%,var(--frame-1)),var(--frame-2))}
+.march::before,.march::after{content:"";position:absolute;left:0;right:0;border-top:2px dashed color-mix(in oklab,var(--k-g) 40%,transparent)}
+.march::before{top:6px}.march::after{bottom:6px}
+.march .tr{position:absolute;top:10px;display:flex;gap:110px;white-space:nowrap;animation:marq 80s linear infinite}
+.march .tr svg{width:38px;height:38px}
+@keyframes marq{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+.fbar{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:2px 13px;border:1px solid var(--line-2);border-radius:0 0 16px 16px;background:linear-gradient(180deg,var(--frame-1),var(--frame-2));font-size:11px;line-height:1.25;color:var(--muted)}
+.fbar img{width:22px;height:22px}
+.fbar b{color:var(--head);font-family:var(--f-display)}
+.fbar .r{margin-left:auto}
+
+/* modal + toast */
+.modal{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:16px;background:rgba(var(--shc),.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.mcard{width:min(460px,100%);padding:22px;border-radius:20px;border:1px solid var(--line-2);background:linear-gradient(180deg,var(--card),var(--card-2));box-shadow:0 30px 60px -30px rgba(0,0,0,.5)}
+.mcard h2{margin:0 0 4px;font-size:22px}
+.mcard p{margin:0 0 12px;color:var(--muted);font-size:14px}
+.mcard label{display:block;font-size:13px;font-weight:700;color:var(--ink-2);margin:10px 0 5px}
+.mcard input{width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--line-2);background:var(--card-2);font:500 15px var(--f-body)}
+.mrow{display:flex;gap:8px;margin-top:16px}
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);opacity:0;padding:10px 16px;border-radius:999px;background:var(--ink);color:var(--card);font-weight:700;font-size:14px;transition:.3s;z-index:99;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* responsive */
+@media (max-width:1180px){
+  .ana{grid-template-columns:220px minmax(0,1fr)}
+  .ana .acol{grid-column:1/-1}
+}
+@media (max-width:980px){
+  .home,.ab,.el,.caseview,.clsview{grid-template-columns:minmax(0,1fr)}
+  .explore{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero .greet{max-width:70%;top:auto;bottom:24px;transform:none}
+  .ana{grid-template-columns:minmax(0,1fr)}
+  .plist{flex-direction:row;overflow-x:auto;max-height:none;padding-bottom:4px}
+  .pitem{flex:0 0 auto}
+  .pitem div{display:none}
+  .qbody{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:760px){
+  header.top{flex-wrap:wrap}
+  .tabs{order:3;flex:1 1 100%;margin-left:0}
+  .hbtns{margin-left:auto}
+  .classes{grid-template-columns:repeat(5,minmax(64px,1fr));overflow-x:auto}
+  .cls svg{width:48px;height:48px}
+  .hero{min-height:560px}
+  .hero .toon{left:calc((var(--tx) - 36) * 1.5%)!important;top:calc(var(--ty) * .52%)!important;--w:clamp(52px,17vw,84px)!important}
+  .scope svg{height:auto}
+  .abstage{min-height:0}
+  .wellbox svg{height:auto}
+  .hero .greet{max-width:none;right:20px}
+  .fbar .r{margin-left:0}
+}
+@media (max-width:520px){
+  .grid2,.qq .qopts{grid-template-columns:1fr}
+  .explore{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.ccard .cth{position:absolute;right:10px;bottom:10px;width:54px;height:54px;border-radius:12px;overflow:hidden;opacity:.95}
+.ccard .cth.dk2{background:#030607}
+.ccard .cth svg{width:100%;height:100%}
+.ccard p{padding-right:56px}
+.qtoon{display:grid;place-items:center;padding:10px}
+.qtoon svg{width:min(220px,60%);height:auto;animation:bob 4s ease-in-out infinite}
+
+.lvlseg button{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;font-weight:600;font-size:13px}
+.lvlseg button svg{width:15px;height:15px}
+.lvlseg button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(var(--shc),.18)}
+.fbar b{font-size:11.5px}
+
+@media (min-width:981px){
+  .home{align-items:stretch}
+  .home>div{display:flex;flex-direction:column}
+  .home .hero{flex:1;min-height:clamp(400px,calc(100dvh - 234px),900px)}
+}
+
+/* 3D viewer (MicroSight style) */
+.v3{position:fixed;inset:0;z-index:80;background:radial-gradient(120% 90% at 50% 38%,#2b3d52 0%,#172230 48%,#0b1118 100%);color:#e6edf3;animation:fadeIn .3s ease-out;overflow:hidden}
+.v3.fluo{background:radial-gradient(120% 90% at 50% 40%,#0f241a 0%,#07120d 50%,#020605 100%)}
+.v3.fluo .v3stars{opacity:.25}
+@keyframes fadeIn{from{opacity:0}}
+@keyframes popIn{from{opacity:0;transform:scale(.92)}}
+.v3stars{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.v3stage{position:absolute;inset:0}
+.v3stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;animation:popIn .55s cubic-bezier(.2,1.2,.4,1)}
+.v3stage canvas:active{cursor:grabbing}
+.l3lay{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.l3{position:absolute;left:0;top:0;transition:opacity .3s;display:flex;align-items:center;gap:6px;will-change:transform}
+.l3 i{width:7px;height:7px;border-radius:50%;background:#dfe7f0;box-shadow:0 0 0 2px rgba(10,16,22,.6);flex:none;margin-left:-3.5px}
+.l3 span{color:#d9e2ec;font:600 12.5px var(--f-body);white-space:nowrap;text-shadow:0 1px 3px rgba(0,0,0,.85),0 0 10px rgba(0,0,0,.6)}
+.l3.inner span{color:#cbb9ff}.l3.inner i{background:#b59cff}
+.l3.lft{flex-direction:row-reverse}.l3.lft i{margin-left:0;margin-right:-3.5px}
+.v3x{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:calc(16px + env(safe-area-inset-right,0px));width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(230,236,242,.92);color:#1a232c;font-size:18px;display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer}
+.v3title{position:absolute;left:calc(18px + env(safe-area-inset-left,0px));top:calc(16px + env(safe-area-inset-top,0px));display:flex;gap:12px;align-items:flex-start;max-width:min(560px,calc(100% - 90px));pointer-events:none}
+.v3title i{width:13px;height:13px;border-radius:3px;background:var(--el);margin-top:8px;flex:none}
+.v3title h2{margin:0;font:800 clamp(17px,2vw,22px)/1.2 var(--f-display);letter-spacing:.2em;text-transform:uppercase;color:#f3f7fb}
+.v3title div div{font:500 11.5px var(--f-mono);color:#a4b2c0;margin-top:5px}
+.v3hint{position:absolute;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);font:500 12px var(--f-body);color:#7f8e9d;white-space:nowrap}
+.v3bar{position:absolute;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;align-items:center;gap:clamp(8px,5vw,110px);padding:8px;border:1px solid rgba(255,255,255,.16);border-radius:16px;background:rgba(14,20,28,.55);backdrop-filter:blur(8px);max-width:calc(100% - 24px)}
+.v3nav{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#e6edf3;font-size:20px;line-height:1;flex:none;display:grid;place-items:center;cursor:pointer}
+.v3nav:hover{background:rgba(255,255,255,.14)}
+.v3seg{display:flex;gap:4px;border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:4px;flex-wrap:nowrap;justify-content:center;overflow-x:auto;scrollbar-width:none}
+.v3seg button{border:0;background:none;color:#b8c4d0;border-radius:999px;padding:7px 13px;font:700 12px var(--f-body);letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;cursor:pointer}
+.v3seg button:hover{color:#fff}
+.v3seg button[aria-pressed="true"]{background:#eef3f7;color:#141c24}
+@media (max-width:640px){
+  .v3x{top:calc(10px + env(safe-area-inset-top,0px));right:12px;width:38px;height:38px;font-size:16px}
+  .v3title{top:calc(10px + env(safe-area-inset-top,0px));left:14px;gap:9px}
+  .v3title h2{font-size:15px;letter-spacing:.14em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .v3title>div{min-width:0}.v3title div div{font-size:10.5px}
+  .v3bar{gap:6px;padding:4px;border-radius:14px}
+  .v3nav{width:32px;height:32px;font-size:16px}
+  .v3seg{gap:2px;padding:3px}.v3seg button{padding:5px 9px;font-size:10.5px}
+  .v3hint{bottom:calc(56px + env(safe-area-inset-bottom,0px));font-size:11px}
+}
+.b3d{position:absolute;right:12px;top:12px;z-index:2;display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;border:1px solid var(--line-2);background:var(--ink);color:var(--card);font:700 12px var(--f-body);letter-spacing:.05em;text-transform:uppercase;cursor:pointer;box-shadow:0 8px 18px -10px rgba(var(--shc),.7);transition:transform .2s}
+.b3d:hover{transform:translateY(-2px)}
+.b3d svg{width:16px;height:16px}
+.scope .b3d{background:rgba(127,224,160,.16);color:#bff5cf;border-color:rgba(127,224,160,.45);top:auto;bottom:12px}
+.clsart{position:relative}
+/* ANA report bar */
+.repbar{margin-top:12px;border:1px solid var(--line-2);border-radius:18px;background:linear-gradient(180deg,var(--frame-1),var(--frame-2));overflow:hidden}
+.repbar .rh{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.repbar .rh b{font-family:var(--f-display);color:var(--head)}
+.repbar .rh .sp{flex:1}
+.repbar pre{margin:0;padding:12px 14px;font:500 12px/1.55 var(--f-mono);color:var(--ink);white-space:pre-wrap;max-height:300px;overflow:auto}
+
+.pic3d{cursor:zoom-in;position:relative}
+.pic3d:hover svg{filter:brightness(1.04)}
+.tap3d{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:3;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--ink);color:var(--card);font:700 12.5px var(--f-body);white-space:nowrap;pointer-events:none;box-shadow:0 10px 22px -10px rgba(var(--shc),.7);animation:tapPulse 2.2s ease-in-out infinite}
+.tap3d svg{width:18px;height:18px;animation:tapHand 1.1s ease-in-out infinite}
+.scope .tap3d{background:rgba(127,224,160,.18);color:#c8f7d6;border:1px solid rgba(127,224,160,.5)}
+.caseview .scope .tap3d{bottom:40px}
+@keyframes tapPulse{0%,100%{box-shadow:0 0 0 0 rgba(95,211,198,.45),0 10px 22px -10px rgba(var(--shc),.7)}50%{box-shadow:0 0 0 8px rgba(95,211,198,0),0 10px 22px -10px rgba(var(--shc),.7)}}
+@keyframes tapHand{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+/* full-width report bar */
+.repwide{display:flex;align-items:stretch;gap:18px;margin-top:14px;padding:16px 18px;border:1px solid var(--line-2);border-radius:20px;background:linear-gradient(180deg,var(--frame-1),var(--frame-2));box-shadow:inset 0 1px 0 rgba(var(--hi),.6)}
+.repwide .ri{flex:0 0 auto;width:86px;border-radius:16px;display:grid;place-items:center;background:color-mix(in oklab,var(--k-g) 16%,var(--card));color:var(--k-g)}
+.repwide .ri svg{width:52px;height:52px}
+.repwide .rbody{flex:1;min-width:0}
+.repwide .rt{display:flex;align-items:baseline;gap:10px;margin-bottom:6px}
+.repwide .rt b{font:800 20px var(--f-display);color:var(--head)}
+.repwide .rt .sp{flex:1}
+.rcols{display:grid;grid-template-columns:1fr 1fr;gap:0 34px}
+.rcols pre+pre{border-left:1px dashed var(--line-2);padding-left:34px}
+.repwide pre{margin:0;font:500 12.5px/1.6 var(--f-mono);color:var(--ink);white-space:pre-wrap}
+.rcopy{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:999px;border:1px solid var(--line-2);background:var(--card);color:var(--ink);font:700 12px var(--f-body);letter-spacing:.05em;text-transform:uppercase;cursor:pointer;align-self:center}
+.rcopy:hover{background:var(--card-2)}
+.rcopy svg{width:16px;height:16px;color:var(--k-g)}
+@media (max-width:760px){.repwide{flex-direction:column}.repwide .ri{display:none}.rcols{grid-template-columns:1fr}.rcols pre+pre{border-left:0;padding-left:0;margin-top:10px}}
+
+.v3hint{transition:opacity .45s}.v3hint.gone{opacity:0}
+
+.rfoot{display:flex;justify-content:flex-end;margin-top:10px}
+
+/* class picture border (The five classes) */
+.clsart{border:2px solid color-mix(in oklab,var(--el) 55%,var(--line-2));box-shadow:inset 0 0 0 6px color-mix(in oklab,var(--el) 8%,transparent),0 12px 26px -20px rgba(var(--shc),.6)}
+/* did you know: several facts filling the column */
+.dyk{display:flex;flex-direction:column;justify-content:space-around;gap:0;padding:6px 14px}
+.dk1{display:flex;align-items:center;gap:10px;padding:6px 0;font-size:13px;color:var(--ink-2);line-height:1.45}
+.dk1+.dk1{border-top:1px dashed var(--line-2)}
+.dkt{flex:0 0 auto;width:32px;height:32px}
+.dkt svg{width:100%;height:100%}
+@media (min-width:981px){.home>.hside{height:0;min-height:100%}.hside>.dyk{flex:1;min-height:0;overflow:hidden}}
+
+.clsart .tap3d{bottom:auto;top:12px}
+
+/* single-line pop-ups that point at the speaker */
+.bubble{white-space:nowrap;max-width:none}
+.bubble.down::after{bottom:auto;top:-6px;transform:rotate(225deg)}
+.bubble.left::after{bottom:auto;left:auto;right:-6px;top:calc(var(--ty,50%) - 6px);transform:rotate(-45deg)}
+.bubble.right::after{bottom:auto;left:-6px;top:calc(var(--ty,50%) - 6px);transform:rotate(135deg)}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <button class="brand" type="button" data-go="home" aria-label="ImmunoSight home"><img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect x=%222%22 y=%222%22 width=%2296%22 height=%2296%22 rx=%2222%22 fill=%22%23fff%22/%3E%3Cg stroke=%22%232f8f8a%22 stroke-width=%229%22 stroke-linecap=%22round%22 fill=%22none%22%3E%3Cpath d=%22M50 84V52%22/%3E%3Cpath d=%22M50 52L30 30%22/%3E%3Cpath d=%22M50 52L70 30%22/%3E%3C/g%3E%3Cg stroke=%22%23e08a3c%22 stroke-width=%225%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M33 40L24 50%22/%3E%3Cpath d=%22M67 40L76 50%22/%3E%3C/g%3E%3Ccircle cx=%2227%22 cy=%2225%22 r=%227%22 fill=%22%23e0598a%22/%3E%3Ccircle cx=%2273%22 cy=%2225%22 r=%227%22 fill=%22%23e0598a%22/%3E%3C/svg%3E" alt=""><h1>ImmunoSight</h1></button>
+    <nav class="tabs" role="tablist" aria-label="Sections">
+      <button role="tab" data-go="home" aria-selected="true">Home</button>
+      <button role="tab" data-go="ab" aria-selected="false">Antibodies</button>
+      <button role="tab" data-go="elisa" aria-selected="false">ELISA lab</button>
+      <button role="tab" data-go="ana" aria-selected="false">ANA patterns</button>
+      <button role="tab" data-go="cases" aria-selected="false">Cases</button>
+      <button role="tab" data-go="quiz" aria-selected="false">Quiz</button>
+    </nav>
+    <div class="hbtns">
+      <button class="iconbtn" id="nameBtn" type="button" title="Your name" aria-label="Your name"></button>
+      <button class="iconbtn" id="themeBtn" type="button" title="Theme" aria-label="Theme"><span class="tag" id="themeTag">A</span><svg id="themeIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="view" id="v-home" data-view="home"></section>
+    <section class="view" id="v-ab" data-view="ab" hidden></section>
+    <section class="view" id="v-elisa" data-view="elisa" hidden></section>
+    <section class="view" id="v-ana" data-view="ana" hidden></section>
+    <section class="view" id="v-cases" data-view="cases" hidden></section>
+    <section class="view" id="v-quiz" data-view="quiz" hidden></section>
+  </main>
+
+  <footer class="foot">
+    <div class="march" aria-hidden="true"><div class="tr" id="march"></div></div>
+    <div class="fbar"><img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect x=%222%22 y=%222%22 width=%2296%22 height=%2296%22 rx=%2222%22 fill=%22%23fff%22/%3E%3Cg stroke=%22%232f8f8a%22 stroke-width=%229%22 stroke-linecap=%22round%22 fill=%22none%22%3E%3Cpath d=%22M50 84V52%22/%3E%3Cpath d=%22M50 52L30 30%22/%3E%3Cpath d=%22M50 52L70 30%22/%3E%3C/g%3E%3Cg stroke=%22%23e08a3c%22 stroke-width=%225%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M33 40L24 50%22/%3E%3Cpath d=%22M67 40L76 50%22/%3E%3C/g%3E%3Ccircle cx=%2227%22 cy=%2225%22 r=%227%22 fill=%22%23e0598a%22/%3E%3Ccircle cx=%2273%22 cy=%2225%22 r=%227%22 fill=%22%23e0598a%22/%3E%3C/svg%3E" alt=""><div><b>ImmunoSight</b><br>Immunology, one antibody at a time</div></div>
+  </footer>
+</div>
+
+<div class="modal" id="nameDlg" hidden role="dialog" aria-modal="true" aria-labelledby="nmT">
+  <form class="mcard" id="nameForm">
+    <h2 id="nmT">Who is using ImmunoSight?</h2>
+    <p>Your name stays on this device and is shared with your other lab apps.</p>
+    <label for="nmF">First name</label><input id="nmF" autocomplete="given-name">
+    <label for="nmL">Last name</label><input id="nmL" autocomplete="family-name">
+    <div class="mrow"><button class="btn dark" type="submit">Continue</button><button class="btn" type="button" id="nmSkip">Skip</button></div>
+  </form>
+</div>
+<div class="v3" id="v3" hidden role="dialog" aria-modal="true" aria-labelledby="v3t">
+ <canvas class="v3stars" id="v3stars" aria-hidden="true"></canvas>
+ <div class="v3stage"><canvas id="v3c" aria-label="3D model, drag to rotate"></canvas><div class="l3lay" id="v3l"></div></div>
+ <button class="v3x" type="button" id="v3close" aria-label="Close 3D view">✕</button>
+ <div class="v3title"><i id="v3sw"></i><div><h2 id="v3t"></h2><div id="v3s"></div></div></div>
+ <div class="v3hint" id="v3hint">Drag to turn · scroll or pinch to zoom · ← → to switch</div>
+ <div class="v3bar"><button class="v3nav" type="button" data-v3="prev" aria-label="Previous">‹</button><div class="v3seg" role="group" aria-label="3D controls"><button type="button" data-v3="spin" aria-pressed="true">Rotate</button><button type="button" data-v3="cut" aria-pressed="false">Cut open</button><button type="button" data-v3="lab" aria-pressed="true">Labels</button><button type="button" data-v3="motion" aria-pressed="true">Motion</button><button type="button" data-v3="reset">Reset</button></div><button class="v3nav" type="button" data-v3="next" aria-label="Next">›</button></div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+/* ===================== data ===================== */
+const IG=[
+ {id:'g',name:'IgG',k:'--k-g',heavy:'γ (gamma)',form:'Monomer',pct:75,pctTxt:'~75%',mw:'~150 kDa',half:'~21 days',range:'7–16 g/L',
+  placenta:'Yes, the only class (via FcRn)',comp:'Yes, classical pathway (IgG3 > IgG1 > IgG2; IgG4 does not)',
+  simple:'The main antibody in blood. It arrives later in an infection, lasts a long time, and protects a baby before birth by crossing the placenta.',
+  roles:['Main antibody of the secondary (memory) response','Opsonises microbes so phagocytes can eat them','Neutralises toxins and viruses','Triggers ADCC by NK cells','Crosses the placenta to protect the newborn'],
+  detail:['Four subclasses: IgG1 (most abundant), IgG2 (responds to polysaccharide antigens), IgG3 (strongest complement activator, shortest half-life ~7 days), IgG4 (does not fix complement; raised in IgG4-related disease).','FcRn recycling explains the long half-life and placental transfer.','Hinge region is flexible; papain cleaves above the hinge into 2 Fab + Fc, pepsin below the hinge into F(ab′)₂.'],
+  high:['Chronic infections and chronic liver disease (polyclonal)','Autoimmune disease such as SLE','IgG myeloma (the commonest myeloma type), seen as a monoclonal band'],
+  low:['Common variable immunodeficiency (CVID)','X-linked agammaglobulinaemia (Bruton)','Losses: nephrotic syndrome, protein-losing enteropathy'],
+  line:'I’m the only one who can cross the placenta!'},
+ {id:'a',name:'IgA',k:'--k-a',heavy:'α (alpha)',form:'Monomer in serum; dimer in secretions',pct:15,pctTxt:'~15%',mw:'~160 kDa (sIgA ~385 kDa)',half:'~6 days',range:'0.7–4.0 g/L',
+  placenta:'No',comp:'Not by the classical pathway',
+  simple:'The guard of your mucous membranes. It is found in saliva, tears, gut, airways and breast milk, where it stops microbes from sticking.',
+  roles:['Main antibody of mucosal surfaces','Blocks microbes and toxins from attaching to the lining','Passes to the baby in breast milk and colostrum'],
+  detail:['Secretory IgA is a dimer joined by a J chain and wrapped in a secretory component, which protects it from gut enzymes.','Two subclasses: IgA1 (mostly serum) and IgA2 (more in secretions).','The secretory component is the part of the poly-Ig receptor left behind after transport across epithelial cells.'],
+  high:['IgA nephropathy (raised in some patients)','Chronic liver disease, especially alcohol-related','IgA myeloma'],
+  low:['Selective IgA deficiency, the commonest primary immunodeficiency (about 1 in 500 in people of European descent)','Can cause false-negative IgA-based coeliac tests: always check total IgA','Anti-IgA antibodies can cause reactions to blood products'],
+  line:'I guard your gut, lungs and breast milk.'},
+ {id:'m',name:'IgM',k:'--k-m',heavy:'μ (mu)',form:'Pentamer (with J chain)',pct:10,pctTxt:'~10%',mw:'~900 kDa',half:'~5 days',range:'0.4–2.3 g/L',
+  placenta:'No',comp:'Yes, the strongest activator of the classical pathway',
+  simple:'The first antibody made in a new infection. It is a big star shape with ten binding sites, great at clumping microbes and switching on complement.',
+  roles:['First antibody of the primary response','Very strong complement activation','Agglutinates (clumps) microbes and red cells','Monomeric IgM sits on naive B cells as their receptor'],
+  detail:['Ten antigen-binding sites give high avidity even when each site has low affinity.','Natural antibodies such as anti-A and anti-B blood-group antibodies are mostly IgM.','Has 4 constant domains (CH1–CH4) and no hinge.'],
+  high:['Acute infection: specific IgM suggests recent infection','In a newborn, raised IgM suggests congenital infection, because maternal IgM cannot cross the placenta','Waldenström macroglobulinaemia (monoclonal IgM; risk of hyperviscosity)','Hyper-IgM syndrome (with low IgG and IgA)'],
+  low:['Some primary immunodeficiencies','Usually low in CVID'],
+  line:'First to arrive. Five heads are better than one!'},
+ {id:'e',name:'IgE',k:'--k-e',heavy:'ε (epsilon)',form:'Monomer',pct:0.002,pctTxt:'trace',mw:'~190 kDa',half:'~2 days in serum',range:'usually < 100 kU/L',
+  placenta:'No',comp:'No',
+  simple:'The allergy antibody. It sits on mast cells and basophils, and when it meets an allergen it makes them release histamine. It also helps fight worms.',
+  roles:['Binds FcεRI on mast cells and basophils','Triggers type I (immediate) hypersensitivity and anaphylaxis','Defence against helminth (worm) infections'],
+  detail:['Bound to mast cells, IgE survives for weeks, far longer than in serum.','Cross-linking of two IgE molecules by an allergen triggers degranulation: histamine, tryptase, leukotrienes.','Serum tryptase taken 1–2 hours after a reaction helps confirm anaphylaxis.','Has 4 constant domains and no hinge.'],
+  high:['Atopy: asthma, eczema, allergic rhinitis','Parasitic (helminth) infection','Allergic bronchopulmonary aspergillosis (ABPA)','Hyper-IgE (Job) syndrome'],
+  low:['Not usually clinically important'],
+  line:'Sneezing? That might be me and my mast cells.'},
+ {id:'d',name:'IgD',k:'--k-d',heavy:'δ (delta)',form:'Monomer',pct:0.5,pctTxt:'< 1%',mw:'~180 kDa',half:'~3 days',range:'trace',
+  placenta:'No',comp:'No',
+  simple:'Mostly found on the surface of young (naive) B cells next to IgM, acting as an antigen receptor. Very little floats free in blood.',
+  roles:['B-cell receptor on mature naive B cells (with IgM)','Helps B-cell activation','Small amounts in serum and on mucosa of the upper airway'],
+  detail:['Long, flexible hinge makes it sensitive to proteolysis, one reason for its short half-life.','Co-expressed with IgM by alternative RNA splicing.','Its full role is still not completely understood.'],
+  high:['IgD myeloma (rare)','Hyper-IgD syndrome (mevalonate kinase deficiency)'],
+  low:['Not clinically useful'],
+  line:'I sit on naive B cells… quietly.'}
+];
+
+const PARTS=[
+ {id:'fab',name:'Fab',col:'#e0598a',simple:'Fragment, antigen-binding. The two arms of the Y that grab the antigen.',detail:'Made of the whole light chain plus VH and CH1 of the heavy chain. Papain digestion releases two separate Fab fragments.'},
+ {id:'fc',name:'Fc',col:'#2a7f7a',simple:'Fragment, crystallisable. The stem of the Y. It tells the immune system what to do next.',detail:'Formed by CH2 and CH3 of both heavy chains. It binds Fc receptors on phagocytes, NK cells and mast cells, binds C1q (complement), and binds FcRn (placental transfer, long half-life).'},
+ {id:'v',name:'Variable regions',col:'#d9478a',simple:'The tips of the arms (VH and VL). They differ between antibodies, which is how each one fits a different antigen.',detail:'Each contains three hypervariable loops (CDR1–3). CDR3 is the most variable. Together the VH and VL loops form the antigen-binding site (paratope).'},
+ {id:'site',name:'Antigen-binding site',col:'#f0a03c',simple:'The pocket at each arm tip where the antigen fits, like a key in a lock. Each Y has two.',detail:'The paratope binds a small part of the antigen called the epitope. Two sites per monomer; IgM pentamer has ten, giving high avidity.'},
+ {id:'heavy',name:'Heavy chains',col:'#3b8f9a',simple:'Two long identical chains. They run from the arm tips down the whole stem.',detail:'The heavy-chain constant region decides the class: γ (IgG), α (IgA), μ (IgM), ε (IgE), δ (IgD). Class switching changes it without changing antigen specificity.'},
+ {id:'light',name:'Light chains',col:'#e08aa8',simple:'Two short identical chains on the outside of the arms.',detail:'Each antibody uses either κ (kappa) or λ (lambda), never both. Normal κ:λ ratio is about 2:1; an abnormal serum free light-chain ratio suggests a clonal plasma-cell disorder.'},
+ {id:'hinge',name:'Hinge',col:'#8a96a6',simple:'A bendy joint between the arms and the stem, so the arms can reach antigens at different distances.',detail:'Present in IgG, IgA and IgD. IgM and IgE have an extra constant domain instead. Papain cuts above the hinge; pepsin cuts below it.'},
+ {id:'ss',name:'Disulfide bonds',col:'#e8c23a',simple:'Chemical bridges that hold the four chains together.',detail:'Inter-chain bonds join heavy to heavy (at the hinge) and heavy to light chains. Each domain also has an intra-chain disulfide bond.'}
+];
+
+const ANA=[
+ {id:'hom',name:'Homogeneous',ac:'AC-1',ag:['dsDNA','Nucleosomes','Histones'],dis:['Systemic lupus erythematosus (SLE)','Drug-induced lupus (anti-histone)','Juvenile idiopathic arthritis'],
+  look:'Even, smooth staining of the whole nucleus. In dividing cells the chromosomes (metaphase plate) light up brightly.',
+  next:'Test anti-dsDNA and anti-nucleosome; check complement (C3, C4).',
+  detail:'Anti-dsDNA levels often follow lupus activity, especially lupus nephritis. Hydralazine, procainamide and isoniazid can cause drug-induced lupus with anti-histone antibodies, usually without anti-dsDNA.'},
+ {id:'dfs',name:'Dense fine speckled',ac:'AC-2',ag:['DFS70 (LEDGF/p75)'],dis:['Often found in healthy people','Uncommon in systemic autoimmune disease when it is the only antibody'],
+  look:'Dense, uneven fine speckles across the nucleus. The chromosomes of dividing cells also stain, with a speckled look.',
+  next:'Confirm anti-DFS70. If it is isolated and the patient has no features of autoimmune disease, it is usually reassuring.',
+  detail:'Isolated anti-DFS70 has a negative predictive value for systemic autoimmune rheumatic disease, but it must be interpreted with the clinical picture and other antibody results.'},
+ {id:'fsp',name:'Fine speckled',ac:'AC-4',ag:['SSA/Ro','SSB/La','Mi-2','Ku'],dis:['Sjögren syndrome','SLE','Subacute cutaneous lupus','Neonatal lupus'],
+  look:'Many tiny dots in the nucleus with dark nucleoli. The chromosomes of dividing cells stay dark.',
+  next:'Test extractable nuclear antigens (ENA), especially Ro (SSA) and La (SSB).',
+  detail:'Maternal anti-Ro can cross the placenta (it is IgG) and cause congenital heart block, so pregnant women with anti-Ro need fetal heart monitoring.'},
+ {id:'csp',name:'Coarse speckled',ac:'AC-5',ag:['U1-RNP','Sm'],dis:['Mixed connective tissue disease (MCTD)','SLE'],
+  look:'Larger, coarser speckles in the nucleus, sparing the nucleoli. Dividing chromosomes stay dark.',
+  next:'Test ENA for U1-RNP and Sm.',
+  detail:'Anti-Sm is highly specific for SLE (but present in only a minority). High-titre anti-U1-RNP is the serological hallmark of MCTD.'},
+ {id:'cen',name:'Centromere',ac:'AC-3',ag:['CENP-A','CENP-B'],dis:['Limited cutaneous systemic sclerosis (CREST)','Primary biliary cholangitis (PBC)','Raynaud phenomenon'],
+  look:'About 40–80 separate bright dots in each nucleus. In dividing cells the dots line up on the metaphase plate.',
+  next:'Look for Raynaud, sclerodactyly, telangiectasia, calcinosis; consider PBC tests.',
+  detail:'Anti-centromere systemic sclerosis carries a risk of pulmonary arterial hypertension later in the disease, so patients need regular screening (echo, lung function).'},
+ {id:'nuc',name:'Nucleolar',ac:'AC-8/9/10',ag:['PM/Scl','Th/To','Fibrillarin (U3-RNP)','RNA polymerase I'],dis:['Systemic sclerosis','Myositis–scleroderma overlap'],
+  look:'The nucleoli light up as bright clumps; the rest of the nucleus is pale.',
+  next:'Test a systemic sclerosis or myositis antibody panel.',
+  detail:'Patterns: clumpy (fibrillarin), homogeneous (PM/Scl, Th/To) and punctate (RNA polymerase I). Anti-RNA polymerase III, a different antibody, is linked to scleroderma renal crisis.'},
+ {id:'dot',name:'Multiple nuclear dots',ac:'AC-6',ag:['Sp100','PML'],dis:['Primary biliary cholangitis (PBC)'],
+  look:'About 6–20 bright dots in each nucleus, not lined up on the chromosomes in dividing cells.',
+  next:'Check alkaline phosphatase, GGT and antimitochondrial antibody (AMA).',
+  detail:'Anti-Sp100 can help diagnose PBC when AMA is negative.'},
+ {id:'env',name:'Nuclear envelope',ac:'AC-11/12',ag:['Lamins','gp210','LBR'],dis:['Primary biliary cholangitis (gp210)','SLE','Autoimmune liver disease'],
+  look:'A bright rim around the edge of the nucleus, sometimes smooth and sometimes dotted.',
+  next:'Consider liver tests and AMA.',
+  detail:'Anti-gp210 in PBC is associated with more aggressive disease.'},
+ {id:'cyt',name:'Cytoplasmic speckled',ac:'AC-19/20',ag:['Jo-1 and other tRNA synthetases','Ribosomal P'],dis:['Antisynthetase syndrome (myositis, interstitial lung disease, mechanic’s hands)','SLE (ribosomal P)'],
+  look:'Fine speckles in the cytoplasm around a dark nucleus.',
+  next:'Test a myositis panel including Jo-1; assess muscles (CK) and lungs.',
+  detail:'A cytoplasmic pattern may be reported as ANA negative by some laboratories, so ask for it to be reported when myositis is suspected.'},
+ {id:'ama',name:'Cytoplasmic reticular (AMA)',ac:'AC-21',ag:['Mitochondrial M2 (PDC-E2)'],dis:['Primary biliary cholangitis (PBC)'],
+  look:'Coarse, thread-like granules throughout the cytoplasm (mitochondria). The nucleus is dark.',
+  next:'Confirm anti-M2 (AMA) and check ALP, GGT and IgM.',
+  detail:'AMA is found in about 90–95% of PBC. Together with a raised ALP it supports the diagnosis without a liver biopsy in most patients.'}
+];
+
+const ELISA={
+ indirect:{name:'Indirect',use:'Detects antibodies in the patient’s serum (for example many infection serology tests).',
+  signal:'More colour = more antibody in the sample.',
+  steps:[
+   {t:'Coat the well',s:'Purified antigen is stuck to the bottom of the plastic well.',d:'Usually incubated overnight at 4 °C in carbonate buffer.',show:['ag']},
+   {t:'Block',s:'A protein solution fills the empty spaces so nothing else sticks to the plastic.',d:'BSA, casein or non-fat milk. Poor blocking causes a high background.',show:['ag','blk']},
+   {t:'Add the patient sample',s:'If the patient has antibodies against the antigen, they bind to it.',d:'Serum is diluted (often 1:100) to reduce non-specific binding.',show:['ag','blk','pab'],liq:'#f6e9c8',pos:true},
+   {t:'Wash',s:'Unbound proteins are washed away. Only antibodies stuck to the antigen stay.',d:'Washing 3–5 times with buffer and a little detergent (Tween-20).',show:['ag','blk','pab'],wash:true,pos:true},
+   {t:'Add the enzyme-labelled anti-human antibody',s:'A second antibody, carrying an enzyme, sticks to the patient’s antibody.',d:'Often anti-human IgG–HRP. Using anti-human IgM instead detects recent infection.',show:['ag','blk','pab','sec'],liq:'#e7eef5',pos:true},
+   {t:'Wash',s:'Extra enzyme-labelled antibody is washed away.',d:'Inadequate washing here is the commonest cause of false-positive colour.',show:['ag','blk','pab','sec'],wash:true,pos:true},
+   {t:'Add substrate',s:'The enzyme turns the colourless substrate blue. More enzyme means more colour.',d:'HRP + TMB gives blue. ALP + pNPP gives yellow (read at 405 nm).',show:['ag','blk','pab','sec'],liq:'sub',pos:true},
+   {t:'Stop and read',s:'Acid stops the reaction and turns it yellow. A plate reader measures how much light is absorbed.',d:'Sulfuric acid stops TMB; read optical density (OD) at 450 nm and compare with the kit cut-off.',show:['ag','blk','pab','sec'],liq:'stop',pos:true,read:true}
+  ]},
+ sandwich:{name:'Sandwich',use:'Detects antigen in the sample, caught between two antibodies (for example HBsAg, ferritin, cytokines).',
+  signal:'More colour = more antigen in the sample.',
+  steps:[
+   {t:'Coat with capture antibody',s:'An antibody against the target is stuck to the well.',d:'Capture and detection antibodies must bind different epitopes (a matched pair).',show:['cap']},
+   {t:'Block',s:'Protein fills the empty spaces on the plastic.',d:'Prevents antigen or antibodies sticking directly to the plastic.',show:['cap','blk']},
+   {t:'Add the patient sample',s:'If the antigen is present, the capture antibody grabs it.',d:'Standards of known concentration run on the same plate to make a standard curve.',show:['cap','blk','sag'],liq:'#f6e9c8',pos:true},
+   {t:'Wash',s:'Everything that did not bind is washed away.',d:'',show:['cap','blk','sag'],wash:true,pos:true},
+   {t:'Add enzyme-labelled detection antibody',s:'A second antibody binds the other side of the antigen, making a sandwich.',d:'Often biotinylated, followed by streptavidin–HRP for extra sensitivity.',show:['cap','blk','sag','det'],liq:'#e7eef5',pos:true},
+   {t:'Wash',s:'Extra detection antibody is washed away.',d:'',show:['cap','blk','sag','det'],wash:true,pos:true},
+   {t:'Add substrate',s:'The enzyme makes colour. More antigen means more colour.',d:'',show:['cap','blk','sag','det'],liq:'sub',pos:true},
+   {t:'Stop and read',s:'Stop with acid and read the colour. Compare with the standard curve to get the concentration.',d:'Hook effect: with very high antigen in a one-step assay, both antibodies get saturated separately and the result is falsely low. Diluting the sample reveals it.',show:['cap','blk','sag','det'],liq:'stop',pos:true,read:true}
+  ]},
+ direct:{name:'Direct',use:'Detects antigen stuck to the plate with one enzyme-labelled antibody. Simple and quick, used mostly in research.',
+  signal:'More colour = more antigen on the plate.',
+  steps:[
+   {t:'Coat with the sample antigen',s:'The antigen (from the sample) is stuck to the well.',d:'All proteins in the sample compete for the plastic, which limits sensitivity.',show:['ag'],pos:true},
+   {t:'Block',s:'Protein fills the empty spaces.',d:'',show:['ag','blk'],pos:true},
+   {t:'Add enzyme-labelled primary antibody',s:'One antibody, carrying the enzyme, binds the antigen directly.',d:'Fewer steps and no secondary antibody cross-reactivity, but less signal amplification.',show:['ag','blk','pri'],liq:'#e7eef5',pos:true},
+   {t:'Wash',s:'Unbound antibody is washed away.',d:'',show:['ag','blk','pri'],wash:true,pos:true},
+   {t:'Add substrate',s:'The enzyme makes colour.',d:'',show:['ag','blk','pri'],liq:'sub',pos:true},
+   {t:'Stop and read',s:'Stop and read the colour.',d:'',show:['ag','blk','pri'],liq:'stop',pos:true,read:true}
+  ]},
+ competitive:{name:'Competitive',use:'Measures small molecules such as hormones and drugs that cannot be sandwiched.',
+  signal:'Less colour = MORE analyte in the sample (inverse).',
+  steps:[
+   {t:'Coat with antibody',s:'An antibody against the target is stuck to the well.',d:'Only a limited number of binding sites are coated.',show:['cap']},
+   {t:'Block',s:'Protein fills the empty spaces.',d:'',show:['cap','blk']},
+   {t:'Add sample + labelled antigen together',s:'The patient’s antigen and an enzyme-labelled copy compete for the same few binding sites.',d:'The more unlabelled antigen in the sample, the fewer labelled molecules can bind.',show:['cap','blk','comp'],liq:'#f6e9c8',pos:true},
+   {t:'Wash',s:'Everything unbound is washed away.',d:'',show:['cap','blk','comp'],wash:true,pos:true},
+   {t:'Add substrate',s:'Only the labelled antigen makes colour.',d:'',show:['cap','blk','comp'],liq:'sub',pos:true},
+   {t:'Stop and read',s:'Weak colour means lots of antigen in the sample; strong colour means little.',d:'The standard curve slopes downwards. Examples: some assays for cortisol, T4 and therapeutic drugs.',show:['cap','blk','comp'],liq:'stop',pos:true,read:true}
+  ]}
+};
+
+const CASES=[
+ {id:'c1',t:'ANA',title:'Rash, joint pains and tiredness',p:'A 26-year-old woman has a red rash across her cheeks that gets worse in the sun, painful swollen hands and mouth ulcers. Urine shows protein.',img:{ana:'hom',titre:'1:640'},
+  q:[{q:'Her ANA is positive at 1:640 with this pattern. What is it called?',o:['Homogeneous','Centromere','Nucleolar','Cytoplasmic speckled'],a:0,x:'Smooth, even staining of the whole nucleus with bright chromosomes in dividing cells is the homogeneous pattern (AC-1).'},
+     {q:'Which test best supports SLE and helps follow kidney involvement?',o:['Anti-dsDNA','Anti-centromere','Anti-Jo-1','Anti-tTG IgA'],a:0,x:'Anti-dsDNA is specific for SLE and often rises with active disease, especially lupus nephritis. Low C3 and C4 also suggest activity.'}],
+  learn:'Homogeneous ANA + malar rash + arthritis + proteinuria → think SLE; check anti-dsDNA and complement.'},
+ {id:'c2',t:'ANA',title:'White fingers in the cold',p:'A 52-year-old woman has fingers that turn white then blue in the cold for years. Her finger skin is tight and she has small red spots on her face. An X-ray shows calcium under the skin of her fingers.',img:{ana:'cen',titre:'1:1280'},
+  q:[{q:'Many separate dots in each nucleus, lining up in dividing cells. Which pattern?',o:['Centromere','Fine speckled','Nuclear envelope','Homogeneous'],a:0,x:'40–80 discrete dots, aligned on the metaphase plate in dividing cells, is the centromere pattern (AC-3).'},
+     {q:'What is the most likely diagnosis?',o:['Limited cutaneous systemic sclerosis (CREST)','SLE','Sjögren syndrome','Polymyositis'],a:0,x:'Calcinosis, Raynaud, sclerodactyly and telangiectasia with anti-centromere antibodies fit limited cutaneous systemic sclerosis. She needs regular screening for pulmonary hypertension.'}],
+  learn:'Anti-centromere → limited cutaneous systemic sclerosis (CREST); screen for pulmonary arterial hypertension.'},
+ {id:'c3',t:'ANA',title:'Dry eyes, dry mouth, and a pregnancy',p:'A 34-year-old woman feels sand in her eyes and needs water to swallow dry food. She is 16 weeks pregnant.',img:{ana:'fsp',titre:'1:320'},
+  q:[{q:'Which antibody best fits this picture?',o:['Anti-Ro (SSA)','Anti-centromere','Anti-Jo-1','Anti-mitochondrial'],a:0,x:'Fine speckled ANA with sicca symptoms suggests Sjögren syndrome with anti-Ro (SSA) and often anti-La (SSB).'},
+     {q:'Why does her pregnancy need extra monitoring?',o:['Anti-Ro is IgG and can cross the placenta, causing congenital heart block','Anti-Ro is IgM and causes neonatal infection','Anti-Ro causes maternal anaemia','It does not need extra monitoring'],a:0,x:'Maternal anti-Ro is IgG, which crosses the placenta, and can damage the fetal heart conduction system. Fetal heart rate is monitored from mid-pregnancy.'}],
+  learn:'Fine speckled ANA + sicca → anti-Ro/La; in pregnancy, watch for congenital heart block.'},
+ {id:'c4',t:'ANA',title:'A healthy blood donor with a positive ANA',p:'A 30-year-old man feels well and has no symptoms. A routine screen at a health check shows ANA 1:160.',img:{ana:'dfs',titre:'1:160'},
+  q:[{q:'The nucleus has dense uneven speckles and the dividing chromosomes also stain. Which pattern is this?',o:['Dense fine speckled (DFS70)','Fine speckled (Ro/La)','Centromere','Nucleolar'],a:0,x:'Dense fine speckled staining that also lights up the metaphase chromosomes is typical of anti-DFS70 (AC-2).'},
+     {q:'If anti-DFS70 is confirmed and nothing else is positive, what does it most likely mean?',o:['Probably not a systemic autoimmune disease','Definite SLE','Definite Sjögren syndrome','He needs a kidney biopsy'],a:0,x:'Isolated anti-DFS70 is common in healthy people and argues against a systemic autoimmune rheumatic disease. Low-titre ANAs are also common: about 1 in 3 healthy people at 1:40.'}],
+  learn:'A positive ANA is not a diagnosis. Isolated DFS70 in a well person is usually reassuring.'},
+ {id:'c5',t:'ANA',title:'Itching and a raised ALP',p:'A 55-year-old woman has itchy skin and tiredness. Her alkaline phosphatase (ALP) is three times normal; bilirubin is normal. Ultrasound of the bile ducts is normal.',img:{ana:'ama',titre:'1:320'},
+  q:[{q:'Coarse threads fill the cytoplasm, the nucleus is dark. Which antibody is this?',o:['Antimitochondrial antibody (AMA)','Anti-Jo-1','Anti-dsDNA','Anti-centromere'],a:0,x:'A reticular cytoplasmic pattern (AC-21) is typical of antimitochondrial antibody, usually anti-M2.'},
+     {q:'What is the most likely diagnosis?',o:['Primary biliary cholangitis (PBC)','Gallstones','Hepatitis A','Autoimmune hepatitis type 2'],a:0,x:'Cholestatic liver tests with positive AMA (found in about 90–95% of PBC) support primary biliary cholangitis. Ursodeoxycholic acid is first-line treatment.'}],
+  learn:'AMA (M2) + raised ALP in a middle-aged woman → primary biliary cholangitis.'},
+ {id:'c6',t:'ANA',title:'Weak muscles and breathless',p:'A 48-year-old man has weak thighs, rough cracked skin on his fingers ("mechanic’s hands") and a dry cough. CT shows interstitial lung disease. CK is high.',img:{ana:'cyt',titre:'1:320'},
+  q:[{q:'The speckles are in the cytoplasm, not the nucleus. Which antibody fits best?',o:['Anti-Jo-1','Anti-dsDNA','Anti-centromere','Anti-Sm'],a:0,x:'Cytoplasmic speckled staining with myositis and lung disease suggests an anti-tRNA synthetase antibody, most often anti-Jo-1.'},
+     {q:'What syndrome is this?',o:['Antisynthetase syndrome','Sjögren syndrome','Limited systemic sclerosis','Drug-induced lupus'],a:0,x:'Myositis + interstitial lung disease + mechanic’s hands + arthritis or Raynaud with anti-synthetase antibodies is antisynthetase syndrome.'}],
+  learn:'Cytoplasmic speckled ANA + myositis + lung disease → anti-Jo-1, antisynthetase syndrome.'},
+ {id:'c7',t:'ANA',title:'Lupus after starting a new tablet',p:'A 68-year-old man started hydralazine for blood pressure a year ago. He now has joint pains, fever and pleuritic chest pain. Kidneys and brain are normal.',img:{ana:'hom',titre:'1:320'},
+  q:[{q:'Which antibody is most typical of drug-induced lupus?',o:['Anti-histone','Anti-dsDNA','Anti-Sm','Anti-Scl-70'],a:0,x:'Anti-histone antibodies are present in most drug-induced lupus. Anti-dsDNA and anti-Sm are usually negative.'},
+     {q:'What is the main treatment?',o:['Stop the drug','Start high-dose steroids straight away','Plasma exchange','Kidney biopsy first'],a:0,x:'Symptoms usually settle within weeks of stopping the causative drug (such as hydralazine, procainamide, isoniazid).'}],
+  learn:'Homogeneous ANA + anti-histone + a culprit drug → drug-induced lupus; stop the drug.'},
+ {id:'c8',t:'ANA',title:'Puffy hands and overlapping features',p:'A 35-year-old woman has puffy swollen fingers, Raynaud phenomenon, joint pains and muscle weakness.',img:{ana:'csp',titre:'1:2560'},
+  q:[{q:'Large coarse speckles spare the nucleoli. Which antibody is most likely very high?',o:['Anti-U1-RNP','Anti-centromere','Anti-Ro','Anti-mitochondrial'],a:0,x:'Coarse speckled ANA at high titre with high anti-U1-RNP is the hallmark of mixed connective tissue disease.'},
+     {q:'Which diagnosis fits best?',o:['Mixed connective tissue disease','Primary biliary cholangitis','Drug-induced lupus','Antisynthetase syndrome'],a:0,x:'MCTD combines features of SLE, systemic sclerosis and myositis with high-titre anti-U1-RNP.'}],
+  learn:'Coarse speckled ANA + very high anti-U1-RNP + puffy hands → MCTD.'},
+ {id:'c9',t:'Antibodies',title:'Chest infections that keep coming back',p:'A 28-year-old man has had pneumonia three times and repeated sinusitis over two years, plus diarrhoea with Giardia. His IgG, IgA and IgM are all low, and he made no antibodies after a pneumococcal vaccine.',
+  q:[{q:'What is the most likely diagnosis?',o:['Common variable immunodeficiency (CVID)','Selective IgA deficiency','Hyper-IgE syndrome','Waldenström macroglobulinaemia'],a:0,x:'Low IgG plus low IgA and/or IgM, poor vaccine responses and recurrent infections in an adult fit CVID.'},
+     {q:'What is the main treatment?',o:['Lifelong immunoglobulin replacement','Antihistamines','Stopping all vaccines','Plasma exchange'],a:0,x:'Regular IgG replacement (IV or subcutaneous) greatly reduces infections. Note: serology tests are unreliable in these patients.'}],
+  learn:'Low IgG + poor vaccine responses + recurrent bacterial infections → CVID; replace IgG.'},
+ {id:'c10',t:'Antibodies',title:'A negative coeliac test that doesn’t fit',p:'A 19-year-old woman has diarrhoea, weight loss and iron deficiency. Her anti-tTG IgA is negative.',
+  q:[{q:'What should be checked next?',o:['Total serum IgA','Anti-dsDNA','IgE','ANA'],a:0,x:'Selective IgA deficiency is more common in coeliac disease. If total IgA is very low, an IgA-based test will be falsely negative.'},
+     {q:'Her total IgA is undetectable. What test should be used instead?',o:['IgG-based tests (anti-tTG IgG or DGP IgG)','Repeat anti-tTG IgA','Anti-mitochondrial antibody','Total IgE'],a:0,x:'Use IgG-based coeliac serology, or go to biopsy. Also note: people with IgA deficiency can react to blood products containing IgA.'}],
+  learn:'Always check total IgA when an IgA-based test is negative; IgA deficiency is the commonest primary immunodeficiency.'},
+ {id:'c11',t:'Antibodies',title:'A newborn with a raised IgM',p:'A baby is small for dates, with a big liver and spleen and a rash. Cord blood IgM is raised.',
+  q:[{q:'Why is a raised IgM in a newborn important?',o:['IgM does not cross the placenta, so the baby made it: suggests congenital infection','It came from the mother','IgM is always high at birth','It means allergy'],a:0,x:'Only IgG crosses the placenta. IgM in a newborn was made by the baby, so it points to an infection acquired in the womb (for example CMV, toxoplasma, rubella).'},
+     {q:'Which antibody in the newborn mainly reflects the mother’s immunity?',o:['IgG','IgM','IgA','IgE'],a:0,x:'Maternal IgG crosses the placenta via FcRn and protects the baby for the first few months.'}],
+  learn:'In a neonate, IgM = baby’s own response (congenital infection); IgG = mother’s.'},
+ {id:'c12',t:'Antibodies',title:'Headache, blurred vision and a monoclonal band',p:'A 70-year-old man has headaches, blurred vision and nosebleeds. Serum protein electrophoresis shows a large monoclonal band typed as IgM kappa.',
+  q:[{q:'What is the most likely diagnosis?',o:['Waldenström macroglobulinaemia','IgA deficiency','CVID','Hyper-IgE syndrome'],a:0,x:'A monoclonal IgM with lymphoplasmacytic infiltration of the marrow is Waldenström macroglobulinaemia.'},
+     {q:'Why do his symptoms happen?',o:['Large pentameric IgM makes the blood thick (hyperviscosity)','IgM crosses the blood–brain barrier','IgM destroys platelets directly','IgM causes allergy'],a:0,x:'IgM is a big pentamer that raises blood viscosity, causing headache, visual problems and bleeding. Plasmapheresis removes it quickly.'}],
+  learn:'Monoclonal IgM + hyperviscosity symptoms → Waldenström; IgM is a large pentamer.'},
+ {id:'c13',t:'Antibodies',title:'Swelling after peanuts',p:'A 9-year-old boy ate a cookie with peanuts and within 10 minutes had hives, lip swelling and wheezing.',
+  q:[{q:'Which antibody causes this reaction?',o:['IgE','IgG','IgM','IgD'],a:0,x:'Allergen cross-links IgE on mast cells and basophils, releasing histamine within minutes: a type I hypersensitivity reaction.'},
+     {q:'Which blood test, taken 1–2 hours after a reaction, helps confirm anaphylaxis?',o:['Serum mast cell tryptase','Anti-dsDNA','Total IgG','C-reactive protein'],a:0,x:'Tryptase is released when mast cells degranulate and peaks about 1–2 hours after the reaction. Specific IgE tests later identify the trigger.'}],
+  learn:'Immediate allergy = IgE on mast cells; tryptase helps confirm anaphylaxis.'},
+ {id:'c14',t:'ELISA',title:'Every well turned yellow',p:'A trainee runs an indirect ELISA. The patient wells, the negative control and even the blank (no sample) all give high OD values.',
+  q:[{q:'What is the most likely cause?',o:['Poor washing or blocking (high background)','The positive control was too weak','The plate reader was switched off','The antigen was not coated'],a:0,x:'Colour in the blank means the enzyme conjugate stuck where it should not. Inadequate washing or blocking is the commonest cause.'},
+     {q:'What should be done?',o:['Reject the run and repeat with proper washing and blocking','Report the results','Subtract the blank from all wells and report','Report all as positive'],a:0,x:'If controls fail, the whole run is invalid. Results must not be reported.'}],
+  learn:'Controls must pass before any result is reported; a high blank means a background problem.'},
+ {id:'c15',t:'ELISA',title:'A huge tumour with a "normal" prolactin',p:'A 40-year-old man has a large pituitary tumour on MRI and visual field loss. His prolactin result from a one-step sandwich immunoassay is only mildly raised.',
+  q:[{q:'What might explain a falsely low result?',o:['The hook (prozone) effect','Hyperviscosity','IgA deficiency','The patient is not fasting'],a:0,x:'With huge antigen amounts, capture and detection antibodies both saturate with separate antigen molecules, so fewer sandwiches form and the signal drops.'},
+     {q:'How do you check for it?',o:['Repeat the test on a diluted sample','Use a different tube','Repeat after a meal','Measure IgE'],a:0,x:'After dilution the measured value (times the dilution factor) rises sharply if a hook effect was present.'}],
+  learn:'Sandwich assay + very high antigen = hook effect; dilute and re-test.'},
+ {id:'c16',t:'ELISA',title:'Which ELISA for a small hormone?',p:'A laboratory wants to measure a small hormone that has only one antibody-binding site, so it cannot be caught between two antibodies.',
+  q:[{q:'Which ELISA format suits it?',o:['Competitive','Sandwich','Indirect','None, ELISA cannot do it'],a:0,x:'Small molecules (haptens) cannot bind two antibodies at once, so they are measured by competition with a labelled copy.'},
+     {q:'In this format, a weak colour means…',o:['A high hormone level','A low hormone level','The test failed','No hormone'],a:0,x:'Sample hormone competes with the labelled hormone; the more sample hormone, the less label binds, so colour is inversely related to concentration.'}],
+  learn:'Competitive ELISA for small molecules; signal is inversely proportional to concentration.'}
+];
+
+const FACTS=[
+ 'Only IgG crosses the placenta, using the FcRn receptor.',
+ 'IgM is a pentamer with 10 antigen-binding sites.',
+ 'Selective IgA deficiency is the commonest primary immunodeficiency.',
+ 'About 1 in 3 healthy people have an ANA at 1:40, so titre matters.',
+ 'Each antibody uses either kappa or lambda light chains, never both.',
+ 'TMB substrate turns blue with HRP and yellow when stopped with acid.',
+ 'Anti-centromere antibodies are linked to limited cutaneous systemic sclerosis.',
+ 'IgE on mast cells lasts for weeks, but only about 2 days free in serum.'
+];
+
+/* ===================== art ===================== */
+let UID=0;const uid=p=>p+(++UID);
+function rng(seed){let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const FACE=(x,y,s=1,mood='')=>{const ey=mood==='sleepy'?`<path d="M${x-12*s} ${y}q3 ${2.5*s} ${6*s} 0M${x+6*s} ${y}q3 ${2.5*s} ${6*s} 0" stroke="#2a2340" stroke-width="${2*s}" fill="none" stroke-linecap="round"/>`
+  :`<g class="eyes"><ellipse cx="${x-9*s}" cy="${y}" rx="${3.2*s}" ry="${4.2*s}" fill="#2a2340"/><ellipse cx="${x+9*s}" cy="${y}" rx="${3.2*s}" ry="${4.2*s}" fill="#2a2340"/><circle cx="${x-8*s}" cy="${y-1.6*s}" r="${1.1*s}" fill="#fff"/><circle cx="${x+10*s}" cy="${y-1.6*s}" r="${1.1*s}" fill="#fff"/></g>`;
+  const mo=mood==='worried'?`<path d="M${x-5*s} ${y+9*s}q${5*s} ${-4*s} ${10*s} 0" stroke="#2a2340" stroke-width="${2.2*s}" fill="none" stroke-linecap="round"/>`
+  :`<path d="M${x-5*s} ${y+6*s}q${5*s} ${5*s} ${10*s} 0" stroke="#2a2340" stroke-width="${2.2*s}" fill="none" stroke-linecap="round"/>`;
+  return ey+`<ellipse cx="${x-15*s}" cy="${y+6*s}" rx="${4*s}" ry="${2.4*s}" fill="#ff8fb0" opacity=".55"/><ellipse cx="${x+15*s}" cy="${y+6*s}" rx="${4*s}" ry="${2.4*s}" fill="#ff8fb0" opacity=".55"/>`+mo};
+const SHD='<ellipse class="shd" cx="60" cy="114" rx="30" ry="4.5" fill="rgba(28,44,60,.16)"/>';
+
+/* a single Y (heavy + light chains) pointing up, stem at (0,0)->(0,L) */
+function Y(col,lt,{L=34,A=26,w=9}={}){
+  const a=A*0.72;
+  return `<path d="M0 0V${L}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>
+  <path d="M0 0L${-a} ${-a}M0 0L${a} ${-a}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>
+  <path d="M${-w*0.9} ${w*0.1}L${-a-w*0.9} ${-a+w*0.1}M${w*0.9} ${w*0.1}L${a+w*0.9} ${-a+w*0.1}" stroke="${lt}" stroke-width="${w*0.62}" stroke-linecap="round" transform="translate(0 ${-w*0.05})"/>`}
+
+const TOON={
+ g:()=>`<svg viewBox="0 0 120 120">${SHD}<g><path d="M60 110V66" stroke="#2a8a84" stroke-width="13" stroke-linecap="round"/><g><path d="M60 66L32 32" stroke="#2a8a84" stroke-width="13" stroke-linecap="round"/><path d="M47 50L37 61" stroke="#e08a3c" stroke-width="6" stroke-linecap="round"/><circle cx="29" cy="27" r="9" fill="#e0598a"/></g><g><path d="M60 66L88 32" stroke="#2a8a84" stroke-width="13" stroke-linecap="round"/><path d="M73 50L83 61" stroke="#e08a3c" stroke-width="6" stroke-linecap="round"/><circle cx="91" cy="27" r="9" fill="#e0598a"/></g><circle cx="60" cy="72" r="20" fill="#d9f2ee" stroke="#2a8a84" stroke-width="3"/>${FACE(60,72,.72)}</g></svg>`,
+ m:()=>{let s='';for(let i=0;i<5;i++){s+=`<g transform="rotate(${i*72} 60 62) translate(60 62)"><path d="M0 -14V-32" stroke="#8a4fb0" stroke-width="7" stroke-linecap="round"/><path d="M0 -32L-9 -44M0 -32L9 -44" stroke="#8a4fb0" stroke-width="7" stroke-linecap="round"/><circle cx="-10" cy="-46" r="4" fill="#e0598a"/><circle cx="10" cy="-46" r="4" fill="#e0598a"/></g>`}
+   return `<svg viewBox="0 0 120 120">${SHD}${s}<circle cx="60" cy="62" r="19" fill="#efe1f7" stroke="#8a4fb0" stroke-width="3"/>${FACE(60,62,.7)}</svg>`},
+ a:()=>{const arm=(dir)=>`<g transform="scale(${dir} 1)"><path d="M14 0H34" stroke="#c0702a" stroke-width="10" stroke-linecap="round"/><path d="M34 0L50 -16M34 0L50 16" stroke="#c0702a" stroke-width="10" stroke-linecap="round"/><path d="M42 -2L54 -14M42 2L54 14" stroke="#f2b27a" stroke-width="5" stroke-linecap="round" transform="translate(-2 0)"/><circle cx="53" cy="-19" r="6" fill="#e0598a"/><circle cx="53" cy="19" r="6" fill="#e0598a"/></g>`;
+   return `<svg viewBox="0 0 120 120">${SHD}<g transform="translate(60 60)">${arm(-1)}${arm(1)}<path d="M-26 20Q0 40 26 20" stroke="#e8c23a" stroke-width="5" fill="none" stroke-linecap="round"/><circle r="17" fill="#fde9d6" stroke="#c0702a" stroke-width="3"/>${FACE(0,0,.62)}</g></svg>`},
+ e:()=>`<svg viewBox="0 0 120 120">${SHD}<ellipse cx="60" cy="96" rx="40" ry="16" fill="#b78bd8"/><g fill="#6d3f99"><circle cx="34" cy="96" r="3"/><circle cx="46" cy="102" r="2.6"/><circle cx="74" cy="100" r="3"/><circle cx="86" cy="94" r="2.4"/><circle cx="58" cy="106" r="2.2"/></g><g transform="translate(60 52)">${Y('#b8901a','#ecd06a',{L:30,A:34,w:11})}<circle cx="0" cy="2" r="15" fill="#fff6d6" stroke="#b8901a" stroke-width="3"/>${FACE(0,2,.55)}</g></svg>`,
+ d:()=>`<svg viewBox="0 0 120 120">${SHD}<g transform="translate(60 56) scale(.85)">${Y('#5a6fb8','#a9b8ee',{L:44,A:34,w:11})}<circle cx="0" cy="6" r="16" fill="#e6ebfa" stroke="#5a6fb8" stroke-width="3"/>${FACE(0,6,.6,'sleepy')}</g><text x="88" y="30" font-family="Sora,sans-serif" font-weight="700" font-size="12" fill="#5a6fb8" opacity=".7">z</text><text x="96" y="20" font-family="Sora,sans-serif" font-weight="700" font-size="9" fill="#5a6fb8" opacity=".5">z</text></svg>`,
+ ag:()=>{let s='';for(let i=0;i<10;i++){const a=i*36*Math.PI/180;s+=`<path d="M${60+30*Math.cos(a)} ${62+30*Math.sin(a)}L${60+42*Math.cos(a)} ${62+42*Math.sin(a)}" stroke="#d24a5c" stroke-width="4" stroke-linecap="round"/><circle cx="${60+44*Math.cos(a)}" cy="${62+44*Math.sin(a)}" r="4.5" fill="#f08592"/>`}
+   return `<svg viewBox="0 0 120 120">${SHD}${s}<circle cx="60" cy="62" r="31" fill="#e45b6e"/><circle cx="52" cy="52" r="9" fill="#fff" opacity=".22"/>${FACE(60,64,.8,'worried')}</svg>`},
+ hep:()=>`<svg viewBox="0 0 120 120">${SHD}<circle cx="60" cy="60" r="44" fill="#0b1712"/><ellipse cx="60" cy="58" rx="27" ry="23" fill="#4fe07f" opacity=".85"/><ellipse cx="60" cy="58" rx="27" ry="23" fill="none" stroke="#a6ffc0" stroke-width="2" opacity=".6"/><circle cx="50" cy="50" r="4" fill="#0b1712" opacity=".35"/>${FACE(60,60,.75)}</svg>`,
+ plate:()=>{let s='';const c=['#f5d64a','#f5d64a','#fff3b0','#e8eef3','#f5d64a','#fff3b0','#e8eef3','#f5d64a'];for(let r=0;r<2;r++)for(let i=0;i<4;i++)s+=`<circle cx="${32+i*19}" cy="${82+r*16}" r="6.5" fill="${c[r*4+i]}" stroke="#9fb0bf"/>`;
+   return `<svg viewBox="0 0 120 120">${SHD}<rect x="16" y="34" width="88" height="76" rx="12" fill="#e9eef2" stroke="#7d8d9c" stroke-width="3"/>${s}${FACE(60,56,.7)}</svg>`}
+};
+
+/* --- class art (larger, clean) --- */
+function classArt(id){
+  const I=IG.find(x=>x.id===id),col=getComputedStyle(document.documentElement).getPropertyValue(I.k).trim()||'#2a7f7a';
+  const lt='#e8a0b8';
+  if(id==='m'){let s='';for(let i=0;i<5;i++)s+=`<g transform="rotate(${i*72})"><g transform="translate(0 -30) ">${Y(col,lt,{L:16,A:40,w:9})}</g></g>`;
+    return `<svg viewBox="-110 -110 220 220">${s}<circle r="12" fill="${col}" opacity=".25"/><circle cx="0" cy="22" r="6" fill="#e8c23a"/><text x="0" y="100" text-anchor="middle" font-size="11" font-family="IBM Plex Mono,monospace" fill="currentColor" opacity=".7">pentamer · J chain (yellow)</text></svg>`}
+  if(id==='a'){return `<svg viewBox="-110 -90 220 180"><g transform="rotate(-90)"><g transform="translate(0 -34)">${Y(col,lt,{L:26,A:46,w:10})}</g></g><g transform="rotate(90)"><g transform="translate(0 -34)">${Y(col,lt,{L:26,A:46,w:10})}</g></g><circle r="7" fill="#e8c23a"/><path d="M-46 22Q0 52 46 22" stroke="#9aa6b2" stroke-width="6" fill="none" stroke-linecap="round" opacity=".8"/><text x="0" y="78" text-anchor="middle" font-size="9.5" font-family="IBM Plex Mono,monospace" fill="currentColor" opacity=".7">dimer · J chain · secretory component</text></svg>`}
+  const L=id==='e'?70:id==='d'?62:56,hinge=id==='d'?18:id==='e'?0:8;
+  return `<svg viewBox="-100 -90 200 200"><g transform="translate(0 -10)">${Y(col,lt,{L,A:70,w:13})}${hinge?`<rect x="-7" y="2" width="14" height="${hinge}" rx="6" fill="#8a96a6" opacity=".7"/>`:''}</g><text x="0" y="104" text-anchor="middle" font-size="11" font-family="IBM Plex Mono,monospace" fill="currentColor" opacity=".7">${id==='e'?'monomer · no hinge · extra CH4':id==='d'?'monomer · long hinge':'monomer · flexible hinge'}</text></svg>`}
+
+/* --- detailed antibody structure (interactive) --- */
+function structureSVG(){
+  const dom=(x,y,c,lbl,parts)=>`<g class="part" data-p="${parts}"><rect x="${x-17}" y="${y-21}" width="34" height="42" rx="15" fill="${c}"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff" font-family="IBM Plex Mono,monospace">${lbl}</text></g>`;
+  const arm=(s)=>{const lx=38*s,e=17*s;
+    return `<g transform="translate(${210+s*14} 226) rotate(${s*38})">
+      ${dom(0,-36,'#3b8f9a','CH1','fab heavy')}${dom(0,-84,'#2a6f7a','VH','fab heavy v')}
+      ${dom(lx,-36,'#e08aa8','CL','fab light')}${dom(lx,-84,'#d9478a','VL','fab light v')}
+      <g class="part" data-p="ss"><path d="M${e} -12H${lx-e}" stroke="#e8c23a" stroke-width="3.5" stroke-linecap="round"/></g>
+      <g class="part" data-p="site fab v"><path d="M${lx/2-14} -110q14 -14 28 0" fill="none" stroke="#f0a03c" stroke-width="3" stroke-dasharray="3 3"/><path d="M${lx/2-11} -136h22l6 11-6 11h-22l-6-11z" fill="#f0a03c"/></g>
+    </g>`};
+  return `<svg viewBox="0 40 420 370" id="abSvg" role="img" aria-label="Antibody structure">
+   <text x="210" y="70" text-anchor="middle" font-size="11" font-family="IBM Plex Mono,monospace" fill="currentColor" opacity=".6">antigens (orange)</text>
+   ${arm(-1)}${arm(1)}
+   <g class="part" data-p="hinge heavy"><path d="M196 266L198 230M224 266L222 230" stroke="#8a96a6" stroke-width="10" stroke-linecap="round"/></g>
+   <g class="part" data-p="ss"><path d="M199 240H221M199 254H221" stroke="#e8c23a" stroke-width="3.5" stroke-linecap="round"/></g>
+   ${dom(193,292,'#2a8a84','CH2','fc heavy')}${dom(227,292,'#2a8a84','CH2','fc heavy')}
+   ${dom(193,340,'#1f6f6a','CH3','fc heavy')}${dom(227,340,'#1f6f6a','CH3','fc heavy')}
+   <g font-family="IBM Plex Mono,monospace" font-size="11" fill="currentColor" opacity=".75">
+     <text x="60" y="210">Fab</text><text x="345" y="210">Fab</text><text x="262" y="330">Fc</text>
+     <path d="M86 206L110 196M343 206L318 196M258 326L246 322" stroke="currentColor" stroke-width="1" opacity=".5"/>
+   </g>
+   <text x="210" y="392" text-anchor="middle" font-size="10" font-family="IBM Plex Mono,monospace" fill="currentColor" opacity=".55">teal = heavy · pink = light · yellow = S–S bonds</text>
+  </svg>`}
+
+/* --- ANA HEp-2 field generator --- */
+const ANA_CELLS=[[78,76,12],[196,58,-18],[330,72,26],[72,214,-30],[186,204,6],[338,226,40]],ANA_MIT=[265,140];
+function anaSVG(pid,{titre=640,seed=7,small=false}={}){
+  const R=rng(seed+pid.length*31),G='#5dff8a',fid=uid('f'),gid=uid('gr');
+  const mult={80:.5,160:.62,320:.76,640:.9,1280:1,2560:1}[titre]||.9;
+  const inEll=(rx,ry)=>{for(let k=0;k<30;k++){const x=(R()*2-1)*rx,y=(R()*2-1)*ry;if(x*x/(rx*rx)+y*y/(ry*ry)<=1)return[x,y]}return[0,0]};
+  const dots=(n,rx,ry,r0,r1,o0,o1,avoid)=>{let s='';for(let i=0;i<n;i++){let p=inEll(rx,ry);if(avoid&&avoid(p))continue;s+=`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${(r0+R()*(r1-r0)).toFixed(2)}" fill="${G}" opacity="${(o0+R()*(o1-o0)).toFixed(2)}"/>`}return s};
+  const NX=27,NY=22,CX=48,CY=40;
+  let cells='';
+  ANA_CELLS.forEach(([x,y,rot])=>{
+    const nl=[[-8,-5,5,4],[7,4,4.5,3.5],[2,-9,3.5,3]];
+    const inNl=p=>nl.some(([a,b,c,d])=>((p[0]-a)**2/(c*c)+(p[1]-b)**2/(d*d))<1.4);
+    const inNuc=p=>p[0]*p[0]/(NX*NX)+p[1]*p[1]/(NY*NY)<1.08;
+    let cyto=`<ellipse rx="${CX}" ry="${CY}" fill="#0a1a10" opacity=".95"/>`,nuc='',extra='';
+    const nlDark=nl.map(([a,b,c,d])=>`<ellipse cx="${a}" cy="${b}" rx="${c}" ry="${d}" fill="#020504" opacity=".85"/>`).join('');
+    switch(pid){
+      case 'hom':nuc=`<ellipse rx="${NX}" ry="${NY}" fill="url(#${gid})"/>`+nl.map(([a,b,c,d])=>`<ellipse cx="${a}" cy="${b}" rx="${c}" ry="${d}" fill="#020504" opacity=".25"/>`).join('');break;
+      case 'dfs':nuc=`<ellipse rx="${NX}" ry="${NY}" fill="${G}" opacity=".3"/>`+dots(260,NX,NY,.6,1.5,.25,1)+nl.map(([a,b,c,d])=>`<ellipse cx="${a}" cy="${b}" rx="${c}" ry="${d}" fill="#020504" opacity=".35"/>`).join('');break;
+      case 'fsp':nuc=`<ellipse rx="${NX}" ry="${NY}" fill="${G}" opacity=".22"/>`+dots(240,NX,NY,.55,.95,.5,1,inNl)+nlDark;break;
+      case 'csp':nuc=`<ellipse rx="${NX}" ry="${NY}" fill="${G}" opacity=".14"/>`+dots(70,NX*.95,NY*.95,1.3,2.4,.55,1,inNl)+nlDark;break;
+      case 'cen':nuc=`<ellipse rx="${NX}" ry="${NY}" fill="${G}" opacity=".05"/>`+dots(46+Math.floor(R()*20),NX*.92,NY*.92,1.05,1.45,.85,1);break;
+      case 'nuc':nuc=`<ellipse rx="${NX}" ry="${NY}" fill="${G}" opacity=".1"/>`+nl.map(([a,b,c,d])=>`<ellipse cx="${a}" cy="${b}" rx="${c+.6}" ry="${d+.6}" fill="${G}" opacity=".8"/>`+dots(6,c,d,.7,1.2,.9,1).replace(/cx="(-?[\d.]+)" cy="(-?[\d.]+)"/g,(m,p,q)=>`cx="${(+p+a).toFixed(1)}" cy="${(+q+b).toFixed(1)}"`)).join('');break;
+      case 'dot':nuc=`<ellipse rx="${NX}" ry="${NY}" fill="${G}" opacity=".06"/>`+dots(6+Math.floor(R()*9),NX*.8,NY*.8,1.9,2.6,.9,1);break;
+      case 'env':nuc=`<ellipse rx="${NX}" ry="${NY}" fill="${G}" opacity=".1"/><ellipse rx="${NX-1}" ry="${NY-1}" fill="none" stroke="${G}" stroke-width="2.6" opacity=".95"/>`;break;
+      case 'cyt':nuc=`<ellipse rx="${NX}" ry="${NY}" fill="#020504"/>`;cyto+=`<ellipse rx="${CX}" ry="${CY}" fill="${G}" opacity=".08"/>`+dots(220,CX*.97,CY*.97,.55,1.05,.45,1,inNuc);break;
+      case 'ama':{nuc=`<ellipse rx="${NX}" ry="${NY}" fill="#020504"/>`;let sq='';for(let i=0;i<80;i++){const p=inEll(CX*.95,CY*.95);if(inNuc(p))continue;const a=R()*6.28,l=2+R()*4;sq+=`<path d="M${p[0].toFixed(1)} ${p[1].toFixed(1)}q${(Math.cos(a)*l).toFixed(1)} ${(Math.sin(a)*l).toFixed(1)} ${(Math.cos(a+.8)*l*1.6).toFixed(1)} ${(Math.sin(a+.8)*l*1.6).toFixed(1)}" stroke="${G}" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="${(.5+R()*.5).toFixed(2)}"/>`}
+        cyto+=`<ellipse rx="${CX}" ry="${CY}" fill="${G}" opacity=".1"/>`+sq;break;}
+    }
+    cells+=`<g transform="translate(${x} ${y}) rotate(${rot})">${cyto}<g filter="url(#${fid})">${nuc}${extra}</g></g>`;
+  });
+  /* mitotic cell */
+  const [mx,my]=ANA_MIT;let plate='',mc=`<circle r="34" fill="#0a1a10"/>`;
+  const band=(n,o0,o1,r0,r1)=>{let s='';for(let i=0;i<n;i++){const x=(R()*2-1)*6,y=(R()*2-1)*22;s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(r0+R()*(r1-r0)).toFixed(2)}" fill="${G}" opacity="${(o0+R()*(o1-o0)).toFixed(2)}"/>`}return s};
+  switch(pid){
+    case 'hom':plate=`<rect x="-7" y="-23" width="14" height="46" rx="6" fill="${G}" opacity=".95"/>`;break;
+    case 'dfs':plate=`<rect x="-7" y="-23" width="14" height="46" rx="6" fill="${G}" opacity=".55"/>`+band(60,.4,1,.6,1.3);mc+=`<circle r="32" fill="${G}" opacity=".12"/>`;break;
+    case 'fsp':case 'csp':mc+=`<circle r="32" fill="${G}" opacity="${pid==='fsp'?.22:.15}"/>`+dots(pid==='fsp'?120:40,30,30,pid==='fsp'?.5:1.1,pid==='fsp'?.9:2,.4,.9);plate=`<rect x="-7" y="-23" width="14" height="46" rx="6" fill="#020504" opacity=".95"/>`;break;
+    case 'cen':plate=band(40,.85,1,1,1.4);break;
+    case 'nuc':mc+=`<circle r="30" fill="${G}" opacity=".08"/>`;plate=`<rect x="-6" y="-22" width="12" height="44" rx="5" fill="#020504" opacity=".8"/>`;break;
+    case 'dot':mc+=dots(8,26,26,1.6,2.2,.7,1);break;
+    case 'env':plate='';break;
+    case 'cyt':mc+=dots(150,32,32,.5,1,.45,1,p=>Math.abs(p[0])<8&&Math.abs(p[1])<24);plate=`<rect x="-7" y="-23" width="14" height="46" rx="6" fill="#020504"/>`;break;
+    case 'ama':{let sq='';for(let i=0;i<50;i++){const p=inEll(31,31);if(Math.abs(p[0])<8&&Math.abs(p[1])<24)continue;const a=R()*6.28,l=2+R()*4;sq+=`<path d="M${p[0].toFixed(1)} ${p[1].toFixed(1)}q${(Math.cos(a)*l).toFixed(1)} ${(Math.sin(a)*l).toFixed(1)} ${(Math.cos(a+.8)*l*1.6).toFixed(1)} ${(Math.sin(a+.8)*l*1.6).toFixed(1)}" stroke="${G}" stroke-width="1.5" fill="none" opacity="${(.5+R()*.5).toFixed(2)}"/>`}mc+=sq;break;}
+  }
+  const mit=`<g transform="translate(${mx} ${my}) rotate(-20)">${mc}<g filter="url(#${fid})">${plate}</g></g>`;
+  return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${pid} ANA pattern">
+   <defs><filter id="${fid}" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="${small?0.9:0.7}" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+   <radialGradient id="${gid}" cx=".45" cy=".42" r=".7"><stop offset="0" stop-color="#9dffb8"/><stop offset=".7" stop-color="${G}" stop-opacity=".9"/><stop offset="1" stop-color="${G}" stop-opacity=".55"/></radialGradient>
+   <radialGradient id="${gid}v" cx=".5" cy=".5" r=".75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".75"/></radialGradient></defs>
+   <rect width="400" height="300" fill="#020504"/>
+   <g opacity="${mult}">${cells}${mit}</g>
+   <rect width="400" height="300" fill="url(#${gid}v)"/>
+  </svg>`}
+
+/* --- ELISA well scene --- */
+const SITES=[100,180,260,340],BLK=[60,140,220,300,380];
+function yInv(x,top,col,{enz=false,label=''}={}){ /* inverted Y: arm tips at y=top, stem up */
+  return `<path d="M${x-11} ${top}L${x} ${top-15}L${x+11} ${top}M${x} ${top-15}V${top-34}" stroke="${col}" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>${enz?`<g transform="translate(${x} ${top-44})"><path d="M0 -9L2.6 -3 9 -2.6 4 1.8 5.6 8.5 0 5 -5.6 8.5 -4 1.8 -9 -2.6 -2.6 -3z" fill="#2f9d5d" stroke="#1f6b3f" stroke-width="1"/></g>`:''}`}
+function yUp(x,base,col){return `<path d="M${x} ${base}V${base-20}M${x} ${base-20}L${x-11} ${base-34}M${x} ${base-20}L${x+11} ${base-34}" stroke="${col}" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`}
+const blob=(x,y,s=1,c='#e8903c')=>`<path d="M${x-9*s} ${y}c0-7 6-9 9-9s9 2 9 9-5 8-9 8-9-1-9-8z" fill="${c}"/>`;
+const star=(x,y)=>`<g transform="translate(${x} ${y})"><path d="M0 -9L2.6 -3 9 -2.6 4 1.8 5.6 8.5 0 5 -5.6 8.5 -4 1.8 -9 -2.6 -2.6 -3z" fill="#2f9d5d" stroke="#1f6b3f" stroke-width="1"/></g>`;
+function molecule(k,pos){
+  const S=SITES;let s='';
+  switch(k){
+    case 'ag':S.forEach(x=>s+=blob(x,252));break;
+    case 'blk':BLK.forEach(x=>s+=`<circle cx="${x}" cy="254" r="7" fill="#aab4be"/><circle cx="${x+9}" cy="257" r="4" fill="#bcc5cd"/>`);break;
+    case 'cap':S.forEach(x=>s+=yUp(x,260,'#2a8a84'));break;
+    case 'sag':if(pos)S.forEach(x=>s+=blob(x,222));break;
+    case 'pab':if(pos)S.forEach(x=>s+=yInv(x,242,'#8a4fb0'));break;
+    case 'sec':if(pos)S.forEach(x=>s+=yInv(x,206,'#c0702a',{enz:true}));break;
+    case 'det':if(pos)S.forEach(x=>s+=yInv(x,212,'#c0702a',{enz:true}));break;
+    case 'pri':S.forEach(x=>s+=yInv(x,242,'#c0702a',{enz:true}));break;
+    case 'comp':S.forEach((x,i)=>{const lab=pos?i===2:true;s+=blob(x,222)+(lab?star(x,204):'')});break;
+  }
+  return s}
+function floaters(k,pos){
+  const pts=[[130,120],[230,96],[320,132],[180,160]];let s='';
+  const one=(x,y)=>{switch(k){case 'pab':return pos?`<g transform="translate(${x} ${y}) rotate(25)">${yInv(0,0,'#8a4fb0')}</g>`:'';
+    case 'sec':case 'det':case 'pri':return `<g transform="translate(${x} ${y}) rotate(-20)">${yInv(0,0,'#c0702a',{enz:true})}</g>`;
+    case 'sag':return pos?blob(x,y):'';
+    case 'comp':return blob(x,y)+(pos&&x!==230?'':star(x,y-18));
+    default:return ''}};
+  pts.forEach(([x,y])=>s+=one(x,y));return s}
+
+/* ===================== 3D engine (from MicroSight) ===================== */
+const TAU=Math.PI*2;
+const M4={
+ id(){const m=new Float32Array(16);m[0]=m[5]=m[10]=m[15]=1;return m},
+ mul(a,b){const o=new Float32Array(16);for(let i=0;i<4;i++)for(let j=0;j<4;j++){let s=0;for(let k=0;k<4;k++)s+=a[k*4+j]*b[i*4+k];o[i*4+j]=s}return o},
+ persp(f,asp,n,fr){const t=1/Math.tan(f/2),m=new Float32Array(16);m[0]=t/asp;m[5]=t;m[10]=(fr+n)/(n-fr);m[11]=-1;m[14]=2*fr*n/(n-fr);return m},
+ T(x,y,z){const m=M4.id();m[12]=x;m[13]=y;m[14]=z;return m},
+ S(s){const m=M4.id();m[0]=m[5]=m[10]=s;return m},
+ RX(a){const m=M4.id(),c=Math.cos(a),s=Math.sin(a);m[5]=c;m[6]=s;m[9]=-s;m[10]=c;return m},
+ RY(a){const m=M4.id(),c=Math.cos(a),s=Math.sin(a);m[0]=c;m[2]=-s;m[8]=s;m[10]=c;return m},
+ RZ(a){const m=M4.id(),c=Math.cos(a),s=Math.sin(a);m[0]=c;m[1]=s;m[4]=-s;m[5]=c;return m},
+ xp(m,p){return [m[0]*p[0]+m[4]*p[1]+m[8]*p[2]+m[12],m[1]*p[0]+m[5]*p[1]+m[9]*p[2]+m[13],m[2]*p[0]+m[6]*p[1]+m[10]*p[2]+m[14],m[3]*p[0]+m[7]*p[1]+m[11]*p[2]+m[15]]},
+ xn(m,n){const v=[m[0]*n[0]+m[4]*n[1]+m[8]*n[2],m[1]*n[0]+m[5]*n[1]+m[9]*n[2],m[2]*n[0]+m[6]*n[1]+m[10]*n[2]];const l=Math.hypot(...v)||1;return [v[0]/l,v[1]/l,v[2]/l]},
+ place(at,rot,sc){let m=M4.T(at[0],at[1],at[2]);if(rot){m=M4.mul(m,M4.RZ(rot[2]||0));m=M4.mul(m,M4.RY(rot[1]||0));m=M4.mul(m,M4.RX(rot[0]||0))}if(sc)m=M4.mul(m,M4.S(sc));return m}
+};
+const V3={add:(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]],sub:(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],k:(a,s)=>[a[0]*s,a[1]*s,a[2]*s],dot:(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],
+ cross:(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],nrm:a=>{const l=Math.hypot(a[0],a[1],a[2])||1;return [a[0]/l,a[1]/l,a[2]/l]},len:a=>Math.hypot(a[0],a[1],a[2])};
+const hex3=h=>{const n=parseInt(h.slice(1),16);return [(n>>16)/255,(n>>8&255)/255,(n&255)/255]};
+
+/* ---- geometry: {p:[],n:[],i:[]} ---- */
+function geo(){return {p:[],n:[],i:[]}}
+function merge(...gs){const o=geo();gs.forEach(g=>{if(!g)return;const b=o.p.length/3;o.p.push(...g.p);o.n.push(...g.n);for(const x of g.i)o.i.push(x+b)});return o}
+function mergeInto(o,g){const b=o.p.length/3;for(let k=0;k<g.p.length;k++){o.p.push(g.p[k]);o.n.push(g.n[k])}for(const x of g.i)o.i.push(x+b);return o}
+function xform(g,m){const o={p:[],n:[],i:g.i.slice()};for(let k=0;k<g.p.length;k+=3){const p=M4.xp(m,[g.p[k],g.p[k+1],g.p[k+2]]);o.p.push(p[0],p[1],p[2]);const n=M4.xn(m,[g.n[k],g.n[k+1],g.n[k+2]]);o.n.push(n[0],n[1],n[2])}return o}
+function gridIdx(g,rows,cols){for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const a=j*(cols+1)+i,b=a+cols+1;g.i.push(a,b,a+1,b,b+1,a+1)}}
+function smooth(g){const key=k=>Math.round(g.p[k]*1e3)+','+Math.round(g.p[k+1]*1e3)+','+Math.round(g.p[k+2]*1e3);const acc={};const n=new Array(g.p.length).fill(0);
+ for(let t=0;t<g.i.length;t+=3){const a=g.i[t]*3,b=g.i[t+1]*3,c=g.i[t+2]*3;const A=[g.p[a],g.p[a+1],g.p[a+2]],B=[g.p[b],g.p[b+1],g.p[b+2]],C=[g.p[c],g.p[c+1],g.p[c+2]];const f=V3.cross(V3.sub(B,A),V3.sub(C,A));
+  for(const v of[a,b,c]){const kk=key(v);const s=acc[kk]||(acc[kk]=[0,0,0]);s[0]+=f[0];s[1]+=f[1];s[2]+=f[2]}}
+ for(let k=0;k<g.p.length;k+=3){const s=V3.nrm(acc[key(k)]||[0,1,0]);n[k]=s[0];n[k+1]=s[1];n[k+2]=s[2]}g.n=n;return g}
+function sphere(rx,ry,rz,ws,hs,disp){ry=ry==null?rx:ry;rz=rz==null?rx:rz;ws=ws||28;hs=hs||18;const g=geo();
+ for(let j=0;j<=hs;j++){const ph=j/hs*Math.PI;for(let i=0;i<=ws;i++){const th=i/ws*Math.PI*2;const d=[Math.sin(ph)*Math.cos(th),Math.cos(ph),Math.sin(ph)*Math.sin(th)];const r=disp?disp(d):1;
+  g.p.push(rx*d[0]*r,ry*d[1]*r,rz*d[2]*r);const n=V3.nrm([d[0]/rx,d[1]/ry,d[2]/rz]);g.n.push(n[0],n[1],n[2])}}
+ gridIdx(g,hs,ws);return disp?smooth(g):g}
+function lathe(prof,seg){seg=seg||32;const g=geo();const L=prof.length;
+ for(let k=0;k<L;k++){const a=prof[Math.max(0,k-1)],b=prof[Math.min(L-1,k+1)];let nr=b[1]-a[1],ny=-(b[0]-a[0]);const l=Math.hypot(nr,ny)||1;nr/=l;ny/=l;
+  for(let i=0;i<=seg;i++){const th=i/seg*Math.PI*2,c=Math.cos(th),s=Math.sin(th);g.p.push(prof[k][0]*c,prof[k][1],prof[k][0]*s);g.n.push(nr*c,ny,nr*s)}}
+ gridIdx(g,L-1,seg);return g}
+function tube(pts,rad,rs,caps){rs=rs||12;const g=geo();const n=pts.length;if(n<2)return g;const R=typeof rad==='function'?rad:()=>rad;
+ let T=V3.nrm(V3.sub(pts[1],pts[0]));let N=Math.abs(T[1])<.9?V3.nrm(V3.cross(T,[0,1,0])):V3.nrm(V3.cross(T,[1,0,0]));
+ const frames=[];for(let k=0;k<n;k++){const t=k===0?V3.sub(pts[1],pts[0]):k===n-1?V3.sub(pts[n-1],pts[n-2]):V3.sub(pts[k+1],pts[k-1]);T=V3.nrm(t);N=V3.nrm(V3.sub(N,V3.k(T,V3.dot(N,T))));frames.push([T,N,V3.cross(T,N)])}
+ for(let k=0;k<n;k++){const [T,N,B]=frames[k];const r=R(k/(n-1));for(let i=0;i<=rs;i++){const th=i/rs*Math.PI*2,c=Math.cos(th),s=Math.sin(th);const d=[N[0]*c+B[0]*s,N[1]*c+B[1]*s,N[2]*c+B[2]*s];g.p.push(pts[k][0]+d[0]*r,pts[k][1]+d[1]*r,pts[k][2]+d[2]*r);g.n.push(d[0],d[1],d[2])}}
+ gridIdx(g,n-1,rs);
+ if(caps){for(const e of[0,n-1]){const T=frames[e][0],sg=e?1:-1;const c=g.p.length/3;g.p.push(...pts[e]);g.n.push(T[0]*sg,T[1]*sg,T[2]*sg);const st=e*(rs+1);
+  for(let i=0;i<rs;i++){const a=g.p.length/3;const k1=(st+i)*3,k2=(st+i+1)*3;g.p.push(g.p[k1],g.p[k1+1],g.p[k1+2],g.p[k2],g.p[k2+1],g.p[k2+2]);g.n.push(T[0]*sg,T[1]*sg,T[2]*sg,T[0]*sg,T[1]*sg,T[2]*sg);g.i.push(c,a,a+1)}}}
+ return g}
+function torus(R,r,ts,rs){ts=ts||32;rs=rs||10;const g=geo();for(let j=0;j<=ts;j++){const u=j/ts*Math.PI*2;for(let i=0;i<=rs;i++){const v=i/rs*Math.PI*2;const n=[Math.cos(v)*Math.cos(u),Math.sin(v),Math.cos(v)*Math.sin(u)];g.p.push((R+r*Math.cos(v))*Math.cos(u),r*Math.sin(v),(R+r*Math.cos(v))*Math.sin(u));g.n.push(...n)}}gridIdx(g,ts,rs);return g}
+
+/* ---- viewer ---- */
+const VS=`attribute vec3 aP;attribute vec3 aN;uniform mat4 uM,uR,uV,uP;varying vec3 vN;varying vec3 vNo;varying vec3 vO;varying vec3 vW;varying float vZ;
+void main(){vec4 o=uM*vec4(aP,1.);vO=aP;vNo=mat3(uM)*aN;vec4 w=uR*o;vZ=w.z;vN=mat3(uR)*vNo;vec4 v=uV*w;vW=v.xyz;gl_Position=uP*v;}`;
+const FS=`#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+varying vec3 vN;varying vec3 vNo;varying vec3 vO;varying vec3 vW;varying float vZ;uniform mat4 uR;uniform vec3 uC,uIn;uniform float uA,uClip,uCut,uSh,uTx;
+float h(vec3 p){return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5453);}
+float n3(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(h(i),h(i+vec3(1,0,0)),f.x),mix(h(i+vec3(0,1,0)),h(i+vec3(1,1,0)),f.x),f.y),mix(mix(h(i+vec3(0,0,1)),h(i+vec3(1,0,1)),f.x),mix(h(i+vec3(0,1,1)),h(i+vec3(1,1,1)),f.x),f.y),f.z);}
+float fb(vec3 p){return .6*n3(p)+.3*n3(p*2.07)+.1*n3(p*4.3);}
+void main(){if(uClip>.5&&vZ>uCut)discard;vec3 no=normalize(vNo);vec3 Vv=normalize(-vW);bool bf=dot(normalize(mat3(uR)*no),Vv)<-.02;vec3 col=bf?uIn:uC;if(bf)no=-no;
+float m=.5;if(uTx>0.){vec3 p=vO*uTx*5.;float e=.05;float b0=fb(p);vec3 g=vec3(fb(p+vec3(e,0,0))-b0,fb(p+vec3(0,e,0))-b0,fb(p+vec3(0,0,e))-b0)/e;
+ no=normalize(no-.06*(g-dot(g,no)*no));m=b0;col*=.86+.26*b0;col*=1.-.16*smoothstep(.62,.8,n3(p*2.6+3.1));}
+vec3 n=normalize(mat3(uR)*no);vec3 V=normalize(-vW);vec3 L1=normalize(vec3(.35,.55,.85));vec3 L2=normalize(vec3(-.65,-.3,.5));
+float d=max(dot(n,L1),0.)*.7+max(dot(n,L2),0.)*.2;float s=pow(max(dot(n,normalize(L1+V)),0.),uSh)*.38;float fr=pow(1.-abs(dot(n,V)),3.2);
+vec3 c=col*(.42+.05*n.y+d)+vec3(s)+fr*mix(col,vec3(.75,.85,1.),.4)*.35;float g2=dot(c,vec3(.299,.587,.114));c=mix(vec3(g2),c,1.4);
+float a=uA;if(uA<1.){a=clamp(uA+fr*.55,0.,1.);c=mix(c,vec3(.85,.92,1.),fr*.55);}
+gl_FragColor=vec4(c,a);}`;
+const V3D={gl:null,open:false};
+function viewer3D(canvas,lblLayer){
+ const gl=canvas.getContext('webgl',{antialias:true,alpha:true,premultipliedAlpha:false})||canvas.getContext('experimental-webgl');if(!gl)return null;
+ const ext=gl.getExtension('OES_element_index_uint');
+ const sh=(t,src)=>{const s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))console.warn(gl.getShaderInfoLog(s));return s};
+ const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);gl.useProgram(pr);
+ const loc={};['aP','aN'].forEach(k=>loc[k]=gl.getAttribLocation(pr,k));['uM','uR','uV','uP','uC','uIn','uA','uClip','uCut','uSh','uTx'].forEach(k=>loc[k]=gl.getUniformLocation(pr,k));
+ const st={parts:[],labels:[],yaw:.5,pitch:-.25,dist:6,spin:true,cut:false,cutV:9,lab:true,motion:true,t:0,t0:performance.now(),open0:0,wob:null,raf:0,R:2,dragging:false,lastT:performance.now()};
+ const upload=(p,g)=>{if(!p.b)p.b={p:gl.createBuffer(),n:gl.createBuffer(),i:gl.createBuffer()};gl.bindBuffer(gl.ARRAY_BUFFER,p.b.p);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(g.p),p.dyn?gl.DYNAMIC_DRAW:gl.STATIC_DRAW);
+  gl.bindBuffer(gl.ARRAY_BUFFER,p.b.n);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(g.n),p.dyn?gl.DYNAMIC_DRAW:gl.STATIC_DRAW);const big=g.p.length/3>65535;
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,p.b.i);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,big&&ext?new Uint32Array(g.i):new Uint16Array(g.i),gl.STATIC_DRAW);p.cnt=g.i.length;p.it=big&&ext?gl.UNSIGNED_INT:gl.UNSIGNED_SHORT};
+ function load(model){st.parts.forEach(p=>{if(p.b){gl.deleteBuffer(p.b.p);gl.deleteBuffer(p.b.n);gl.deleteBuffer(p.b.i)}});
+  st.parts=model.parts.filter(p=>p.g&&p.g.i.length);st.parts.forEach(p=>upload(p,p.g));st.labels=model.labels;st.wob=model.wob;
+  const lo=[1e9,1e9,1e9],hi=[-1e9,-1e9,-1e9];st.parts.forEach(p=>{for(let k=0;k<p.g.p.length;k+=3)for(let j=0;j<3;j++){lo[j]=Math.min(lo[j],p.g.p[k+j]);hi[j]=Math.max(hi[j],p.g.p[k+j])}});st.c=[0,1,2].map(j=>(lo[j]+hi[j])/2);let R=0;st.parts.forEach(p=>{for(let k=0;k<p.g.p.length;k+=3)R=Math.max(R,Math.hypot(p.g.p[k]-st.c[0],p.g.p[k+1]-st.c[1],p.g.p[k+2]-st.c[2]))});st.R=Math.min(3.4,Math.max(1.1,R));st.cutV=st.cut?0:st.R+1;
+  st.dist=st.R*3.2;st.open0=performance.now();
+  lblLayer.innerHTML=st.labels.map((l,i)=>`<div class="l3${l.inner?' inner':''}" data-i="${i}"><i></i><span>${esc(l.t)}</span></div>`).join('');st.lblEls=[...lblLayer.children]}
+ function frame(now){if(st.inline?!st.alive():!V3D.open){st.raf=0;return}st.raf=requestAnimationFrame(frame);
+  const dt=Math.min(.05,(now-st.lastT)/1000);st.lastT=now;if(st.motion)st.t+=dt;if(st.spin&&!st.dragging)st.yaw+=dt*.35;
+  const tgt=st.cut?0:st.R+1;st.cutV+=(tgt-st.cutV)*Math.min(1,dt*5);
+  const w=canvas.clientWidth,h=canvas.clientHeight,dpr=Math.min(2,window.devicePixelRatio||1);if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr)}
+  gl.viewport(0,0,canvas.width,canvas.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);
+  const e=Math.min(1,(now-st.open0)/700),ease=1+2.2*Math.pow(e-1,3)+1.2*Math.pow(e-1,2);const sc=.35+.65*ease;
+  let R=M4.mul(M4.RX(st.pitch),M4.RY(st.yaw));R=M4.mul(R,M4.S(sc));if(st.wob&&st.motion)R=M4.mul(R,st.wob(st.t));R=M4.mul(R,M4.T(-st.c[0],-st.c[1],-st.c[2]));
+  const Vm=M4.T(0,0,-st.dist*Math.max(1,.85*h/Math.max(1,w),h<600?h/Math.max(h*.5,h-150):1)),P=M4.persp(.72,w/Math.max(1,h),.1,100);
+  gl.uniformMatrix4fv(loc.uR,false,R);gl.uniformMatrix4fv(loc.uV,false,Vm);gl.uniformMatrix4fv(loc.uP,false,P);gl.uniform1f(loc.uCut,st.cutV);
+  const draw=p=>{if(p.dyn&&st.motion){upload(p,p.dyn(st.t))}gl.uniformMatrix4fv(loc.uM,false,p.anim&&st.motion?p.anim(st.t):M4.id());
+   gl.uniform3fv(loc.uC,p.c);gl.uniform3fv(loc.uIn,p.inner);gl.uniform1f(loc.uA,p.a);gl.uniform1f(loc.uClip,p.clip?1:0);gl.uniform1f(loc.uSh,p.shine);gl.uniform1f(loc.uTx,p.tx);
+   gl.bindBuffer(gl.ARRAY_BUFFER,p.b.p);gl.enableVertexAttribArray(loc.aP);gl.vertexAttribPointer(loc.aP,3,gl.FLOAT,false,0,0);gl.bindBuffer(gl.ARRAY_BUFFER,p.b.n);gl.enableVertexAttribArray(loc.aN);gl.vertexAttribPointer(loc.aN,3,gl.FLOAT,false,0,0);
+   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,p.b.i);gl.drawElements(gl.TRIANGLES,p.cnt,p.it,0)};
+  gl.disable(gl.BLEND);gl.depthMask(true);st.parts.filter(p=>p.a>=1).forEach(draw);
+  gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);st.parts.filter(p=>p.a<1).forEach(draw);gl.depthMask(true);
+  if(st.lblEls){const show=st.lab&&e>=1;const PV=M4.mul(P,M4.mul(Vm,R));st.lblEls.forEach((el,i)=>{const l=st.labels[i];if(!show||(l.inner&&!st.cut)){el.style.opacity=0;return}
+   const q=M4.xp(PV,l.p);const wq=M4.xp(R,l.p);const x=(q[0]/q[3]*.5+.5)*w,y=(1-(q[1]/q[3]*.5+.5))*h;if(!isFinite(x)||!isFinite(y)){el.style.opacity=0;return}const behind=wq[2]<-st.R*.25&&!l.inner;
+   el.style.transform=`translate(${x}px,${y}px)`;el.style.opacity=behind?.28:1;el.classList.toggle('lft',x>w*.6);const lw=el.offsetWidth;if(x>w*.6&&x-lw<4)el.style.transform=`translate(${Math.min(w-4,lw+4)}px,${y}px)`;else if(x<=w*.6&&x+lw>w-4)el.classList.add('lft')})}}
+ const api={st,load,start(){if(!st.raf){st.lastT=performance.now();st.raf=requestAnimationFrame(frame)}},reset(){st.yaw=.5;st.pitch=-.25;st.dist=st.R*3.2}};
+ const ptr=new Map();let pinch0=0,dist0=0;
+ canvas.addEventListener('pointerdown',e=>{canvas.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);st.dragging=true;if(ptr.size===2){const [a,b]=[...ptr.values()];pinch0=Math.hypot(a[0]-b[0],a[1]-b[1]);dist0=st.dist}});
+ canvas.addEventListener('pointermove',e=>{if(!ptr.has(e.pointerId))return;const o=ptr.get(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);
+  if(ptr.size===2){const [a,b]=[...ptr.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch0)st.dist=Math.max(st.R*1.3,Math.min(st.R*6,dist0*pinch0/d));return}
+  st.yaw+=(e.clientX-o[0])*.01;st.pitch=Math.max(-1.4,Math.min(1.4,st.pitch+(e.clientY-o[1])*.01))});
+ const up=e=>{ptr.delete(e.pointerId);if(!ptr.size)st.dragging=false;pinch0=0};canvas.addEventListener('pointerup',up);canvas.addEventListener('pointercancel',up);
+ canvas.addEventListener('wheel',e=>{if(st.inline&&!e.ctrlKey)return;e.preventDefault();st.dist=Math.max(st.R*1.3,Math.min(st.R*6,st.dist*(1+e.deltaY*.001)))},{passive:false});
+ return api}
+
+
+/* ===================== app ===================== */
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const REDUCE=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const store={get(k,d){try{const v=localStorage.getItem('ims.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('ims.'+k,JSON.stringify(v))}catch(e){}}};
+const rawGet=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1800)}
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const IGC=id=>`var(${IG.find(x=>x.id===id).k})`;
+
+/* ---------- name (shared with the other apps) ---------- */
+function userName(){const own=store.get('name',null);if(own&&(own.f||own.l))return own;
+  for(const k of ['hub.name','cs.name','chs.name','ptl.name','ms_name']){const n=rawGet(k);if(n&&(n.f||n.l))return n}return null}
+function syncName(){const n=userName(),b=$('#nameBtn');
+  if(n){b.innerHTML=`<span class="pav">${esc((n.f||n.l).charAt(0).toUpperCase())}</span>`;b.title=`${((n.f||'')+' '+(n.l||'')).trim()} · change name`}
+  else b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>'}
+function openName(){const n=userName()||{f:'',l:''};$('#nmF').value=n.f||'';$('#nmL').value=n.l||'';$('#nameDlg').hidden=false;setTimeout(()=>$('#nmF').focus(),30)}
+$('#nameBtn').onclick=openName;
+$('#nmSkip').onclick=()=>{$('#nameDlg').hidden=true;store.set('asked',1)};
+$('#nameForm').onsubmit=e=>{e.preventDefault();const f=$('#nmF').value.trim().slice(0,40),l=$('#nmL').value.trim().slice(0,40);if(!f){$('#nmF').focus();return}
+  const n={f,l};store.set('name',n);store.set('asked',1);try{if(!rawGet('hub.name'))localStorage.setItem('hub.name',JSON.stringify(n))}catch(x){}
+  $('#nameDlg').hidden=true;syncName();if(cur==='home')R.home();toast(`Welcome, ${f}`)};
+
+/* ---------- theme ---------- */
+const mq=matchMedia('(prefers-color-scheme: dark)');
+const T_ICO={auto:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',light:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',dark:'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>'};
+const theme=()=>store.get('theme','light');
+function applyTheme(){const t=theme(),dk=t==='dark'||(t==='auto'&&mq.matches);document.documentElement.classList.toggle('dk',dk);
+  $('#themeIco').innerHTML=T_ICO[t];$('#themeTag').hidden=t!=='auto';$('#themeBtn').title=`Theme: ${t==='auto'?'auto (follows your device)':t}`}
+$('#themeBtn').onclick=()=>{const o=['auto','light','dark'],n=o[(o.indexOf(theme())+1)%3];store.set('theme',n);applyTheme();toast(`Theme: ${n}`);if(cur==='ab')R.ab()};
+mq.addEventListener&&mq.addEventListener('change',applyTheme);
+
+/* ---------- Simple / Detailed ---------- */
+const level=()=>store.get('level','simple');
+function applyLevel(){const d=level()==='detailed';document.body.classList.toggle('detailed',d);$$('[data-lvl]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lvl===level()))}
+function setLevel(v){store.set('level',v);applyLevel();toast(v==='detailed'?'Detailed view: more depth for residents and doctors':'Simple view: clear basics')}
+const IC_SIMPLE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>',IC_DET='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 4l9 5-9 5-9-5z"/><path d="M3 14l9 5 9-5"/></svg>';
+const lvlSeg=()=>`<div class="seg lvlseg" role="group" aria-label="Detail level"><button type="button" data-lvl="simple" aria-pressed="${level()==='simple'}">${IC_SIMPLE}Simple</button><button type="button" data-lvl="detailed" aria-pressed="${level()==='detailed'}">${IC_DET}Detailed</button></div>`;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-lvl]');if(b)setLevel(b.dataset.lvl)});
+
+/* ---------- router ---------- */
+let cur='home';const R={};
+function go(t,opts={}){if(!R[t])t='home';cur=t;store.set('tab',t);
+  $$('.tabs [data-go]').forEach(b=>b.setAttribute('aria-selected',b.dataset.go===t));
+  $$('main .view').forEach(v=>v.hidden=v.dataset.view!==t);
+  if(!opts.keep)R[t]();
+  const tb=$(`.tabs [data-go="${t}"]`);tb&&tb.scrollIntoView&&tb.scrollIntoView({block:'nearest',inline:'nearest'});
+  try{if(location.protocol!=='about:'&&location.hash!=='#'+t)history.replaceState(null,'','#'+t)}catch(e){}
+  if(!opts.noscroll)window.scrollTo({top:0,behavior:REDUCE?'auto':'smooth'});
+  if(t!=='home')stopTalk();if(t!=='elisa')stopPlay()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){e.preventDefault();go(b.dataset.go)}});
+window.addEventListener('hashchange',()=>{const t=location.hash.slice(1);if(t&&t!==cur)go(t)});
+
+/* ===================== HOME ===================== */
+const FTOON=['g','m','a','hep','g','plate','hep','e'];
+const TOONS=[
+ {k:'g',x:60,y:5,w:132,d:5.2,line:'Only I can cross the placenta!',go:'ab'},
+ {k:'m',x:82,y:7,w:132,d:6,line:'First to arrive, with ten arms!',go:'ab'},
+ {k:'a',x:69,y:37,w:124,d:5.6,line:'I guard your gut and breast milk.',go:'ab'},
+ {k:'e',x:88,y:39,w:126,d:5,line:'Sneezing? Blame me and the mast cells!',go:'ab'},
+ {k:'hep',x:60,y:69,w:118,d:6.4,line:'Look at my nucleus under UV light!',go:'ana'},
+ {k:'plate',x:81,y:71,w:112,d:5.4,line:'Wash me well, or I turn yellow!',go:'elisa'}
+];
+let TI=0,TT=null;
+function stopTalk(){clearTimeout(TT)}
+function talk(){const hero=$('#hero');if(!hero||cur!=='home')return;const ts=$$('.toon',hero),b=$('#bub');if(!ts.length)return;
+  const i=TI%ts.length,t=ts[i];ts.forEach(x=>x.classList.toggle('talk',x===t));b.classList.remove('on');
+  setTimeout(()=>{b.textContent=TOONS[i].line;const hr=hero.getBoundingClientRect(),r=t.getBoundingClientRect(),w=b.offsetWidth,h=b.offsetHeight;
+    const rel=r=>({l:r.left-hr.left,t:r.top-hr.top,r:r.right-hr.left,b:r.bottom-hr.top});
+    /* resting box of each cartoon, widened by its full bob (10px) and hop (14px) range */
+    const box=el=>({l:el.offsetLeft-4,t:el.offsetTop-26,r:el.offsetLeft+el.offsetWidth+4,b:el.offsetTop+el.offsetHeight+4});
+    const me=box(t),cx=(me.l+me.r)/2,cy=(me.t+me.b)/2;
+    const M=8,G=10;
+    const blocks=$$('.toon',hero).map(box);const gr=$('.greet',hero);if(gr){const g=rel(gr.getBoundingClientRect());blocks.push({l:g.l,t:g.t,r:g.l+Math.min(g.r-g.l,(gr.querySelector('h2')||gr).scrollWidth+40),b:g.b})}
+    const hits=(x,y)=>blocks.some(o=>x<o.r+M&&x+w>o.l-M&&y<o.b+M&&y+h>o.t-M);
+    const ok=(x,y)=>x>=8&&y>=8&&x+w<=hr.width-8&&y+h<=hr.height-8&&!hits(x,y);
+    const cand=[];for(const dx of [0,-.3,.3,-.45,.45])cand.push(['up',cx-w/2+dx*w,me.t-h-G],['down',cx-w/2+dx*w,me.b+G]);
+    cand.push(['left',me.l-w-G,cy-h/2],['right',me.r+G,cy-h/2]);
+    let pos=cand.find(([,x,y])=>ok(x,y));
+    if(!pos){let best=null,bd=1e9;for(let y=8;y<=hr.height-h-8;y+=6)for(let x=8;x<=hr.width-w-8;x+=8){if(hits(x,y))continue;const d=Math.hypot(x+w/2-cx,y+h/2-cy);if(d<bd){bd=d;best=[y+h/2<cy?'up':'down',x,y]}}pos=best}
+    if(!pos)pos=['up',Math.max(8,Math.min(hr.width-w-8,cx-w/2)),8];
+    const [dir,x,y]=pos;b.className='bubble '+dir;b.style.left=x+'px';b.style.top=y+'px';
+    b.style.setProperty('--tx',Math.max(16,Math.min(w-16,cx-x))+'px');b.style.setProperty('--ty',Math.max(12,Math.min(h-12,cy-y))+'px');
+    requestAnimationFrame(()=>b.classList.add('on'))},200);
+  TI++;TT=setTimeout(talk,3600)}
+function greeting(){const h=new Date().getHours();return h<5?'Good night':h<12?'Good morning':h<17?'Good afternoon':h<22?'Good evening':'Good night'}
+let HQ=null;
+R.home=()=>{
+  const n=userName(),v=$('#v-home');
+  const hourIg=IG[new Date().getHours()%IG.length],dayPat=ANA[Math.floor(Date.now()/864e5)%ANA.length];
+  const cdone=Object.keys(store.get('cdone',{})).length;
+  v.innerHTML=`<div class="home">
+   <div>
+    <div class="hero" id="hero">
+      <div class="dots" aria-hidden="true"><span style="left:6%;top:12%;width:26px;height:26px"></span><span style="left:40%;top:86%;width:16px;height:16px;animation-delay:-2s"></span><span style="left:30%;top:8%;width:12px;height:12px;animation-delay:-4s"></span></div>
+      <div class="greet"><div class="g1"><svg viewBox="0 0 32 32">${new Date().getHours()<17&&new Date().getHours()>=5?'<circle cx="16" cy="16" r="6.5" fill="#f4b73c"/><g stroke="#f4b73c" stroke-width="2.4" stroke-linecap="round"><path d="M16 3v3.5M16 25.5V29M3 16h3.5M25.5 16H29M6.8 6.8l2.5 2.5M22.7 22.7l2.5 2.5M6.8 25.2l2.5-2.5M22.7 9.3l2.5-2.5"/></g>':'<path d="M21.5 20.5A9.5 9.5 0 0 1 11.5 6a10 10 0 1 0 14 13 9.4 9.4 0 0 1-4 1.5z" fill="#9db4e8"/>'}</svg><span>${greeting()}${n?',':''}</span></div>
+        <h2>${n?esc(((n.f||'')+' '+(n.l||'')).trim()):'Welcome to ImmunoSight'}</h2></div>
+      ${TOONS.map((t,i)=>`<button class="toon" type="button" data-go="${t.go}" aria-label="${t.go}" style="--tx:${t.x};--ty:${t.y};left:${t.x}%;top:${t.y}%;--w:clamp(${Math.round(t.w*.55)}px,${(t.w/14).toFixed(1)}vw,${t.w}px);--d:${t.d}s;--dl:${-i*.7}s;translate:-50% 0">${TOON[t.k]()}</button>`).join('')}
+      <div class="bubble" id="bub"></div>
+    </div>
+   </div>
+   <aside class="hside">
+    <div class="sh"><h3>Pattern of the day</h3></div>
+    <button class="card mini" data-pat="${dayPat.id}"><span class="go">›</span><span class="thumb">${anaSVG(dayPat.id,{titre:640,seed:3,small:true})}</span><span><span class="eyebrow">${dayPat.ac} · ANA</span><h4>${dayPat.name}</h4><p>${dayPat.ag.join(', ')}</p></span></button>
+    <div class="sh"><h3>Antibody of the hour</h3></div>
+    <button class="card mini hourcard" data-cls="${hourIg.id}" style="--el:${IGC(hourIg.id)}"><span class="go">›</span><span class="thumb lt">${TOON[hourIg.id]()}</span><span><span class="kv">${hourIg.form}</span><h4>${hourIg.name}</h4><p>${hourIg.simple}</p></span></button>
+    <div class="sh"><h3>Quick quiz</h3><span class="eyebrow">streak <b id="hqS">0</b></span></div>
+    <div class="card qq" id="hq"></div>
+    <div class="sh"><h3>Did you know?</h3></div>
+    <div class="card dyk">${shuffle(FACTS.map((f,i)=>[f,FTOON[i]])).slice(0,6).map(([f,t])=>`<div class="dk1"><span class="dkt">${TOON[t]()}</span><span>${f}</span></div>`).join('')}</div>
+   </aside></div>`;
+  $$('[data-pat]',v).forEach(b=>b.onclick=()=>{ANA_SEL=b.dataset.pat;go('ana')});
+  $$('[data-cls]',v).forEach(b=>b.onclick=()=>{AB_TAB='classes';AB_CLS=b.dataset.cls;go('ab')});
+  fitFacts();homeQuiz();stopTalk();TI=0;if(!REDUCE)TT=setTimeout(talk,700);
+};
+function fitFacts(){const d=$('.dyk');if(!d||innerWidth<=980)return;requestAnimationFrame(()=>{let k=d.children.length;while(k>1&&d.scrollHeight>d.clientHeight+1){d.lastElementChild.remove();k--}})}
+window.addEventListener('resize',()=>{if(cur==='home'&&innerWidth>980)R.home()});
+let HQS=0;
+function homeQuiz(){const q=genQ(pick(['ab','elisa','ana2'])),el=$('#hq');if(!el)return;
+  el.innerHTML=`<h4>${esc(q.q)}</h4><div class="qopts">${q.o.map((o,i)=>`<button type="button" data-i="${i}">${esc(o)}</button>`).join('')}</div><div class="qx" hidden></div>`;
+  $$('.qopts button',el).forEach(b=>b.onclick=()=>{if(el.dataset.done)return;el.dataset.done=1;const i=+b.dataset.i;
+    $$('.qopts button',el).forEach((x,j)=>{if(j===q.a)x.classList.add('ok')});if(i!==q.a){b.classList.add('no');HQS=0}else HQS++;
+    $('#hqS').textContent=HQS;const x=$('.qx',el);x.hidden=false;x.innerHTML=esc(q.x||'')+` <button class="btn" type="button" style="margin-left:6px;padding:4px 10px">Next</button>`;$('button',x).onclick=()=>{delete el.dataset.done;homeQuiz()}})}
+
+/* ===================== ANTIBODIES ===================== */
+const IC3D='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 22V12M21 7l-9 5-9-5"/></svg>';
+const today=()=>new Date().toISOString().slice(0,10);
+const b3d=()=>store.get('hint3d','')===today()?'':`<span class="tap3d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5a2 2 0 1 1 4 0v5"/><path d="M13 10V8a2 2 0 1 1 4 0v3"/><path d="M17 11a2 2 0 1 1 4 0v3a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-3.4L4.4 14a2 2 0 0 1 3.2-2.3L9 13"/></svg>Tap the picture to open it in 3D, full screen</span>`;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-o3]');if(b){const [k,i]=b.dataset.o3.split(':');if(store.get('hint3d','')!==today()){store.set('hint3d',today());$$('.tap3d').forEach(x=>x.remove())}open3D(k,+i)}});
+
+let AB_TAB=store.get('abtab','structure'),AB_CLS='g',AB_PART=null;
+R.ab=()=>{
+  const v=$('#v-ab');store.set('abtab',AB_TAB);
+  v.innerHTML=`<div class="pagehead"><div><div class="eyebrow">Antibodies (immunoglobulins)</div><h2>${{structure:'How an antibody is built',classes:'The five classes',response:'Primary vs secondary response',compare:'Compare the classes'}[AB_TAB]}</h2></div>
+    <div class="tools"><div class="seg" id="abSeg">${['structure','classes','response','compare'].map(k=>`<button type="button" data-ab="${k}" aria-pressed="${AB_TAB===k}">${k[0].toUpperCase()+k.slice(1)}</button>`).join('')}</div>${lvlSeg()}</div></div><div id="abBody"></div>`;
+  $$('[data-ab]',v).forEach(b=>b.onclick=()=>{AB_TAB=b.dataset.ab;R.ab()});
+  ({structure:abStructure,classes:abClasses,response:abResponse,compare:abCompare})[AB_TAB]();applyLevel();
+};
+function abStructure(){
+  $('#abBody').innerHTML=`<div class="ab"><div class="card abstage pic3d" id="abStage" data-o3="ab:0" title="Open in 3D">${b3d()}${structureSVG()}</div>
+   <div class="card"><div class="eyebrow">Tap a part</div><div class="partlist">${PARTS.map(p=>`<button class="chip" type="button" data-part="${p.id}" style="--sw:${p.col}" aria-pressed="${AB_PART===p.id}"><i></i>${p.name}</button>`).join('')}</div>
+   <div id="partInfo"></div>
+   <div class="note" style="margin-top:12px"><span>✂️</span><span><b>Enzyme digestion.</b> Papain cuts above the hinge → 2 Fab + 1 Fc. Pepsin cuts below the hinge → one F(ab′)₂ (both arms still joined) and small Fc pieces.</span></div></div></div>`;
+  $$('[data-part]').forEach(b=>b.onclick=()=>{AB_PART=AB_PART===b.dataset.part?null:b.dataset.part;showPart()});
+  showPart()}
+function showPart(){const st=$('#abStage'),info=$('#partInfo');$$('[data-part]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.part===AB_PART));
+  st.classList.toggle('ab-dim',!!AB_PART);$$('#abSvg .part').forEach(g=>g.classList.toggle('hl',!!AB_PART&&g.dataset.p.split(' ').includes(AB_PART)));
+  const p=PARTS.find(x=>x.id===AB_PART);
+  info.innerHTML=p?`<h3 style="margin:6px 0 4px;color:${p.col}">${p.name}</h3><p style="margin:0">${p.simple}</p><p class="dt" style="margin:8px 0 0;color:var(--ink-2)">${p.detail}</p>`
+   :`<h3 style="margin:6px 0 4px">A Y-shaped protein</h3><p style="margin:0">Every antibody has <b>2 heavy chains</b> and <b>2 light chains</b>. The two arms (<b>Fab</b>) grab antigen; the stem (<b>Fc</b>) calls in help: phagocytes, NK cells and complement.</p><p class="dt" style="margin:8px 0 0;color:var(--ink-2)">Each chain is folded into ~110-amino-acid immunoglobulin domains. The light chain has one variable (VL) and one constant (CL) domain; the heavy chain has one variable (VH) and three or four constant domains depending on class.</p>`;applyLevel()}
+function abClasses(){
+  const I=IG.find(x=>x.id===AB_CLS);
+  $('#abBody').innerHTML=`<div class="classes">${IG.map(c=>`<button class="cls" type="button" data-c="${c.id}" aria-pressed="${c.id===AB_CLS}" style="--el:${IGC(c.id)}">${TOON[c.id]()}<b>${c.name}</b><small>${c.pctTxt}</small></button>`).join('')}</div>
+   <div class="card clsview" style="--el:${IGC(I.id)}">
+    <div><div class="clsart pic3d" style="color:var(--ink-2)" data-o3="ab:${AB3.findIndex(x=>x.id===I.id)}" title="Open ${I.name} in 3D">${b3d()}${classArt(I.id)}</div>
+      <div class="bars" style="margin-top:12px"><div class="eyebrow">Share of serum antibody</div>${IG.map(c=>`<div class="r"><span>${c.name}</span><span class="t"><i style="width:${Math.max(1.2,c.pct)}%;background:${IGC(c.id)};opacity:${c.id===I.id?1:.35}"></i></span><span>${c.pctTxt}</span></div>`).join('')}</div></div>
+    <div><div class="kv">${I.heavy} heavy chain · ${I.form}</div><h2 style="margin:4px 0 6px;font-size:30px">${I.name}</h2><p style="margin:0 0 12px;font-size:15.5px">${I.simple}</p>
+     <dl class="facts"><dt>Shape</dt><dd>${I.form}</dd><dt>Adult serum</dt><dd>${I.range}</dd><dt>Crosses placenta</dt><dd>${I.placenta}</dd><dt>Activates complement</dt><dd>${I.comp}</dd>
+      <dt class="dt">Molecular weight</dt><dd class="dt">${I.mw}</dd><dt class="dt">Half-life</dt><dd class="dt">${I.half}</dd></dl>
+     <h4 style="margin:14px 0 2px">What it does</h4><ul class="tight">${I.roles.map(r=>`<li>${r}</li>`).join('')}</ul>
+     <div class="dt"><h4 style="margin:14px 0 2px">Deeper detail</h4><ul class="tight">${I.detail.map(r=>`<li>${r}</li>`).join('')}</ul></div>
+     <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px"><div><h4 style="margin:0 0 2px;color:var(--bad)">▲ High in</h4><ul class="tight">${I.high.map(r=>`<li>${r}</li>`).join('')}</ul></div><div><h4 style="margin:0 0 2px;color:var(--accent)">▼ Low in</h4><ul class="tight">${I.low.map(r=>`<li>${r}</li>`).join('')}</ul></div></div>
+    </div></div>`;
+  $$('[data-c]').forEach(b=>b.onclick=()=>{AB_CLS=b.dataset.c;abClasses();applyLevel()})}
+function abResponse(){
+  const X=d=>50+d*8.6,Yv=v=>250-v*200;
+  const curve=(pts)=>'M'+pts.map(([d,v])=>`${X(d).toFixed(1)} ${Yv(v).toFixed(1)}`).join(' L');
+  const gauss=(c,w,h,from,to,base=0)=>{const a=[];for(let d=from;d<=to;d+=.5){a.push([d,base+h*Math.exp(-((d-c)**2)/(2*w*w))])}return a};
+  const igmP=gauss(9,3,.42,0,34),iggP=[];const pg=d=>d<5?0:.32*(1-Math.exp(-(d-5)/4.5))*(d>20?Math.exp(-(d-20)/40):1);for(let d=0;d<=34;d+=.5)iggP.push([d,pg(d)]);
+  const v34=pg(34),igmS=gauss(39,2.2,.2,34,60),iggS=[];for(let d=34;d<=60;d+=.5)iggS.push([d,d<35.5?v34*Math.exp(-(d-34)/40):Math.max(v34,v34+(.95-v34)*(1-Math.exp(-(d-35.5)/2.4)))]);
+  $('#abBody').innerHTML=`<div class="ab"><div class="card resp"><svg viewBox="0 10 600 290" role="img" aria-label="Primary and secondary antibody response">
+     <g stroke="var(--line-2)" stroke-width="1"><path d="M50 250H580M50 40V250"/></g>
+     <path d="M${X(34)} 40V250" stroke="var(--muted)" stroke-dasharray="4 4"/>
+     <text x="${X(0)}" y="270" font-size="11" fill="var(--muted)" font-family="IBM Plex Mono,monospace">1st exposure</text>
+     <text x="${X(34)-30}" y="270" font-size="11" fill="var(--muted)" font-family="IBM Plex Mono,monospace">2nd exposure</text>
+     <text x="300" y="292" text-anchor="middle" font-size="11" fill="var(--muted)" font-family="IBM Plex Mono,monospace">days →</text>
+     <text x="18" y="150" transform="rotate(-90 18 150)" text-anchor="middle" font-size="11" fill="var(--muted)" font-family="IBM Plex Mono,monospace">antibody level</text>
+     <path d="${curve(igmP)}" stroke="${IGC('m')}" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="${curve(iggP)}" stroke="${IGC('g')}" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+     <path d="${curve(igmS)}" stroke="${IGC('m')}" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="${curve(iggS)}" stroke="${IGC('g')}" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+     <text x="${X(9)}" y="${Yv(.47)}" font-size="12" font-weight="700" fill="${IGC('m')}" font-family="Sora,sans-serif">IgM</text>
+     <text x="${X(24)}" y="${Yv(.37)}" font-size="12" font-weight="700" fill="${IGC('g')}" font-family="Sora,sans-serif">IgG</text>
+     <text x="${X(45)}" y="${Yv(.8)}" font-size="12" font-weight="700" fill="${IGC('g')}" font-family="Sora,sans-serif">IgG: faster, higher, lasts</text>
+     <text x="${X(14)}" y="30" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink-2)" font-family="Sora,sans-serif">Primary</text>
+     <text x="${X(47)}" y="30" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink-2)" font-family="Sora,sans-serif">Secondary</text>
+    </svg><div class="legend"><span><i style="background:${IGC('m')}"></i>IgM</span><span><i style="background:${IGC('g')}"></i>IgG</span></div></div>
+   <div class="card"><h3 style="margin:0 0 6px">First time vs second time</h3>
+    <ul class="tight"><li><b>Primary response:</b> slow (about a week), mostly <b>IgM</b>, then some IgG.</li><li><b>Secondary response:</b> memory B cells react within days, making much more <b>IgG</b> that lasts longer.</li><li>This is why vaccines and boosters work.</li><li><b>Specific IgM</b> in a test usually means a recent or current infection; <b>IgG alone</b> usually means past infection or immunity.</li></ul>
+    <div class="dt"><h4 style="margin:14px 0 2px">Deeper detail</h4><ul class="tight"><li><b>Class switching</b> (needs CD40L on T helper cells) changes IgM to IgG, IgA or IgE without changing specificity. Its failure causes hyper-IgM syndrome.</li><li><b>Affinity maturation</b> in germinal centres (somatic hypermutation) makes later antibodies bind more tightly.</li><li><b>IgG avidity testing</b> uses this: low-avidity IgG suggests infection within the last few months (useful in pregnancy for toxoplasma and CMV).</li><li>IgM can persist for months in some infections, and can be falsely positive, so interpret it with the clinical picture.</li></ul></div></div></div>`}
+function abCompare(){
+  $('#abBody').innerHTML=`<div class="card tblwrap"><table class="cmp"><thead><tr><th>Class</th><th>Shape</th><th>% of serum Ig</th><th>Adult serum</th><th>Placenta</th><th>Complement</th><th class="dt">Half-life</th><th>Best known for</th></tr></thead><tbody>
+   ${IG.map(c=>`<tr><td style="color:${IGC(c.id)}">${c.name}</td><td>${c.form}</td><td>${c.pctTxt}</td><td>${c.range}</td><td>${c.placenta.startsWith('Yes')?'Yes':'No'}</td><td>${c.comp.startsWith('Yes')?(c.id==='m'?'Strongest':'Yes'):'No'}</td><td class="dt">${c.half}</td><td>${c.roles[0]}</td></tr>`).join('')}
+   </tbody></table><p class="note" style="margin-top:12px"><span>💡</span><span><b>Memory trick:</b> the five classes spell <b>GAMED</b> (G, A, M, E, D). By amount in serum the order is IgG &gt; IgA &gt; IgM &gt; IgD &gt; IgE.</span></p></div>`;
+  applyLevel()}
+
+/* ===================== ELISA ===================== */
+let EL_T=store.get('elt','indirect'),EL_S=0,EL_POS=true,EL_PLAY=null;
+function stopPlay(){clearInterval(EL_PLAY);EL_PLAY=null}
+const sigOf=()=>EL_T==='competitive'?(EL_POS?.22:1):(EL_POS?1:.05);
+R.elisa=()=>{
+  const v=$('#v-elisa');store.set('elt',EL_T);const T=ELISA[EL_T];
+  v.innerHTML=`<div class="pagehead"><div><div class="eyebrow">Enzyme-linked immunosorbent assay</div><h2>ELISA lab: ${T.name}</h2><p>${T.use} <b>${T.signal}</b></p></div>
+    <div class="tools"><div class="seg">${Object.keys(ELISA).map(k=>`<button type="button" data-et="${k}" aria-pressed="${EL_T===k}">${ELISA[k].name}</button>`).join('')}</div>${lvlSeg()}</div></div>
+   <div class="el"><div><div class="wellbox" id="well"></div>
+     <div class="ctrls"><span class="eyebrow">Sample:</span><div class="seg"><button type="button" data-pos="1" aria-pressed="${EL_POS}">${EL_T==='competitive'?'High analyte':'Positive'}</button><button type="button" data-pos="0" aria-pressed="${!EL_POS}">${EL_T==='competitive'?'No analyte':'Negative'}</button></div>
+      <span style="flex:1"></span><button class="btn" id="elPrev" type="button">‹ Back</button><button class="btn dark" id="elNext" type="button">Next ›</button><button class="btn" id="elPlay" type="button">▶ Play</button></div></div>
+    <div class="card" style="--el:var(--accent)"><div class="stepnow" id="stepNow"></div><div class="steps" id="steps"></div><div id="reader"></div></div></div>`;
+  $$('[data-et]',v).forEach(b=>b.onclick=()=>{EL_T=b.dataset.et;EL_S=0;stopPlay();R.elisa()});
+  $$('[data-pos]',v).forEach(b=>b.onclick=()=>{EL_POS=b.dataset.pos==='1';$$('[data-pos]').forEach(x=>x.setAttribute('aria-pressed',x===b));drawWell()});
+  $('#elPrev').onclick=()=>{stopPlay();if(EL_S>0){EL_S--;drawWell()}};
+  $('#elNext').onclick=()=>{stopPlay();if(EL_S<T.steps.length-1){EL_S++;drawWell()}else{EL_S=0;drawWell()}};
+  $('#elPlay').onclick=()=>{if(EL_PLAY){stopPlay();$('#elPlay').textContent='▶ Play';return}if(EL_S>=T.steps.length-1)EL_S=0;drawWell();$('#elPlay').textContent='❚❚ Pause';
+    EL_PLAY=setInterval(()=>{if(EL_S>=T.steps.length-1){stopPlay();$('#elPlay').textContent='▶ Play';return}EL_S++;drawWell()},2600)};
+  drawWell();applyLevel()};
+function drawWell(){
+  const T=ELISA[EL_T],st=T.steps[EL_S],sig=sigOf();
+  const liqCol=st.liq==='sub'?`rgba(40,110,230,${(.12+.75*sig).toFixed(2)})`:st.liq==='stop'?`rgba(240,196,30,${(.12+.85*sig).toFixed(2)})`:st.wash?'rgba(150,200,240,.35)':st.liq||'transparent';
+  const order=['ag','cap','blk','sag','pab','pri','comp','sec','det'];
+  const last=st.show[st.show.length-1],incub=!st.wash&&st.liq&&st.liq!=='sub'&&st.liq!=='stop';
+  /* during an incubation the newest layer is shown floating in the liquid as well as bound */
+  const mols=order.map(k=>`<g class="mol${st.show.includes(k)?'':' off'}">${molecule(k,EL_POS)}</g>`).join('');
+  const washFx=st.wash?`<g opacity=".8">${[90,170,250,330].map((x,i)=>`<circle cx="${x}" cy="120" r="5" fill="none" stroke="#5aa6e0" stroke-width="2"><animate attributeName="cy" values="200;60" dur="1.4s" begin="${i*.3}s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0" dur="1.4s" begin="${i*.3}s" repeatCount="indefinite"/></circle>`).join('')}<text x="230" y="56" text-anchor="middle" font-size="13" font-weight="700" fill="#3b7fb8" font-family="Sora,sans-serif">washing…</text></g>`:'';
+  const flo=incub?`<g opacity=".85">${floaters(last,EL_POS)}</g>`:'';
+  $('#well').innerHTML=`<svg viewBox="0 0 460 300" role="img" aria-label="ELISA well, step ${EL_S+1}">
+    <defs><clipPath id="wclip"><path d="M44 30V240q0 24 24 24H392q24 0 24-24V30z"/></clipPath></defs>
+    <rect x="44" y="30" width="372" height="236" fill="#f7fafc" opacity=".55" clip-path="url(#wclip)"/>
+    <rect class="liquid" x="40" y="${st.liq||st.wash?40:300}" width="380" height="240" fill="${liqCol}" clip-path="url(#wclip)"/>
+    <g clip-path="url(#wclip)">${mols}${flo}${washFx}</g>
+    <path d="M44 22V240q0 24 24 24H392q24 0 24-24V22" stroke="#7d8d9c" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <text x="230" y="290" text-anchor="middle" font-size="11" fill="#7d8d9c" font-family="IBM Plex Mono,monospace">plastic well bottom</text>
+  </svg>`;
+  $('#stepNow').innerHTML=`<div class="eyebrow">Step ${EL_S+1} of ${T.steps.length}</div><h3>${st.t}</h3><p>${st.s}</p>${st.d?`<p class="dt" style="margin-top:6px;color:var(--muted);font-size:13.5px">${st.d}</p>`:''}`;
+  $('#steps').innerHTML=T.steps.map((s,i)=>`<button type="button" data-s="${i}" class="${i<EL_S?'done':i===EL_S?'cur':''}"><span class="n">${i<EL_S?'✓':i+1}</span>${s.t}</button>`).join('');
+  $$('#steps [data-s]').forEach(b=>b.onclick=()=>{stopPlay();EL_S=+b.dataset.s;drawWell()});
+  const rd=$('#reader');
+  if(st.read){const od=(0.06+2.3*sig+(Math.random()*.04)).toFixed(3),cut=.3;
+    const verdict=EL_T==='competitive'?(sig<.5?'Low OD → HIGH analyte':'High OD → low / no analyte'):(od>cut?'Reactive (above cut-off)':'Non-reactive (below cut-off)');
+    rd.innerHTML=`<div class="reader"><div><div class="eyebrow">OD 450 nm</div><div class="od">${od}</div></div><div><div class="verdict" style="color:${(EL_T==='competitive'?sig<.5:od>cut)?'var(--bad)':'var(--good)'}">${verdict}</div><div style="font-size:12.5px;color:var(--muted)">${EL_T==='competitive'?'Read the concentration from a downward-sloping standard curve.':'Example cut-off 0.300; each kit sets its own.'}</div></div></div>
+     <p class="dt" style="font-size:13px;color:var(--ink-2);margin:10px 0 0"><b>Quality check:</b> the run is valid only if the blank, negative and positive controls fall within their limits. A reactive screening result is confirmed with a different, supplemental test before reporting.</p>`}
+  else rd.innerHTML='';
+  $('#elPrev').disabled=EL_S===0;$('#elNext').textContent=EL_S>=T.steps.length-1?'↺ Restart':'Next ›';applyLevel()}
+
+/* ===================== ANA ===================== */
+let ANA_SEL='hom',ANA_TIT=640;
+R.ana=()=>{
+  const v=$('#v-ana');
+  v.innerHTML=`<div class="pagehead"><div><div class="eyebrow">Indirect immunofluorescence on HEp-2 cells</div><h2>ANA patterns</h2><p>The patient’s serum is put on a slide of HEp-2 cells; a fluorescent anti-human antibody shows where autoantibodies stuck. The pattern hints at which antibody it is.</p></div><div class="tools">${lvlSeg()}</div></div>
+   <div class="ana"><div class="plist" id="plist">${ANA.map(p=>`<button class="pitem" type="button" data-p="${p.id}" aria-pressed="${p.id===ANA_SEL}"><span class="th">${anaSVG(p.id,{titre:640,seed:11,small:true})}</span><div><b>${p.name}</b><small>${p.ac}</small></div></button>`).join('')}</div>
+    <div><div class="scope" id="scope"></div>
+      <div class="titre" role="group" aria-label="Titre">${[80,160,320,640,1280].map(t=>`<button type="button" data-t="${t}" aria-pressed="${t===ANA_TIT}">1:${t}</button>`).join('')}</div>
+      <p class="dt" style="font-size:12.5px;color:var(--muted);margin:8px 2px 0" id="titNote"></p></div>
+    <div class="acol"><div class="card ainfo" id="ainfo"></div></div></div>
+   <div class="repwide"><div class="ri"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="7" width="30" height="36" rx="4"/><path d="M17 7V4h14v3"/><path d="M15 17h18M15 24h18M15 31h12"/></svg></div>
+    <div class="rbody"><div class="rt"><b>Report</b><span class="eyebrow">selected pattern and titre</span></div><div class="rcols"><pre id="repA"></pre><pre id="repB"></pre></div><div class="rfoot"><button class="rcopy" type="button" id="repCopy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Copy report</button></div><pre id="repTxt" hidden></pre></div></div>`;
+  $$('[data-p]',v).forEach(b=>b.onclick=()=>{ANA_SEL=b.dataset.p;$$('[data-p]',v).forEach(x=>x.setAttribute('aria-pressed',x===b));drawAna()});
+  $$('[data-t]',v).forEach(b=>b.onclick=()=>{ANA_TIT=+b.dataset.t;$$('[data-t]',v).forEach(x=>x.setAttribute('aria-pressed',x===b));drawAna()});
+  $('#repCopy').onclick=()=>copyText($('#repTxt').textContent);
+  drawAna();applyLevel();
+  const sel=$(`#plist [data-p="${ANA_SEL}"]`);sel&&sel.scrollIntoView({block:'nearest',inline:'nearest'})};
+function drawAna(){const p=ANA.find(x=>x.id===ANA_SEL);
+  $('#scope').innerHTML=anaSVG(p.id,{titre:ANA_TIT,seed:5})+`<span class="lab">HEp-2 · ×400 · FITC</span><span class="tit">1:${ANA_TIT}</span>`+b3d();$('#scope').dataset.o3='ana:'+ANA.indexOf(p);
+  const rt=anaReport(p,ANA_TIT),k=rt.indexOf('\nComment:');$('#repTxt').textContent=rt;$('#repA').textContent=rt.slice(0,k).trim();$('#repB').textContent=rt.slice(k).trim();
+  const pct={80:'about 13%',160:'about 5%',320:'about 3%',640:'very few',1280:'very few'}[ANA_TIT];
+  $('#titNote').innerHTML=`Brightness at each dilution is illustrative. In healthy adults, ${pct} are ANA-positive at 1:${ANA_TIT}${ANA_TIT>=640?'':''}. Higher titres are more likely to be significant.`;
+  $('#ainfo').innerHTML=`<div class="eyebrow">${p.ac} (ICAP)</div><h2 style="margin:4px 0 8px;font-size:26px">${p.name}</h2>
+   <h4 style="margin:0 0 2px">What you see</h4><p style="margin:0 0 10px">${p.look}</p>
+   <h4 style="margin:0 0 4px">Target antigens</h4><div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px">${p.ag.map(a=>`<span class="chip" style="cursor:default">${a}</span>`).join('')}</div>
+   <h4 style="margin:0 0 2px">Linked with</h4><ul class="tight" style="margin-bottom:10px">${p.dis.map(d=>`<li>${d}</li>`).join('')}</ul>
+   <div class="note"><span>➡️</span><span><b>Next step:</b> ${p.next}</span></div>
+   <div class="dt" style="margin-top:10px"><h4 style="margin:0 0 2px">Deeper detail</h4><p style="margin:0;color:var(--ink-2)">${p.detail}</p>
+    <p style="margin:8px 0 0;color:var(--muted);font-size:13px">A positive ANA alone never makes a diagnosis. Always combine the titre, the pattern, specific antibody tests and the clinical picture.</p></div>
+   <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="button" id="anaPrev">‹ Previous</button><button class="btn" type="button" id="anaNext">Next pattern ›</button></div>`;
+  const i=ANA.indexOf(p);$('#anaPrev').onclick=()=>{ANA_SEL=ANA[(i-1+ANA.length)%ANA.length].id;R.ana()};$('#anaNext').onclick=()=>{ANA_SEL=ANA[(i+1)%ANA.length].id;R.ana()};applyLevel()}
+
+const ANA_MITTXT={hom:'Metaphase chromatin positive (homogeneous).',dfs:'Metaphase chromatin positive with dense fine speckles.',fsp:'Metaphase chromatin negative.',csp:'Metaphase chromatin negative.',cen:'Centromere dots aligned on the metaphase plate.',nuc:'Nucleoli stained; metaphase chromatin negative.',dot:'Nuclear dots not associated with metaphase chromatin.',env:'Nuclear rim staining in interphase; metaphase chromatin negative.',cyt:'Cytoplasmic staining, nuclei negative.',ama:'Reticular cytoplasmic staining, nuclei negative.'};
+function anaReport(p,t){const n=userName(),d=new Date();const cyto=p.id==='cyt'||p.id==='ama';
+  const sig=t>=320?'Moderate-to-high titre; more likely to be clinically significant.':'Low-to-moderate titre; can be found in healthy individuals (about '+(t>=160?'5%':'13%')+' at 1:'+t+').';
+  return ['ANTINUCLEAR ANTIBODY (ANA) SCREEN',
+   'Method: Indirect immunofluorescence (IIF) on HEp-2 cells, screening dilution 1:80',
+   '',
+   'Result:'.padEnd(19)+`POSITIVE${cyto?' (cytoplasmic pattern)':''}`,
+   'End-point titre:'.padEnd(19)+`1:${t}`,
+   'Pattern:'.padEnd(19)+`${p.name} (ICAP ${p.ac})`,
+   'Mitotic cells:'.padEnd(19)+ANA_MITTXT[p.id],
+   'Possible antigens:'.padEnd(19)+p.ag.join(', '),
+   '',
+   'Comment:',
+   `${sig}`,
+   `This pattern is associated with ${p.dis.join('; ')}.`,
+   `Suggest: ${p.next}`,
+   'Interpret together with clinical findings and specific antibody tests.'].join('\n')}
+function copyText(t){const ok=()=>toast('Report copied');
+  const fb=()=>{const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){toast('Select the text and copy it manually')}a.remove()};
+  try{navigator.clipboard?navigator.clipboard.writeText(t).then(ok,fb):fb()}catch(e){fb()}}
+
+/* ===================== CASES ===================== */
+let CF='All',CS={id:null,step:0,ans:[]};
+R.cases=()=>{const v=$('#v-cases'),done=store.get('cdone',{});
+  if(!CS.id){
+    const list=CASES.filter(c=>CF==='All'||c.t===CF);
+    v.innerHTML=`<div class="pagehead"><div><div class="eyebrow">Clinical cases</div><h2>Bench-to-bedside cases</h2><p>Each case gives a patient, sometimes a slide, and two questions. ${Object.keys(done).length}/${CASES.length} done.</p></div>
+     <div class="tools"><div class="cfilt">${['All','ANA','Antibodies','ELISA'].map(f=>`<button class="chip" type="button" data-cf="${f}" aria-pressed="${CF===f}">${f} <span style="opacity:.6">${f==='All'?CASES.length:CASES.filter(c=>c.t===f).length}</span></button>`).join('')}</div></div></div>
+     <div class="cgrid">${list.map(c=>`<button class="ccard" type="button" data-c="${c.id}">${done[c.id]?'<span class="done">✓ done</span>':''}<span class="cth${c.img?' dk2':''}">${c.img?anaSVG(c.img.ana,{titre:640,seed:4,small:true}):TOON[c.t==='ELISA'?'plate':({c9:'g',c10:'a',c11:'m',c12:'m',c13:'e'}[c.id]||'g')]()}</span><span class="eyebrow">${c.t}</span><b>${c.title}</b><p>${c.p}</p></button>`).join('')}</div>`;
+    $$('[data-cf]',v).forEach(b=>b.onclick=()=>{CF=b.dataset.cf;R.cases()});
+    $$('[data-c]',v).forEach(b=>b.onclick=()=>{CS={id:b.dataset.c,step:0,ans:[]};R.cases()});return}
+  const c=CASES.find(x=>x.id===CS.id),fin=CS.step>=c.q.length;
+  v.innerHTML=`<div class="pagehead"><div><button class="btn" type="button" id="cBack">‹ All cases</button><div class="eyebrow" style="margin-top:10px">${c.t} case</div><h2>${c.title}</h2></div></div>
+   <div class="caseview"><div class="card"><h4 style="margin:0 0 6px">The patient</h4><p style="margin:0;font-size:15.5px">${c.p}</p>
+     ${c.img?`<div class="scope pic3d" style="margin-top:12px" data-o3="ana:${ANA.findIndex(x=>x.id===c.img.ana)}" title="Open in 3D">${b3d()}${anaSVG(c.img.ana,{titre:+c.img.titre.split(':')[1]>1280?1280:+c.img.titre.split(':')[1],seed:21})}<span class="lab">ANA · HEp-2</span><span class="tit">${c.img.titre}</span></div>`:''}</div>
+    <div class="card" style="--el:var(--accent)"><div class="progress">${c.q.map((_,i)=>`<i class="${i<CS.step||fin?'on':''}"></i>`).join('')}</div><div id="cq"></div></div></div>`;
+  $('#cBack').onclick=()=>{CS={id:null};R.cases()};
+  const cq=$('#cq');
+  if(fin){const d=store.get('cdone',{});d[c.id]=1;store.set('cdone',d);const right=CS.ans.filter(Boolean).length;
+    cq.innerHTML=`<div class="eyebrow">Case complete · ${right}/${c.q.length} correct</div><h3 style="margin:6px 0 8px">Take-home point</h3><div class="note"><span>🎯</span><span>${c.learn}</span></div>
+     <div class="ctrls"><button class="btn" type="button" id="cAgain">Try again</button><button class="btn dark" type="button" id="cNext">Next case ›</button></div>`;
+    $('#cAgain').onclick=()=>{CS={id:c.id,step:0,ans:[]};R.cases()};
+    $('#cNext').onclick=()=>{const i=CASES.indexOf(c);CS={id:CASES[(i+1)%CASES.length].id,step:0,ans:[]};R.cases();window.scrollTo({top:0})};return}
+  const q=c.q[CS.step],ord=shuffle(q.o.map((o,i)=>i));
+  cq.innerHTML=`<div class="eyebrow">Question ${CS.step+1} of ${c.q.length}</div><h3 style="margin:6px 0 0">${q.q}</h3><div class="qopts2">${ord.map(i=>`<button type="button" data-i="${i}">${q.o[i]}</button>`).join('')}</div><div id="cx"></div>`;
+  $$('.qopts2 button',cq).forEach(b=>b.onclick=()=>{if(cq.dataset.done)return;cq.dataset.done=1;const i=+b.dataset.i,ok=i===q.a;CS.ans[CS.step]=ok;
+    $$('.qopts2 button',cq).forEach(x=>{if(+x.dataset.i===q.a)x.classList.add('ok')});if(!ok)b.classList.add('no');
+    $('#cx').innerHTML=`<div class="expl"><b style="color:${ok?'var(--good)':'var(--bad)'}">${ok?'Correct.':'Not quite.'}</b> ${q.x}</div><div class="ctrls"><button class="btn dark" type="button" id="cGo">${CS.step+1<c.q.length?'Next question ›':'Finish case ›'}</button></div>`;
+    $('#cGo').onclick=()=>{CS.step++;R.cases()}})};
+
+/* ===================== QUIZ ===================== */
+const QAB=[
+ ['Which antibody class is a pentamer?','IgM','IgM has five units joined by a J chain, giving 10 binding sites.'],
+ ['Which antibody crosses the placenta?','IgG','Only IgG crosses, via the FcRn receptor.'],
+ ['Which antibody is first made in a new infection?','IgM','IgM dominates the primary response.'],
+ ['Which antibody protects mucosal surfaces and is in breast milk?','IgA','Secretory IgA is a dimer with a J chain and secretory component.'],
+ ['Which antibody binds mast cells and causes allergy?','IgE','Allergen cross-links IgE on mast cells, releasing histamine.'],
+ ['Which antibody sits with IgM on naive B cells?','IgD','IgD and IgM are co-expressed as B-cell receptors.'],
+ ['Which antibody is the most abundant in serum?','IgG','About 75% of serum immunoglobulin is IgG.'],
+ ['Which class activates complement most strongly?','IgM','A single bound IgM pentamer can activate C1q.'],
+ ['Which class is raised in Waldenström macroglobulinaemia?','IgM','Monoclonal IgM causes hyperviscosity.'],
+ ['Which deficiency is the commonest primary immunodeficiency?','IgA','Selective IgA deficiency, about 1 in 500 in people of European descent.']
+];
+const QPART=[['Which part of the antibody binds antigen?','Fab','The Fab arms carry the antigen-binding sites.',['Fab','Fc','Hinge','J chain']],
+ ['Which part binds Fc receptors and complement?','Fc','The Fc stem (CH2 + CH3) carries effector functions.',['Fc','Fab','Light chain','Variable region']],
+ ['Papain digestion of IgG gives…','2 Fab + 1 Fc','Papain cuts above the hinge.',['2 Fab + 1 Fc','1 F(ab′)₂','4 light chains','Only Fc']],
+ ['Each antibody uses which light chains?','Either κ or λ','Never both in one antibody.',['Either κ or λ','Both κ and λ','Only κ','Only λ']]];
+const QEL=[
+ ['Which ELISA format detects antibodies in patient serum?','Indirect','Antigen is coated; patient antibody binds; an enzyme-labelled anti-human antibody detects it.',['Indirect','Competitive','Direct','None']],
+ ['In which ELISA is the colour inversely related to the amount of analyte?','Competitive','Labelled and unlabelled antigen compete for the same sites.',['Competitive','Sandwich','Indirect','Direct']],
+ ['Which format is prone to the hook effect?','Sandwich','Very high antigen saturates both antibodies separately.',['Sandwich','Competitive','Indirect','Direct']],
+ ['Why is a blocking step needed?','To stop proteins sticking to empty plastic','Otherwise conjugate binds the plastic and every well turns coloured.',['To stop proteins sticking to empty plastic','To stop the enzyme','To kill bacteria','To change the colour']],
+ ['HRP with TMB, stopped with acid, is read at…','450 nm','TMB turns blue, then yellow with acid; read at 450 nm.',['450 nm','280 nm','620 nm','340 nm']],
+ ['Colour in the blank well most likely means…','Poor washing or blocking','High background invalidates the run.',['Poor washing or blocking','A strong positive','A broken plate reader','Correct result']],
+ ['What does a sandwich ELISA measure?','Antigen','The antigen is caught between capture and detection antibodies.',['Antigen','Patient antibodies only','Complement','Cells']]];
+function genQ(mode){
+  if(mode==='mixed')mode=pick(['ana','ab','elisa','ana2','part']);
+  if(mode==='ana'){const p=pick(ANA),o=shuffle([p,...shuffle(ANA.filter(x=>x!==p)).slice(0,3)]);return{img:anaSVG(p.id,{titre:640,seed:Math.floor(Math.random()*999)}),q:'Name this ANA pattern',o:o.map(x=>x.name),a:o.indexOf(p),x:`${p.name} (${p.ac}): ${p.look}`}}
+  if(mode==='ana2'){const p=pick(ANA),o=shuffle([p,...shuffle(ANA.filter(x=>x!==p&&x.ag[0]!==p.ag[0])).slice(0,3)]);return{toon:'hep',q:`Which antibody gives the ${p.name.toLowerCase()} pattern?`,o:o.map(x=>x.ag[0]),a:o.indexOf(p),x:`${p.name}: ${p.ag.join(', ')}. Linked with ${p.dis[0]}.`}}
+  if(mode==='part'){const [q,a,x,opts]=pick(QPART),o=shuffle(opts);return{toon:'g',q,o,a:o.indexOf(a),x}}
+  if(mode==='elisa'){const [q,a,x,opts]=pick(QEL),o=shuffle(opts);return{toon:'plate',q,o,a:o.indexOf(a),x}}
+  const [q,a,x]=pick(QAB),o=shuffle(['IgG','IgA','IgM','IgE','IgD']).filter(n=>n!==a).slice(0,3);o.push(a);const oo=shuffle(o);return{toon:pick(['g','m','a','e','d','ag']),q,o:oo,a:oo.indexOf(a),x}}
+let QM='mixed',QS={score:0,total:0,streak:0,q:null,locked:false};
+R.quiz=()=>{const v=$('#v-quiz');
+  v.innerHTML=`<div class="quiz"><div class="qhead"><div><div class="eyebrow">Quiz</div><div class="seg" style="margin-top:6px">${[['mixed','Mixed'],['ana','ANA images'],['ab','Antibodies'],['elisa','ELISA']].map(([k,l])=>`<button type="button" data-qm="${k}" aria-pressed="${QM===k}">${l}</button>`).join('')}</div></div>
+   <div class="score"><div><b id="qSc">${QS.score}/${QS.total}</b><small>SCORE</small></div><div><b id="qSt">${QS.streak}</b><small>STREAK</small></div><div><b id="qBe">${store.get('qbest',0)}</b><small>BEST</small></div><button class="btn" type="button" id="qReset">Reset</button></div></div>
+   <div class="card" style="margin-top:12px"><div id="qBody"></div></div></div>`;
+  $$('[data-qm]',v).forEach(b=>b.onclick=()=>{QM=b.dataset.qm;$$('[data-qm]',v).forEach(x=>x.setAttribute('aria-pressed',x===b));nextQ()});
+  $('#qReset').onclick=()=>{QS={score:0,total:0,streak:0};R.quiz()};nextQ()};
+function nextQ(){let m=QM;if(m==='ab')m=pick(['ab','ab','part']);const q=genQ(m);QS.q=q;QS.locked=false;
+  $('#qBody').innerHTML=`<div class="qbody">${q.img?`<div class="qimg">${q.img}</div>`:`<div class="qtoon">${q.toon?TOON[q.toon]():''}</div>`}<div class="qq2"><div class="eyebrow">Question ${QS.total+1}</div><h3>${esc(q.q)}</h3><div class="grid2">${q.o.map((o,i)=>`<button type="button" data-i="${i}">${esc(o)}</button>`).join('')}</div><div id="qx"></div></div></div>`;
+  $$('.grid2 button').forEach(b=>b.onclick=()=>{if(QS.locked)return;QS.locked=true;const i=+b.dataset.i,ok=i===q.a;QS.total++;
+    if(ok){QS.score++;QS.streak++;if(QS.streak>store.get('qbest',0))store.set('qbest',QS.streak)}else QS.streak=0;
+    $$('.grid2 button').forEach((x,j)=>{if(j===q.a)x.classList.add('ok')});if(!ok)b.classList.add('no');
+    $('#qSc').textContent=`${QS.score}/${QS.total}`;$('#qSt').textContent=QS.streak;$('#qBe').textContent=store.get('qbest',0);
+    $('#qx').innerHTML=`<div class="expl"><b style="color:${ok?'var(--good)':'var(--bad)'}">${ok?'Correct!':'Not quite.'}</b> ${esc(q.x)}</div><div class="ctrls"><button class="btn dark" type="button" id="qN">Next question ›</button></div>`;
+    $('#qN').onclick=nextQ;$('#qN').focus()})}
+
+
+/* ===================== 3D models: antibodies + ANA ===================== */
+function Builder(){const B={parts:[],labels:[],wob:null,
+  mesh(g,col,o){o=o||{};B.parts.push({g,tx:o.tx==null?.6:o.tx,c:hex3(col),inner:hex3(o.inner||col),a:o.a==null?1:o.a,clip:o.clip!==false,shine:o.shine||30,anim:o.anim,dyn:o.dyn});return B},
+  label(p,t,inner){B.labels.push({p,t,inner:!!inner});return B}};return B}
+const ell=(rx,ry,rz,at,M)=>xform(sphere(rx,ry,rz,22,14),M4.mul(M||M4.id(),M4.T(at[0],at[1],at[2])));
+const mp=(M,p)=>{const q=M4.xp(M,p);return [q[0],q[1],q[2]]};
+
+/* one Ig monomer in local space: hinge at origin, stem down -y, arms up. */
+function igMono(B,M,o){
+  o=Object.assign({heavy:'#2a8a84',hv:'#1d6763',light:'#e58aa9',lv:'#d24f86',hinge:.32,noHinge:false,arm:.82,labels:true,antigen:true,carb:true,anim:null},o||{});
+  const H=[],L=[],V=[],C=[],ss=[],cb=[];const D=[.2,.28,.17];
+  /* Fc */
+  const top=o.noHinge?-.1:-o.hinge;let y=top-.36;const fcDom=[];
+  const names=o.noHinge?['CH3','CH4']:['CH2','CH3'];for(let k=0;k<2;k++){for(const sx of[-.21,.21])H.push(ell(D[0],D[1],D[2],[sx,y,0],M));fcDom.push(y);y-=.6}
+  if(o.noHinge){for(const sx of[-.21,.21])H.push(ell(D[0],D[1],D[2],[sx,.28,0],M))}
+  else{for(const sx of[-.07,.07])H.push(xform(tube([[sx*1.6,top,0],[sx,0,0]],.055,8,true),M));ss.push(xform(tube([[-.08,top*.45,0],[.08,top*.45,0]],.025,6,true),M))}
+  if(o.carb){for(const sx of[-1,1])for(let k=0;k<4;k++)cb.push(ell(.05,.05,.05,[sx*(.05+k*.03),fcDom[0]+.05-k*.06,.16],M))}
+  /* arms */
+  const armTop=o.noHinge?.55:0;
+  const arm=s=>{const A=M4.mul(M,M4.mul(M4.T(0,armTop,0),M4.RZ(-s*o.arm)));const lx=s*.42;
+    H.push(ell(D[0],D[1],D[2],[0,.4,0],A));V.push(ell(D[0],D[1],D[2],[0,.98,0],A));
+    L.push(ell(D[0],D[1],D[2],[lx,.4,0],A));C.push(ell(D[0],D[1],D[2],[lx,.98,0],A));
+    ss.push(xform(tube([[0,.12,0],[lx,.14,0]],.025,6,true),A));
+    const tip=[lx/2,1.38,0];
+    if(o.labels&&s<0){B.label(mp(A,[lx,.98,.2]),'VL (variable, light)');B.label(mp(A,[0,.98,.2]),'VH (variable, heavy)');B.label(mp(A,[lx,.4,.2]),'CL');B.label(mp(A,[0,.4,.2]),'CH1');B.label(mp(A,[lx/2,.7,.3]),'Fab arm')}
+    if(o.antigen){B.mesh(xform(sphere(.17,.13,.15,16,10,d=>1+.12*Math.sin(d[0]*9)*Math.cos(d[1]*7)),M4.mul(A,M4.T(tip[0],tip[1]+.06,0))),'#f0a03c',{shine:40,clip:false});if(o.labels&&s>0)B.label(mp(A,[tip[0],tip[1]+.1,0]),'Antigen in the binding site')}
+    return A};
+  arm(-1);arm(1);
+  const mk=(arr,col,opt)=>{if(arr.length)B.mesh(merge(...arr),col,Object.assign({anim:o.anim},opt||{}))};
+  mk(H,o.heavy);mk(V,o.hv);mk(L,o.light);mk(C,o.lv);mk(ss,'#e8c23a',{clip:false,shine:60});mk(cb,'#9fd36a',{clip:false});
+  if(o.labels){B.label(mp(M,[.32,fcDom[0],.2]),names[0]);B.label(mp(M,[.32,fcDom[1],.2]),names[1]);
+    if(!o.noHinge)B.label(mp(M,[.12,top/2,.1]),'Hinge');else B.label(mp(M,[.32,.28,.2]),'CH2 (in place of a hinge)');if(o.carb)B.label(mp(M,[.2,fcDom[0]-.1,.24]),'Carbohydrate');B.label(mp(M,[0,(fcDom[0]+fcDom[fcDom.length-1])/2,.0]),'Fc stem',true)}
+}
+const armFlex=t=>M4.RZ(Math.sin(t*1.2)*.05);
+const AB3=[
+ {id:'str',name:'Antibody structure',sub:'IgG · 2 heavy + 2 light chains · domains labelled',col:'#2a8a84',build(){const B=Builder();igMono(B,M4.T(0,.3,0),{anim:armFlex});return B}},
+ {id:'g',name:'IgG',sub:'Monomer · flexible hinge · crosses the placenta',col:'#2a8a84',build(){const B=Builder();igMono(B,M4.T(0,.3,0),{anim:armFlex});return B}},
+ {id:'a',name:'IgA (secretory)',sub:'Dimer · J chain · secretory component',col:'#c0702a',build(){const B=Builder();
+   const c={heavy:'#c0702a',hv:'#8f4f18',labels:false,carb:false};
+   igMono(B,M4.mul(M4.T(-1.55,0,0),M4.RZ(Math.PI/2)),c);igMono(B,M4.mul(M4.T(1.55,0,0),M4.RZ(-Math.PI/2)),c);
+   B.mesh(ell(.16,.16,.16,[0,0,0]),'#e8c23a',{clip:false});B.label([0,-.05,.2],'J chain');
+   const sc=[];for(let k=0;k<=24;k++){const t=k/24;sc.push([-1.2+2.4*t,-.32-.18*Math.sin(t*Math.PI),.22+.08*Math.cos(t*TAU*2)])}
+   B.mesh(tube(sc,.07,10,true),'#9aa6b2',{a:.75,clip:false});B.label([0,-.52,.3],'Secretory component');
+   B.label([-2.9,.2,.2],'Fab arms');B.label([-1.1,.25,.2],'Fc');return B}},
+ {id:'m',name:'IgM',sub:'Pentamer · J chain · 10 binding sites',col:'#8a4fb0',build(){const B=Builder();
+   for(let k=0;k<5;k++){const a=k*TAU/5;igMono(B,M4.mul(M4.RZ(a),M4.mul(M4.T(0,1.5,0),M4.S(.78))),{heavy:'#8a4fb0',hv:'#5f2f85',noHinge:true,labels:false,carb:false})}
+   B.mesh(ell(.2,.2,.2,[0,0,.05]),'#e8c23a',{clip:false});B.label([0,0,.3],'J chain');B.label([0,3.1,.2],'Antigen-binding tips (10 in total)');B.label([.55,.35,.2],'Fc tails joined at the centre');return B}},
+ {id:'e',name:'IgE',sub:'Monomer · no hinge · extra CH4 domain',col:'#b8901a',build(){const B=Builder();igMono(B,M4.T(0,.5,0),{heavy:'#b8901a',hv:'#86660c',noHinge:true});
+   const mc=[];mc.push(ell(1.6,.32,1.1,[0,-1.25,0]));B.mesh(mc[0],'#b78bd8',{a:.55,inner:'#d8c0f0'});
+   const gr=[];const r=rng(5);for(let k=0;k<26;k++)gr.push(ell(.07,.07,.07,[(r()*2-1)*1.2,-1.3+(r()-.5)*.25,(r()*2-1)*.8]));B.mesh(merge(...gr),'#6d3f99',{clip:false});
+   B.label([1.3,-1.2,.6],'Mast cell surface (FcεRI)');B.label([.9,-1.32,.2],'Histamine granules',true);return B}},
+ {id:'d',name:'IgD',sub:'Monomer · long hinge · on naive B cells',col:'#5a6fb8',build(){const B=Builder();igMono(B,M4.T(0,.55,0),{heavy:'#5a6fb8',hv:'#3d4f92',hinge:.62,anim:armFlex});return B}}
+];
+
+/* ---------- ANA in 3D: HEp-2 cells ---------- */
+const G3='#4fe07f',DK='#123321',CYT='#1b3a2a';
+function hepCell(B,at,rot,pid,R,mit){
+  const M=M4.mul(M4.T(at[0],at[1],at[2]),M4.RZ(rot));const NX=.62,NY=.5,NZ=.34;
+  B.mesh(ell(1.05,.85,.42,[0,0,0],M),CYT,{a:pid==='cyt'||pid==='ama'?.55:.32,inner:'#284b37',shine:20});
+  const pts=(n,rx,ry,rz,avoid)=>{const a=[];let g=0;while(a.length<n&&g<n*30){g++;const p=[(R()*2-1)*rx,(R()*2-1)*ry,(R()*2-1)*rz];if(p[0]**2/rx**2+p[1]**2/ry**2+p[2]**2/rz**2>1)continue;if(avoid&&avoid(p))continue;a.push(p)}return a};
+  const dots=(arr,r,col,o)=>{const g=arr.map(p=>ell(r,r,r,p,M));if(g.length)B.mesh(merge(...g),col,Object.assign({clip:false,shine:50,tx:0},o||{}))};
+  const nl=[[-.18,-.1,0,.14],[.18,.1,0,.12],[.04,-.24,.05,.1]];
+  const inNl=p=>nl.some(([a,b,c,r])=>Math.hypot(p[0]-a,p[1]-b,p[2]-c)<r+.03);
+  const inNuc=p=>p[0]**2/(NX*1.05)**2+p[1]**2/(NY*1.05)**2+p[2]**2/(NZ*1.1)**2<1;
+  if(mit){ /* dividing cell: rounded, chromosomes on the metaphase plate */
+    B.parts.pop();B.mesh(ell(.92,.92,.6,[0,0,0],M),CYT,{a:.32,inner:'#284b37'});
+    const bright={hom:1,dfs:1,cen:'dots'}[pid];
+    if(bright===1)B.mesh(ell(.12,.6,.22,[0,0,0],M),G3,{shine:60});
+    else if(bright==='dots')dots(pts(40,.1,.58,.2),.03,G3);
+    else B.mesh(ell(.12,.6,.22,[0,0,0],M),'#0d2216',{shine:20});
+    if(pid==='fsp'||pid==='csp')dots(pts(pid==='fsp'?160:50,.85,.85,.5,p=>Math.abs(p[0])<.16),pid==='fsp'?.022:.04,G3,{a:.85});
+    if(pid==='cyt'||pid==='ama')dots(pts(130,.85,.85,.5,p=>Math.abs(p[0])<.16),.026,G3);
+    if(pid==='dot')dots(pts(9,.7,.7,.4),.05,G3);
+    return {plate:mp(M,[0,.65,0])}}
+  const nucCol={hom:G3,dfs:'#2f9a55',fsp:'#246f40',csp:'#1d5a35',cen:DK,nuc:'#1b4a2c',dot:DK,env:'#1b4a2c',cyt:'#081a10',ama:'#081a10'}[pid];
+  const nucA=pid==='hom'||pid==='cyt'||pid==='ama'?1:pid==='env'?.45:.36;
+  B.mesh(ell(NX,NY,NZ,[0,0,0],M),nucCol,{a:nucA,inner:nucCol,shine:pid==='hom'?60:25,tx:pid==='hom'?.4:.6});
+  const nlCol=pid==='nuc'?G3:pid==='hom'?'#38b862':'#06120b';
+  B.mesh(merge(...nl.map(([a,b,c,r])=>ell(r,r*.85,r*.8,[a,b,c],M))),nlCol,{clip:false,shine:pid==='nuc'?70:20});
+  if(pid==='nuc')dots(nl.flatMap(([a,b,c,r])=>pts(5,r*1.1,r,r,null).map(p=>[p[0]+a,p[1]+b,p[2]+c])),.035,'#9dffb8');
+  const sh=a=>a.map(q=>{const k=Math.hypot(q[0]/NX,q[1]/NY,q[2]/NZ)||1,f=(.86+.14*R())/k;return [q[0]*f,q[1]*f,q[2]*f]});
+  if(pid==='dfs')dots(sh(pts(300,NX*.98,NY*.98,NZ*.98)),.024,G3);
+  if(pid==='fsp')dots(sh(pts(260,NX*.98,NY*.98,NZ*.98,inNl)),.02,G3);
+  if(pid==='csp')dots(sh(pts(80,NX*.95,NY*.95,NZ*.95,inNl)),.045,G3);
+  if(pid==='cen')dots(sh(pts(55,NX*.9,NY*.9,NZ*.9)),.032,G3);
+  if(pid==='dot')dots(sh(pts(12,NX*.8,NY*.8,NZ*.8)),.058,G3);
+  if(pid==='env')B.mesh(ell(NX*1.03,NY*1.03,NZ*1.05,[0,0,0],M),G3,{a:.5,inner:G3,shine:70});
+  if(pid==='cyt')dots(pts(240,.98,.8,.38,inNuc),.022,G3);
+  if(pid==='ama'){const tb=[];for(const p of pts(70,.98,.8,.36,inNuc)){const a=R()*TAU,l=.08+R()*.08;tb.push(xform(tube([p,[p[0]+Math.cos(a)*l,p[1]+Math.sin(a)*l,p[2]+(R()-.5)*.05],[p[0]+Math.cos(a+.8)*l*1.7,p[1]+Math.sin(a+.8)*l*1.7,p[2]]],.022,6,true),M))}B.mesh(merge(...tb),G3,{clip:false,shine:40})}
+  return {nuc:mp(M,[NX*.7,NY*.6,NZ]),nl:mp(M,[nl[0][0],nl[0][1],nl[0][2]]),cyto:mp(M,[.85,-.45,.2])}
+}
+function buildANA(p){const B=Builder();const R=rng(17+p.id.length*7);
+  const L=[[-1.25,.95,.2],[1.15,1.05,-.4],[-1.3,-1.05,.5],[1.3,-1,-.2]];
+  let first=null;L.forEach((at,i)=>{const r=hepCell(B,at,i*.7,p.id,R,false);if(!i)first=r});
+  const mt=hepCell(B,[0,0,0],-.35,p.id,R,true);
+  const tag={hom:'Whole nucleus glows evenly',dfs:'Dense, uneven fine speckles',fsp:'Fine speckles, nucleoli spared',csp:'Coarse speckles',cen:'Discrete centromere dots',nuc:'Bright nucleoli',dot:'6–20 nuclear dots',env:'Bright nuclear rim',cyt:'Speckles in the cytoplasm',ama:'Thread-like mitochondria'}[p.id];
+  B.label(first.nuc,tag);B.label(first.nl,'Nucleolus',true);B.label(first.cyto,'Cytoplasm');B.label(mt.plate,'Dividing cell: metaphase plate');
+  return B}
+
+/* ---------- full-screen viewer (MicroSight style) ---------- */
+let V3V=null;const V3S={kind:null,i:0};
+function open3D(kind,i){V3S.kind=kind;V3S.i=i;const m=$('#v3');m.hidden=false;syncDragHint();document.body.style.overflow='hidden';
+  if(!V3V){V3V=viewer3D($('#v3c'),$('#v3l'));if(!V3V){$('#v3l').innerHTML='<p style="padding:40px;text-align:center">This browser could not start 3D graphics (WebGL is off or unsupported).</p>'}}
+  const list=kind==='ab'?AB3:ANA,o=list[i];
+  $('#v3').style.setProperty('--el',kind==='ab'?o.col:G3);$('#v3t').textContent=kind==='ab'?o.name:`${o.name} ANA`;
+  $('#v3s').textContent=kind==='ab'?o.sub:`${o.ac} · ${o.ag.slice(0,3).join(', ')} · HEp-2 cells`;$('#v3').classList.toggle('fluo',kind==='ana');drawStars();
+  if(V3V){V3D.open=true;V3V.load(kind==='ab'?o.build():buildANA(o));if(kind==='ana'){V3V.st.pitch=-.55;V3V.st.dist*=.72}V3V.start();syncV3()}
+  setTimeout(()=>$('#v3close').focus(),50)}
+function close3D(){$('#v3').hidden=true;V3D.open=false;document.body.style.overflow=''}
+function syncV3(){if(!V3V)return;const st=V3V.st;$$('[data-v3]').forEach(b=>{const k=b.dataset.v3;if(k in{spin:1,cut:1,lab:1,motion:1})b.setAttribute('aria-pressed',k==='spin'?st.spin:k==='cut'?st.cut:k==='lab'?st.lab:st.motion)})}
+function drawStars(){const c=$('#v3stars');const w=innerWidth,h=innerHeight;if(c.width===w&&c.height===h)return;c.width=w;c.height=h;const x=c.getContext('2d');const r=rng(99);
+  for(let i=0;i<Math.round(w*h/5200);i++){const a=.15+r()*.45;x.fillStyle=`rgba(${190+r()*60},${205+r()*50},255,${a})`;x.beginPath();x.arc(r()*w,r()*h,.5+r()*1.1,0,TAU);x.fill()}}
+$('#v3close').onclick=close3D;
+document.addEventListener('keydown',e=>{if(!$('#v3').hidden){if(e.key==='Escape')close3D();if(e.key==='ArrowRight')$('[data-v3="next"]').click();if(e.key==='ArrowLeft')$('[data-v3="prev"]').click()}});
+$$('[data-v3]').forEach(b=>b.onclick=()=>{if(!V3V)return;const st=V3V.st,k=b.dataset.v3;
+  if(k==='spin')st.spin=!st.spin;else if(k==='cut'){st.cut=!st.cut;if(st.cut)st.lab=true}else if(k==='lab')st.lab=!st.lab;else if(k==='motion')st.motion=!st.motion;else if(k==='reset'){V3V.reset();if(V3S.kind==='ana'){st.pitch=-.55;st.dist*=.72}}
+  else{const list=V3S.kind==='ab'?AB3:ANA;const n=(V3S.i+(k==='next'?1:-1)+list.length)%list.length;open3D(V3S.kind,n);
+    if(V3S.kind==='ana'){ANA_SEL=ANA[n].id;if(cur==='ana')R.ana()}else if(n>0){AB_CLS=AB3[n].id;if(cur==='ab'&&AB_TAB==='classes')R.ab()}}
+  syncV3()});
+
+/* drag hint: once a day, gone once the user drags, zooms or switches */
+function syncDragHint(){const h=$('#v3hint');if(h)h.hidden=store.get('hintdrag','')===today()}
+function dragDone(){if(store.get('hintdrag','')!==today()){store.set('hintdrag',today());const h=$('#v3hint');h.classList.add('gone');setTimeout(()=>{h.hidden=true;h.classList.remove('gone')},450)}}
+['pointerdown','wheel'].forEach(ev=>$('#v3c').addEventListener(ev,dragDone,{passive:true}));
+$$('[data-v3="prev"],[data-v3="next"]').forEach(b=>b.addEventListener('click',dragDone));
+document.addEventListener('keydown',e=>{if(!$('#v3').hidden&&(e.key==='ArrowLeft'||e.key==='ArrowRight'))dragDone()});
+
+/* ===================== boot ===================== */
+$('#march').innerHTML=Array(4).fill(['g','ag','m','hep','a','plate','e','d'].map(k=>TOON[k]()).join('')).join('');
+applyTheme();applyLevel();syncName();
+let start='home';try{start=location.hash.slice(1)||store.get('tab','home')}catch(e){start=store.get('tab','home')}
+go(R[start]?start:'home',{noscroll:true});
+if(!userName()&&!store.get('asked',0))setTimeout(openName,500);
+let rz;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(cur==='home'){stopTalk();TI=Math.max(0,TI-1);talk()}},200)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#nameDlg').hidden=true});
+
+</script>
+</body>
+</html>
