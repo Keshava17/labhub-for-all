@@ -2,19 +2,28 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+
+
+
+
+<meta name="theme-color" content="#e9ebee">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ImmunoSight">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ImmunoSight</title>
-<meta name="description" content="Antibodies, ELISA and ANA patterns, explained visually.">
+<meta name="description" content="ImmunoSight: an immunology learning app with antibodies, ELISA, ANA and ANCA patterns, protein electrophoresis, complement, hypersensitivity, immunodeficiencies, cases and quizzes.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect x=%222%22 y=%222%22 width=%2296%22 height=%2296%22 rx=%2222%22 fill=%22%23fff%22/%3E%3Cg stroke=%22%232f8f8a%22 stroke-width=%229%22 stroke-linecap=%22round%22 fill=%22none%22%3E%3Cpath d=%22M50 84V52%22/%3E%3Cpath d=%22M50 52L30 30%22/%3E%3Cpath d=%22M50 52L70 30%22/%3E%3C/g%3E%3Cg stroke=%22%23e08a3c%22 stroke-width=%225%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M33 40L24 50%22/%3E%3Cpath d=%22M67 40L76 50%22/%3E%3C/g%3E%3Ccircle cx=%2227%22 cy=%2225%22 r=%227%22 fill=%22%23e0598a%22/%3E%3Ccircle cx=%2273%22 cy=%2225%22 r=%227%22 fill=%22%23e0598a%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap">
-<script>(function(){var t='auto';try{t=JSON.parse(localStorage.getItem('ims.theme'))||'light'}catch(e){}if(t==='dark'||(t==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dk')})();</script>
+<script>(function(){var t='auto';try{t=JSON.parse(localStorage.getItem('ims.theme'))||'light'}catch(e){}if(t==='dark'||(t==='auto'&&(function(){var h=new Date().getHours();return h>=19||h<6})()))document.documentElement.classList.add('dk')})();</script>
 <style>
 :root{
   --bg:#e9ebee; --bg-2:#e5e8eb; --card:#f3f4f6; --card-2:#f0f2f4; --frame-1:#f3f4f6; --frame-2:#f0f2f3;
-  --ink:#1e2934; --ink-2:#334050; --muted:#4a5764; --line:#d2d7dd; --line-2:#c8cfd5; --head:#121a22;
-  --accent:#2a7f7a; --good:#2f8a57; --bad:#b9483a; --mark:#a8701a; --hi:255,255,255; --shc:28,44,60; --bg-glow:#ebeef1;
+  --ink:#1b2631; --ink-2:#2e3b4a; --muted:#4a5764; --line:#d2d7dd; --line-2:#c8cfd5; --head:#101820;
+  --accent:#24726d; --good:#2a7d4f; --bad:#a83f33; --mark:#966414; --hi:210,218,226; --shc:24,38,52; --bg-glow:#ebeef1;
   --k-g:#2a7f7a; --k-a:#c0702a; --k-m:#8a4fb0; --k-e:#b8901a; --k-d:#5a6fb8; --k-ag:#c4505f;
   --el:var(--k-g);
   --f-display:"Sora","Segoe UI",system-ui,sans-serif; --f-body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif; --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
@@ -101,16 +110,22 @@ ul.tight li{margin:3px 0}
 .hero .g1 svg{width:30px;height:30px}
 .hero h2{margin:6px 0 0;font-weight:800;font-size:clamp(36px,5vw,84px);line-height:1.02;letter-spacing:-.035em;overflow-wrap:anywhere}
 .hero .sub{margin:12px 0 0;color:var(--ink-2);font-size:clamp(14px,1.05vw,17px);max-width:40ch}
-.toon{position:absolute;width:var(--w,110px);cursor:pointer;border:0;background:none;padding:0;animation:bob var(--d,5s) ease-in-out infinite;animation-delay:var(--dl,0s);z-index:1}
+.toon{position:absolute;width:var(--w,110px);cursor:pointer;border:0;background:none;padding:0;animation:mbob var(--d,5s) ease-in-out infinite;animation-delay:var(--dl,0s);z-index:1}
+@media (min-width:981px){.home .hero .toon{width:min(var(--w),calc(max(330px,100dvh - 446px) * .27))}}
+@keyframes mbob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-12px) rotate(3deg)}}
+@keyframes mtalk{0%,100%{transform:scale(1) rotate(0)}30%{transform:scale(1.12) rotate(-5deg)}60%{transform:scale(.97) rotate(4deg)}}
 .toon svg{width:100%;height:auto;overflow:visible;display:block;transition:transform .35s cubic-bezier(.34,1.6,.5,1)}
 .toon:hover svg{transform:scale(1.1) rotate(-6deg)}
-.toon.talk svg{animation:hop .7s cubic-bezier(.34,1.6,.5,1)}
+.toon svg{transform-origin:50% 80%}.toon.talk svg{animation:mtalk .6s ease-in-out 2}
 .toon .shd{opacity:.9}
 .eyes{transform-box:fill-box;transform-origin:center;animation:blink 4.6s infinite}
-.bubble{position:absolute;z-index:3;max-width:250px;padding:8px 12px;border-radius:14px;background:var(--card);border:1px solid var(--line-2);font-size:13px;font-weight:600;color:var(--head);box-shadow:0 10px 20px -12px rgba(var(--shc),.5);opacity:0;transform:translateY(6px) scale(.96);transition:opacity .25s,transform .3s cubic-bezier(.34,1.6,.5,1);pointer-events:none}
-.bubble.on{opacity:1;transform:none}
-.bubble::after{content:"";position:absolute;bottom:-6px;left:calc(var(--tx,50%) - 6px);width:11px;height:11px;background:var(--card);border-right:1px solid var(--line-2);border-bottom:1px solid var(--line-2);transform:rotate(45deg)}
-.dots span{position:absolute;border-radius:50%;border:2px solid color-mix(in oklab,var(--k-g) 35%,transparent);animation:bob 7s ease-in-out infinite}
+.bubble{position:absolute;z-index:4;display:none;width:max-content;max-width:250px;padding:6px 11px;border-radius:10px;background:var(--card);color:var(--ink);border:1px solid var(--line-2);font:600 13px/1.35 var(--f-body);text-align:center;white-space:normal;overflow-wrap:break-word;box-shadow:0 4px 12px rgba(var(--shc),.18);pointer-events:none}
+.bubble.on{display:block;animation:bubIn .25s ease-out}
+@keyframes bubIn{from{opacity:0;margin-top:6px}}
+.bubble::after{content:"";position:absolute;left:var(--ax,50%);bottom:-6px;width:10px;height:10px;background:inherit;border-right:1px solid var(--line-2);border-bottom:1px solid var(--line-2);transform:translateX(-50%) rotate(45deg)}
+.dots span{position:absolute;border-radius:50%;border:2px solid color-mix(in oklab,var(--k-g) 35%,transparent);animation:drift 8s ease-in-out infinite}
+.dots i{position:absolute;width:var(--s,40px);aspect-ratio:1.1;background:color-mix(in oklab,var(--k-e) 30%,transparent);clip-path:polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0 50%);animation:drift 9s ease-in-out infinite}
+@keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(8px,-14px)}}
 @keyframes bob{0%,100%{translate:0 0}50%{translate:0 -10px}}
 @keyframes hop{0%{transform:none}35%{transform:translateY(-14px) scale(1.06,.94)}60%{transform:translateY(0) scale(.96,1.05)}100%{transform:none}}
 @keyframes blink{0%,91%,100%{transform:scaleY(1)}94%{transform:scaleY(.1)}}
@@ -186,7 +201,7 @@ table.cmp td:first-child{font-weight:800;font-family:var(--f-display)}
 .reader .od{font:700 28px var(--f-mono);color:var(--head)}
 .reader .verdict{font-weight:800;font-family:var(--f-display)}
 .plate{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;padding:10px;border-radius:14px;background:var(--card-2);border:1px solid var(--line)}
-.plate i{aspect-ratio:1;border-radius:50%;border:1px solid var(--line-2);background:#f3f6f8}
+.plate i{aspect-ratio:1;border-radius:50%;border:1px solid var(--line-2);background:color-mix(in oklab,var(--card) 55%,#fff)}
 
 /* ana */
 .ana{display:grid;grid-template-columns:260px minmax(0,1.3fr) minmax(0,1fr);gap:14px;align-items:start}
@@ -313,7 +328,7 @@ footer.foot{margin-top:auto;padding-top:18px}
 @media (min-width:981px){
   .home{align-items:stretch}
   .home>div{display:flex;flex-direction:column}
-  .home .hero{flex:1;min-height:clamp(400px,calc(100dvh - 234px),900px)}
+  .home .hero{flex:1;min-height:clamp(330px,calc(100dvh - 446px),700px)}
 }
 
 /* 3D viewer (MicroSight style) */
@@ -403,16 +418,217 @@ footer.foot{margin-top:auto;padding-top:18px}
 .dk1+.dk1{border-top:1px dashed var(--line-2)}
 .dkt{flex:0 0 auto;width:32px;height:32px}
 .dkt svg{width:100%;height:100%}
-@media (min-width:981px){.home>.hside{height:0;min-height:100%}.hside>.dyk{flex:1;min-height:0;overflow:hidden}}
+@media (min-width:981px){.home>.hside{height:0;min-height:100%}.hside>.spmini{flex:1;min-height:0;overflow:hidden}}
 
 .clsart .tap3d{bottom:auto;top:12px}
 
 /* single-line pop-ups that point at the speaker */
-.bubble{white-space:nowrap;max-width:none}
-.bubble.down::after{bottom:auto;top:-6px;transform:rotate(225deg)}
-.bubble.left::after{bottom:auto;left:auto;right:-6px;top:calc(var(--ty,50%) - 6px);transform:rotate(-45deg)}
-.bubble.right::after{bottom:auto;left:-6px;top:calc(var(--ty,50%) - 6px);transform:rotate(135deg)}
+.bubble.at-below::after{bottom:auto;top:-6px;transform:translateX(-50%) rotate(225deg)}
+.bubble.at-left::after{left:auto;right:-6px;bottom:auto;top:var(--ay,50%);transform:translateY(-50%) rotate(-45deg)}
+.bubble.at-right::after{left:-6px;bottom:auto;top:var(--ay,50%);transform:translateY(-50%) rotate(135deg)}
+@media (max-width:1100px) and (pointer:coarse){.bubble{font-size:12px;line-height:1.3;padding:5px 9px}}
 
+
+/* ---------- additions: search, ANCA, SPEP, complement, hypersensitivity, immunodeficiency ---------- */
+.srch{position:fixed;z-index:70;width:min(470px,calc(100vw - 24px));padding:10px;border:1px solid var(--line-2);border-radius:18px;background:linear-gradient(180deg,var(--card),var(--card-2));box-shadow:0 26px 50px -24px rgba(var(--shc),.6),inset 0 1px 0 rgba(var(--hi),.6);animation:cin .2s both}
+.sin{display:flex;align-items:center;gap:8px;padding:0 10px;border:1px solid var(--line-2);border-radius:12px;background:var(--card-2)}
+.sin svg{width:17px;height:17px;color:var(--muted);flex:none}
+.sin input{flex:1;min-width:0;border:0;background:none;padding:10px 0;font:500 15px var(--f-body);outline:none}
+.sin kbd{font:600 10.5px var(--f-mono);color:var(--muted);border:1px solid var(--line-2);border-radius:6px;padding:1px 6px}
+.slist{display:flex;flex-direction:column;gap:2px;margin-top:8px;max-height:min(420px,60vh);overflow:auto}
+.sres{display:flex;align-items:baseline;justify-content:space-between;gap:10px;text-align:left;border:0;background:none;border-radius:10px;padding:8px 10px;cursor:pointer;color:var(--ink)}
+.sres b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;color:var(--head)}
+.sres small{flex:none;max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:600 10.5px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.sres.on,.sres:hover{background:color-mix(in oklab,var(--k-g) 14%,var(--card))}
+.sempty{padding:12px;color:var(--muted);font-size:13.5px}
+.tabs{--fl:0px;--fr:0px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--fl),#000 calc(100% - var(--fr)),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 var(--fl),#000 calc(100% - var(--fr)),transparent 100%);scroll-behavior:smooth;overscroll-behavior-x:contain;touch-action:pan-x}
+.tabs.drag{scroll-behavior:auto;cursor:grabbing}.tabs.drag button{cursor:grabbing}
+.fx2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:2px 0 12px}
+.fx2 figure{position:relative;margin:0;border-radius:12px;overflow:hidden;background:#030607;border:1px solid var(--line-2);cursor:pointer}
+.fx2 figure svg{display:block;width:100%;height:auto;aspect-ratio:4/3}
+.fx2 figcaption{position:absolute;left:8px;bottom:6px;font:600 10.5px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:#7fe0a0}
+.fx2 figure.on{outline:2px solid var(--k-g);outline-offset:1px}
+.sp{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;align-items:start}
+.spc svg{display:block;width:100%;height:auto}
+.spsub{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:16px;align-items:start}
+.gel svg{display:block;width:100%;height:auto;max-height:360px}
+table.frac th,table.frac td{padding:6px 8px}
+.fl{margin-left:5px;font:700 11px var(--f-mono)}.fl.h{color:var(--bad)}.fl.l{color:var(--accent)}
+.isoseg{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.isoseg .seg{flex-wrap:wrap}
+.cm{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:14px;align-items:start}
+.cmwrap{overflow-x:auto}
+.cmwrap svg{display:block;width:100%;min-width:620px;height:auto}
+.cnode{transition:opacity .35s}
+.cnode rect{fill:var(--card);stroke:var(--line-2);stroke-width:1.5;transition:fill .3s,stroke .3s}
+.cnode .t1{font:700 14px var(--f-display);fill:var(--head)}
+.cnode .t2{font:500 11px var(--f-mono);fill:var(--muted)}
+.cnode.dim{opacity:.22}
+.cnode.lit rect{stroke:var(--el);stroke-width:2}
+.cnode.now rect{fill:color-mix(in oklab,var(--el) 22%,var(--card));stroke:var(--el);stroke-width:2.6}
+.cedge{fill:none;stroke:var(--line-2);stroke-width:2.4;opacity:.5;transition:opacity .3s}
+.cedge.done{stroke:var(--el);opacity:.85}
+.cedge.on{stroke:var(--el);opacity:1;stroke-dasharray:7 6;animation:flow .7s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-13}}
+.outs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.c34{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:18px;align-items:start}
+.c34 .row{display:flex;align-items:center;gap:10px;margin:0 0 8px}
+.c34 .row b{width:30px;font-family:var(--f-display);color:var(--head)}
+.lvlc{display:inline-flex;padding:4px 10px;border-radius:999px;font:700 11px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;background:color-mix(in oklab,var(--el) 18%,var(--card));color:var(--el)}
+.hsel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.hsb,.pidb{display:flex;gap:10px;text-align:left;padding:10px 12px;border-radius:16px;border:1px solid var(--line-2);background:linear-gradient(180deg,var(--frame-1),var(--frame-2));cursor:pointer;color:var(--ink)}
+.hsb{align-items:center}
+.hsb svg{width:58px;height:58px;flex:none}
+.hsb b,.pidb b{display:block;font:800 16px var(--f-display);color:var(--head)}
+.hsb small,.pidb small{font:500 11px var(--f-mono);color:var(--muted)}
+.hsb[aria-pressed="true"],.pidb[aria-pressed="true"]{border-color:var(--el);box-shadow:0 0 0 2px color-mix(in oklab,var(--el) 40%,transparent),inset 0 1px 0 rgba(var(--hi),.6)}
+.clsart.hsart svg{width:100%;max-width:460px}
+.pidsel{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.pidb{flex-direction:column;gap:4px}
+.igmini{display:flex;align-items:flex-end;gap:6px;height:38px;margin-top:auto}
+.igmini span{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;height:100%;font:600 9.5px var(--f-mono);color:var(--muted)}
+.igmini i{display:block;width:100%;border-radius:4px 4px 0 0}
+.cellrow{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:13.5px}
+.cellrow b{color:var(--head)}
+.qmseg{flex-wrap:wrap}
+@media (max-width:1180px){.pidsel{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:980px){.sp,.spsub,.cm,.c34{grid-template-columns:minmax(0,1fr)}.outs{grid-template-columns:1fr}.hsel{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.hsel,.pidsel{grid-template-columns:repeat(2,minmax(0,1fr))}.hsb{flex-direction:column;align-items:flex-start}.hsb svg{width:44px;height:44px}}
+.topics{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px;max-width:560px}
+.tchip{display:inline-flex;align-items:center;gap:6px;padding:3px 12px 3px 3px;border-radius:999px;border:1px solid var(--line-2);background:color-mix(in oklab,var(--card) 82%,transparent);font:700 12.5px var(--f-body);color:var(--ink);cursor:pointer;box-shadow:inset 0 1px 0 rgba(var(--hi),.6);transition:transform .2s cubic-bezier(.34,1.5,.5,1)}
+.tchip:hover{transform:translateY(-2px)}
+.tchip span{width:28px;height:28px;flex:none}.tchip svg{width:100%;height:100%;display:block}
+.fnotes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fnote{display:flex;align-items:flex-start;gap:9px;padding:7px 14px;border:1px solid var(--line-2);border-radius:12px;background:linear-gradient(180deg,var(--frame-1),var(--frame-2));box-shadow:inset 0 1px 0 rgba(var(--hi),.5)}
+.fnote p{margin:0;font-size:10.5px;line-height:1.4;color:var(--muted)}
+.fnote b{font:700 11px var(--f-display);color:var(--head);margin-right:6px}
+.ni{flex:none;width:15px;height:15px;margin-top:1px;border-radius:50%;display:grid;place-items:center;background:var(--muted);color:var(--card);font:800 10px/1 var(--f-display);font-style:normal}
+.ni.warn{background:var(--mark)}
+body:not([data-page="home"]) .march,body:not([data-page="home"]) .fbar{display:none}
+body[data-page="home"] .fnotes{display:none}
+@media (max-width:760px){.fnotes{grid-template-columns:1fr}}
+@media (max-width:1500px),(max-height:700px){.topics{display:none}}
+.cfilt.crow{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:-2px 2px 14px;padding:2px 0}
+.cfilt.crow::-webkit-scrollbar{display:none}
+.cfilt.crow .chip{flex:none}
+.hero h2.wel{font-size:clamp(30px,3.7vw,66px);overflow-wrap:normal;word-break:keep-all}
+/* home: explore row + info column (MicroSight style) */
+.home .xh{margin:14px 2px 8px}
+.explore{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr) minmax(0,1fr);gap:14px}
+.explore>.card{position:relative;min-height:150px;margin:0;text-align:left;color:var(--ink)}
+.explore .go,.spmini .go{position:absolute;right:14px;top:12px;color:var(--muted);font-weight:700}
+.xi{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;border:1px solid var(--line-2);background:var(--card-2);color:var(--ink-2);flex:none}
+.xi svg{width:17px;height:17px}
+.xqh{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.xqh>b{font:700 16px var(--f-display);color:var(--head)}
+.xqh .eyebrow{margin-left:auto}
+.xqb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:14px;align-items:center}
+.xqb h4{margin:0;font-size:15px;line-height:1.35}
+.xq .qopts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0}
+.xq .qopts button{min-height:40px;border:1px solid var(--line-2);background:linear-gradient(180deg,var(--card),var(--card-2));border-radius:10px;padding:6px 10px;text-align:left;font-size:12.5px;font-weight:600;line-height:1.25;cursor:pointer;color:var(--ink);box-shadow:inset 0 1px 0 rgba(var(--hi),.5)}
+.xq .qopts button:hover{border-color:var(--ink-2)}
+.xq .qopts button.ok{background:color-mix(in oklab,var(--good) 22%,var(--card));border-color:var(--good)}
+.xq .qopts button.no{background:color-mix(in oklab,var(--bad) 18%,var(--card));border-color:var(--bad)}
+.xq .qx{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.xq .qx .btn{padding:2px 9px!important;font-size:11.5px}
+.xq .qx{margin-top:8px;font-size:12.5px;color:var(--ink-2)}
+.xf{display:flex;flex-direction:column;align-items:flex-start;gap:4px;cursor:pointer;overflow:hidden}
+.xf b{font:700 16px var(--f-display);color:var(--head);margin-top:8px}
+.xf p{margin:0;font-size:13px;color:var(--muted);line-height:1.45;padding-right:46px}
+.xf .xt{position:absolute;right:10px;bottom:8px;width:44px;height:44px;opacity:.9}
+.xf .xt svg,.xav svg{width:100%;height:100%}
+.xc{display:flex;flex-direction:column;justify-content:space-between;gap:12px;cursor:pointer}
+.xch{display:flex;align-items:center;gap:12px}
+.xch b{display:block;font:700 16px var(--f-display);color:var(--head)}
+.xav{width:50px;height:50px;border-radius:50%;border:1px solid var(--line-2);background:var(--card-2);display:grid;place-items:center;padding:5px;flex:none}
+.xcp{display:flex;align-items:center;gap:10px;font:500 12px var(--f-mono);color:var(--muted)}
+.xcp i{flex:1;height:4px;border-radius:4px;background:var(--line);overflow:hidden}
+.xcp i b{display:block;height:100%;background:var(--ink-2);border-radius:4px}
+.cthumb{position:relative}.cthumb .cth{position:static!important;width:100%!important;height:100%!important;border-radius:0}
+.spmini{position:relative;display:flex;flex-direction:column;gap:4px;text-align:left;color:var(--ink);cursor:pointer}
+.spmini>b{font:700 16px var(--f-display);color:var(--head)}
+.spmini .spv{flex:1;min-height:60px;display:flex}
+.spmini .spv svg{width:100%;height:100%;max-height:150px}
+.spmini p{margin:0;font-size:12.5px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media (min-width:1181px){.explore>.card{height:168px;overflow:hidden}.xq .qopts button{overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.xqb h4{font-size:14px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}.xq .qx{-webkit-line-clamp:2;margin-top:4px;font-size:12px}.xq .qx~h4{display:none}}
+@media (max-width:1180px){.explore{grid-template-columns:1fr 1fr}.explore .xq{grid-column:1/-1}}
+@media (max-width:520px){.explore{grid-template-columns:1fr}.xqb{grid-template-columns:1fr}.xq .qopts{grid-template-columns:1fr}}
+
+/* ================= mobile app (touch screens, MicroSight style) ================= */
+@media (max-width:1100px) and (pointer:coarse){
+ header.top{position:relative!important;top:auto!important;flex-wrap:wrap;row-gap:10px;column-gap:8px;padding:10px 10px 10px 12px!important}
+ .hbtns{gap:6px}.iconbtn{width:36px;height:36px}
+ .brand{margin-right:auto}.brand h1{font-size:22px}.brand img{width:44px;height:44px}
+ .tabs{order:3;flex:1 1 100%!important;margin-left:0!important;height:46px;align-items:center}
+ .tabs button{padding:0 14px!important;height:36px;font-size:13px!important;letter-spacing:.04em!important;flex:none}
+ .hbtns{margin-left:auto}
+ .home .xh,.explore .xf,.explore .xc,.topics{display:none!important}
+ .explore{grid-template-columns:minmax(0,1fr)!important}
+ .explore>.card{height:auto!important;min-height:0}
+ .hside .sh{margin:10px 2px 0}
+}
+@media (max-width:1100px) and (pointer:coarse) and (orientation:portrait){
+ .march{display:none}
+ .home .phide{display:none!important}
+ .home .explore,.home .xh{display:none!important}
+ .home{display:flex!important;flex-direction:column;gap:12px;align-items:stretch!important}
+ .home>div,.home>.hside{display:contents!important}
+ .home .hero{order:0}.home .hside>*{order:1}.home .explore{order:2;margin-top:4px}
+ .home .hero{--H:clamp(330px,88vw,392px);--tw:clamp(64px,19.5vw,92px);min-height:0!important;padding:var(--H) 0 22px!important;display:block}
+ .home .hero .toon{left:calc(var(--px) * 1% - var(--tw) / 2)!important;top:calc(var(--H) * var(--py) / 100)!important;--w:var(--tw)!important}
+ .home .hero .greet{position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;transform:none!important;max-width:none!important;padding:0 20px;margin-top:-6px}
+ .home .hero .g1{font-size:20px}
+ .home .hero .dots span:nth-child(4){top:calc(var(--H) * .5)!important;left:52%!important}
+ .home .hero .dots i:nth-child(1){left:3%!important;top:calc(var(--H) * .44)!important;--s:30px!important}
+ .home .hero .dots i:nth-child(2){left:86%!important;top:calc(var(--H) * .47)!important;--s:26px!important}
+ .home .hero h2,.home .hero h2.wel{font-size:clamp(28px,8.4vw,44px)!important;margin-top:4px;line-height:1.08}
+ .xqb{grid-template-columns:1fr!important;gap:10px}
+ .xqb h4{font-size:14.5px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;min-height:calc(1.35em*2)}
+ .xq .qopts{grid-template-columns:1fr 1fr!important}
+ .xq .qopts button{font-size:13px;padding:8px 10px;min-height:44px}
+ .fbar{padding:12px 16px}
+}
+@media (max-width:1100px) and (pointer:coarse) and (orientation:landscape){
+ .home{display:grid!important;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)!important;gap:14px;align-items:start!important}
+ .home>div{display:flex!important;flex-direction:column;gap:12px}
+ .home>.hside{height:auto!important;min-height:0!important}
+ .home .hero{flex:none;min-height:0!important;height:clamp(290px,calc(100dvh - 40px),340px)}
+ .home .hero .dots i:nth-child(1){left:4%!important;top:76%!important;--s:28px!important}
+ .home .hero .dots i:nth-child(2){left:56%!important;top:46%!important;--s:24px!important}
+ .home .hero .greet{left:24px!important;right:auto!important;top:50%!important;bottom:auto!important;transform:translateY(-50%)!important;max-width:44%!important}
+ .home .hero .g1{font-size:18px}
+ .home .hero h2,.home .hero h2.wel{font-size:clamp(26px,3.6vw,40px)!important}
+ .home .hero .toon{--w:clamp(52px,7.4vw,84px)!important}
+ .explore .xq .qopts button{min-height:38px}
+ .spmini .spv svg{max-height:110px}
+}
+@media (orientation:landscape) and (max-height:500px) and (pointer:coarse){
+ .iconbtn{width:36px;height:36px}.hbtns{gap:6px}
+ .iconbtn .tag{min-width:14px;height:14px;font-size:8px;line-height:14px;top:-3px;right:-3px}
+ .brand img{width:42px;height:42px}
+ .brand h1{font-size:22px}
+}
+@media (orientation:landscape) and (max-height:500px){
+ .v3x{top:calc(10px + env(safe-area-inset-top,0px));right:calc(12px + env(safe-area-inset-right,0px));width:38px;height:38px;font-size:16px}
+ .v3title{top:calc(10px + env(safe-area-inset-top,0px));bottom:auto;left:calc(14px + env(safe-area-inset-left,0px));gap:9px;max-width:calc(100% - 90px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px))}
+ .v3title i{width:10px;height:10px;margin-top:5px}
+ .v3title h2{font-size:15px;letter-spacing:.14em;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .v3title>div{min-width:0}
+ .v3title div div{font-size:10.5px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .v3bar{left:50%;right:auto;width:auto;max-width:calc(100% - 24px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px));bottom:calc(8px + env(safe-area-inset-bottom,0px));gap:8px;padding:4px;border-radius:14px;justify-content:center}
+ .v3nav{width:32px;height:32px;font-size:16px}
+ .v3seg{flex:0 1 auto;min-width:0;overflow-x:auto;justify-content:flex-start;gap:2px;padding:3px}
+ .v3seg button{padding:5px 11px;font-size:10.5px;letter-spacing:.03em}
+ .v3hint{bottom:calc(56px + env(safe-area-inset-bottom,0px));font-size:11px}
+}
+
+/* phone footer: match CellSight / MicroSight / ChemSight (one rounded card) */
+@media (max-width:860px),(max-width:1100px) and (pointer:coarse) and (orientation:portrait){
+  .march{display:none}
+  .fbar{border-radius:22px;border:1px solid var(--line-2);padding:12px 14px;gap:10px;font-size:13px;line-height:1.25}
+  .fbar img{width:26px;height:26px;border-radius:8px}
+  .fbar b{font-size:15px}
+}
 </style>
 </head>
 <body>
@@ -424,12 +640,19 @@ footer.foot{margin-top:auto;padding-top:18px}
       <button role="tab" data-go="ab" aria-selected="false">Antibodies</button>
       <button role="tab" data-go="elisa" aria-selected="false">ELISA lab</button>
       <button role="tab" data-go="ana" aria-selected="false">ANA patterns</button>
+      <button role="tab" data-go="anca" aria-selected="false">ANCA</button>
+      <button role="tab" data-go="spep" aria-selected="false">SPEP</button>
+      <button role="tab" data-go="comp" aria-selected="false">Complement</button>
+      <button role="tab" data-go="hs" aria-selected="false">Hypersensitivity</button>
+      <button role="tab" data-go="pid" aria-selected="false">Deficiencies</button>
       <button role="tab" data-go="cases" aria-selected="false">Cases</button>
       <button role="tab" data-go="quiz" aria-selected="false">Quiz</button>
     </nav>
     <div class="hbtns">
       <button class="iconbtn" id="nameBtn" type="button" title="Your name" aria-label="Your name"></button>
+      <button class="iconbtn" id="refBtn" type="button" title="References" aria-label="References and notes" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></button>
       <button class="iconbtn" id="themeBtn" type="button" title="Theme" aria-label="Theme"><span class="tag" id="themeTag">A</span><svg id="themeIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg></button>
+      <button class="iconbtn" id="srchBtn" hidden tabindex="-1" type="button" title="Search (/)" aria-label="Search" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
     </div>
   </header>
 
@@ -438,6 +661,11 @@ footer.foot{margin-top:auto;padding-top:18px}
     <section class="view" id="v-ab" data-view="ab" hidden></section>
     <section class="view" id="v-elisa" data-view="elisa" hidden></section>
     <section class="view" id="v-ana" data-view="ana" hidden></section>
+    <section class="view" id="v-anca" data-view="anca" hidden></section>
+    <section class="view" id="v-spep" data-view="spep" hidden></section>
+    <section class="view" id="v-comp" data-view="comp" hidden></section>
+    <section class="view" id="v-hs" data-view="hs" hidden></section>
+    <section class="view" id="v-pid" data-view="pid" hidden></section>
     <section class="view" id="v-cases" data-view="cases" hidden></section>
     <section class="view" id="v-quiz" data-view="quiz" hidden></section>
   </main>
@@ -445,9 +673,28 @@ footer.foot{margin-top:auto;padding-top:18px}
   <footer class="foot">
     <div class="march" aria-hidden="true"><div class="tr" id="march"></div></div>
     <div class="fbar"><img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect x=%222%22 y=%222%22 width=%2296%22 height=%2296%22 rx=%2222%22 fill=%22%23fff%22/%3E%3Cg stroke=%22%232f8f8a%22 stroke-width=%229%22 stroke-linecap=%22round%22 fill=%22none%22%3E%3Cpath d=%22M50 84V52%22/%3E%3Cpath d=%22M50 52L30 30%22/%3E%3Cpath d=%22M50 52L70 30%22/%3E%3C/g%3E%3Cg stroke=%22%23e08a3c%22 stroke-width=%225%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M33 40L24 50%22/%3E%3Cpath d=%22M67 40L76 50%22/%3E%3C/g%3E%3Ccircle cx=%2227%22 cy=%2225%22 r=%227%22 fill=%22%23e0598a%22/%3E%3Ccircle cx=%2273%22 cy=%2225%22 r=%227%22 fill=%22%23e0598a%22/%3E%3C/svg%3E" alt=""><div><b>ImmunoSight</b><br>Immunology, one antibody at a time</div></div>
+    <div class="fnotes">
+      <div class="fnote"><i class="ni">i</i><p><b>Sources</b> Content follows standard immunology textbooks (Abbas, Janeway, Roitt), ICAP nomenclature for ANA patterns, the 2017 international consensus on ANCA testing, IMWG criteria for myeloma and the IUIS classification of inborn errors of immunity.</p></div>
+      <div class="fnote"><i class="ni warn">!</i><p><b>Drawings are schematic</b> Fluorescence fields, gels, curves and 3D models are teaching illustrations, not patient images. Interpretation and reporting must follow your laboratory’s validated methods, reference ranges and SOPs.</p></div>
+    </div>
   </footer>
 </div>
 
+<div class="modal" id="refDlg" hidden role="dialog" aria-modal="true" aria-labelledby="refT">
+  <div class="mcard refcard">
+    <div class="refhead"><h2 id="refT">References</h2><button class="iconbtn" type="button" data-refclose aria-label="Close">✕</button></div>
+    <ol class="refs">
+      <li>Abbas, Lichtman &amp; Pillai: Cellular and Molecular Immunology.</li>
+      <li>Janeway's Immunobiology (Murphy &amp; Weaver).</li>
+      <li>Roitt's Essential Immunology.</li>
+      <li>International Consensus on ANA Patterns (ICAP): nomenclature and classification of HEp-2 IIF patterns (anapatterns.org).</li>
+      <li>Revised 2017 international consensus on testing of ANCAs in granulomatosis with polyangiitis and microscopic polyangiitis (Bossuyt et al., Nature Reviews Rheumatology 2017).</li>
+      <li>International Myeloma Working Group (IMWG) diagnostic criteria for multiple myeloma and related plasma cell disorders.</li>
+      <li>International Union of Immunological Societies (IUIS) classification of inborn errors of immunity (current update).</li>
+    </ol>
+    <p class="refnote">ImmunoSight is a learning aid. Fluorescence fields, gels, curves and 3D models are teaching illustrations, not patient images. Interpretation and reporting must follow your laboratory's validated methods, reference ranges and SOPs.</p>
+  </div>
+</div>
 <div class="modal" id="nameDlg" hidden role="dialog" aria-modal="true" aria-labelledby="nmT">
   <form class="mcard" id="nameForm">
     <h2 id="nmT">Who is using ImmunoSight?</h2>
@@ -457,6 +704,7 @@ footer.foot{margin-top:auto;padding-top:18px}
     <div class="mrow"><button class="btn dark" type="submit">Continue</button><button class="btn" type="button" id="nmSkip">Skip</button></div>
   </form>
 </div>
+<div class="srch" id="srch" hidden role="dialog" aria-label="Search ImmunoSight"><div class="sin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="srchIn" type="search" placeholder="Search patterns, classes, tests, cases…" autocomplete="off" aria-label="Search" aria-controls="srchList"><kbd>Esc</kbd></div><div class="slist" id="srchList" role="listbox"></div></div>
 <div class="v3" id="v3" hidden role="dialog" aria-modal="true" aria-labelledby="v3t">
  <canvas class="v3stars" id="v3stars" aria-hidden="true"></canvas>
  <div class="v3stage"><canvas id="v3c" aria-label="3D model, drag to rotate"></canvas><div class="l3lay" id="v3l"></div></div>
@@ -690,6 +938,284 @@ const FACTS=[
  'IgE on mast cells lasts for weeks, but only about 2 days free in serum.'
 ];
 
+
+/* ===================== data: ANCA, SPEP, complement, hypersensitivity, immunodeficiency ===================== */
+const ANCA=[
+ {id:'c',name:'c-ANCA',code:'Cytoplasmic',ag:['PR3 (proteinase 3)'],dis:['Granulomatosis with polyangiitis (GPA)','Less often microscopic polyangiitis'],
+  simple:'Antibodies against PR3, an enzyme stored in neutrophil granules. The whole cytoplasm sparkles.',
+  eth:'Granular staining that fills the cytoplasm, brightest between the nuclear lobes. The nucleus stays dark.',
+  form:'Unchanged: still granular cytoplasmic, because PR3 stays in the granules.',
+  next:'Confirm with a PR3-ANCA immunoassay; check urine for blood and protein, creatinine and chest imaging.',
+  detail:'PR3-ANCA is found in most patients with active generalised GPA (sinus and ear disease, lung nodules or cavities, glomerulonephritis). Titres do not reliably predict relapse, so treatment follows the clinical picture. Rarely, other antigens such as BPI give a c-ANCA pattern.'},
+ {id:'p',name:'p-ANCA',code:'Perinuclear',ag:['MPO (myeloperoxidase)'],dis:['Microscopic polyangiitis (MPA)','Eosinophilic granulomatosis with polyangiitis (EGPA)','Renal-limited pauci-immune glomerulonephritis','Drug-induced (hydralazine, propylthiouracil, levamisole in cocaine)'],
+  simple:'Antibodies against MPO, another granule enzyme. On ethanol slides the glow hugs the nucleus.',
+  eth:'A bright rim hugging the nuclear lobes and spreading into the nucleus. The cytoplasm is dim.',
+  form:'Turns granular cytoplasmic (looks like c-ANCA), because formalin fixes MPO where it sits in the granules.',
+  next:'Confirm with an MPO-ANCA immunoassay; check creatinine, urinalysis and the eosinophil count.',
+  detail:'The perinuclear pattern is an artefact of ethanol fixation: positively charged MPO moves out of the granules onto the negatively charged nucleus. Formalin cross-links MPO in place, so true MPO-ANCA becomes cytoplasmic. About a third of EGPA patients are ANCA positive, mostly MPO.'},
+ {id:'x',name:'Atypical ANCA',code:'Atypical / x-ANCA',ag:['Lactoferrin','Cathepsin G','Elastase','BPI','Lysozyme'],dis:['Ulcerative colitis','Primary sclerosing cholangitis','Autoimmune hepatitis type 1'],
+  simple:'A perinuclear-looking ANCA that is NOT against MPO or PR3. It points to gut or liver disease, not vasculitis.',
+  eth:'A broad, smudgy perinuclear rim, often with a little cytoplasmic haze. MPO and PR3 immunoassays are negative.',
+  form:'Usually stays perinuclear (it does not turn cytoplasmic like MPO), sometimes weaker.',
+  next:'Report as atypical ANCA, MPO/PR3 negative. Think of inflammatory bowel or autoimmune liver disease rather than vasculitis.',
+  detail:'Also called x-ANCA or atypical p-ANCA. It is not useful for diagnosing small-vessel vasculitis. In inflammatory bowel disease it is more typical of ulcerative colitis than of Crohn disease.'},
+ {id:'ana',name:'ANA interference',code:'Pitfall',ag:['Nuclear antigens (ANA), not neutrophil-specific'],dis:['SLE and other ANA-positive conditions'],
+  simple:'An ANA sticks to the neutrophil nucleus and can be mistaken for p-ANCA. It is not an ANCA at all.',
+  eth:'Smooth staining of the nuclear lobes that mimics p-ANCA. Lymphocyte nuclei stain too, which ANCA never does.',
+  form:'Weak homogeneous nuclear staining, or negative. It does not become cytoplasmic.',
+  next:'Check HEp-2 ANA, look at the formalin slide, and rely on MPO and PR3 immunoassays.',
+  detail:'A positive ANA is the commonest cause of a false p-ANCA. Clues: lymphocyte nuclei stain, HEp-2 is positive and MPO immunoassay is negative. The 2017 international consensus recommends high-quality PR3- and MPO-ANCA immunoassays as the primary screening test for ANCA-associated vasculitis.'}
+];
+const ANCA_TITRES=[20,40,80,160,320,640];
+const ANCA_ETH={c:'Granular cytoplasmic (C-ANCA)',p:'Perinuclear (P-ANCA)',x:'Perinuclear, atypical',ana:'Nuclear; lymphocyte nuclei also positive'};
+const ANCA_FORM={c:'Granular cytoplasmic',p:'Granular cytoplasmic (MPO fixed in granules)',x:'Perinuclear, weaker',ana:'Weak nuclear or negative'};
+const ANCA_INT={c:'C-ANCA pattern, consistent with PR3-ANCA',p:'P-ANCA pattern, consistent with MPO-ANCA',x:'Atypical ANCA (not an MPO/PR3 pattern)',ana:'Nuclear staining from ANA; ANCA not demonstrated'};
+
+/* serum protein electrophoresis */
+const SPF=[
+ {id:'alb',name:'Albumin',lo:35,hi:50,c:'#5a8fd0'},
+ {id:'a1',name:'α1',lo:1,hi:3,c:'#9a6fd0'},
+ {id:'a2',name:'α2',lo:6,hi:10,c:'#c56fb3'},
+ {id:'b',name:'β',lo:7,hi:12,c:'#d08a4a'},
+ {id:'g',name:'γ',lo:7,hi:16,c:'#2a8a84'}
+];
+const SPB=[0,.245,.365,.495,.675,1];
+const SPM=[
+ {id:'gk',name:'IgG κ',h:'G',l:'κ',x:.80,amt:22},
+ {id:'al',name:'IgA λ',h:'A',l:'λ',x:.655,amt:16},
+ {id:'mk',name:'IgM κ',h:'M',l:'κ',x:.765,amt:20},
+ {id:'fl',name:'Free λ only',h:null,l:'λ',x:.71,amt:3}
+];
+const SPP=[
+ {id:'norm',name:'Normal',v:{alb:42,a1:2.2,a2:7.6,b:9,g:11.5},
+  simple:'A tall albumin peak, small α1 and α2 bands, a β band with two humps (transferrin and C3), and a broad, low γ hill made of many different antibodies.',
+  detail:'α1 is mostly α1-antitrypsin; α2 is α2-macroglobulin and haptoglobin; β1 is transferrin and β2 is C3; γ is immunoglobulin, mainly IgG. A normal SPEP does not exclude a small M-protein or light-chain disease, so add immunofixation and serum free light chains when myeloma is suspected.',
+  ife:'Faint diffuse smears in G, A, M, κ and λ lanes. No band.',
+  comment:'Normal electrophoretic pattern. No paraprotein band seen.'},
+ {id:'mband',name:'Monoclonal M-band',m:true,v:{alb:37,a1:2.4,a2:7.8,b:8.4,g:6},
+  simple:'A tall, narrow spike: millions of identical antibody molecules made by one clone of plasma cells.',
+  detail:'Quantify the M-protein by densitometry of the peak; immunofixation types it (one heavy chain + one light chain). Causes: MGUS (commonest), multiple myeloma, Waldenström macroglobulinaemia (IgM), AL amyloidosis, lymphoma and CLL. CRAB features (hypercalcaemia, renal impairment, anaemia, bone lesions) suggest myeloma. IgA and IgM bands often run in the β or β–γ region, and the remaining polyclonal γ is often suppressed.',
+  ife:'',comment:''},
+ {id:'poly',name:'Polyclonal increase',gw:.1,v:{alb:33,a1:2.8,a2:9.2,b:8.8,g:25},
+  simple:'A broad, tall γ hill: many different clones are making antibodies at once.',
+  detail:'Seen in chronic infection (HIV, TB, viral hepatitis), chronic liver disease (often β–γ bridging in cirrhosis) and autoimmune disease (SLE, Sjögren syndrome, rheumatoid arthritis). Immunofixation shows a diffuse smear, not a sharp band. Albumin is often low from inflammation.',
+  ife:'Dark diffuse smears in G, κ and λ lanes. No sharp band.',
+  comment:'Diffuse polyclonal increase in γ-globulins. No monoclonal band. Suggest correlation for chronic infection, liver or autoimmune disease.'},
+ {id:'hypo',name:'Hypogammaglobulinaemia',v:{alb:43,a1:2.4,a2:8,b:8.6,g:3.4},
+  simple:'The γ region is almost flat: too few antibodies.',
+  detail:'Primary causes: CVID, XLA. Secondary causes: CLL, light-chain myeloma suppressing normal immunoglobulins, drugs such as rituximab and steroids, and protein loss (nephrotic syndrome, gut). In an older adult always look for light-chain myeloma with serum free light chains and urine Bence Jones protein.',
+  ife:'Very faint smears in all lanes. No band seen, but a free light chain can be missed: test serum free light chains.',
+  comment:'Hypogammaglobulinaemia. No monoclonal band seen. Suggest quantitative immunoglobulins and serum free light chains.'},
+ {id:'neph',name:'Nephrotic pattern',v:{alb:17,a1:2.8,a2:17,b:11,g:4.5},
+  simple:'Albumin is very low because it leaks into the urine, while α2 is high: the large α2-macroglobulin cannot leak out and the liver makes more.',
+  detail:'γ (IgG) is often low because it is lost in urine too. β may rise with lipoproteins. Check urine protein:creatinine ratio, lipids and, where indicated, a renal biopsy.',
+  ife:'Faint G smear (IgG lost in urine). No band.',
+  comment:'Low albumin with raised α2 fraction and reduced γ-globulins, consistent with a nephrotic pattern. Suggest urine protein quantification.'},
+ {id:'acute',name:'Acute-phase response',v:{alb:31,a1:4.4,a2:12.5,b:9,g:10.5},
+  simple:'Albumin falls while α1 and α2 rise: the liver switches to making acute-phase proteins during inflammation.',
+  detail:'α1-antitrypsin (α1) and haptoglobin and caeruloplasmin (α2) are acute-phase reactants; CRP is present in too small an amount to see. Seen after infection, trauma, surgery or myocardial infarction. In chronic inflammation γ rises as well.',
+  ife:'Normal faint smears. No band.',
+  comment:'Reduced albumin with raised α1 and α2 globulins, consistent with an acute-phase response. No monoclonal band seen.'}
+];
+
+/* complement */
+const CN={
+ trig_cl:{x:16,y:30,w:160,h:64,t:'Classical',s:'antibody → C1q'},
+ trig_le:{x:16,y:168,w:160,h:64,t:'Lectin',s:'MBL on sugars'},
+ trig_al:{x:16,y:306,w:160,h:64,t:'Alternative',s:'C3 tickover'},
+ conv_cl:{x:214,y:99,w:134,h:64,t:'C3 convertase',s:'C4b2a'},
+ conv_al:{x:214,y:306,w:134,h:64,t:'C3 convertase',s:'C3bBb + properdin'},
+ c3:{x:386,y:168,w:120,h:64,t:'C3',s:'→ C3a + C3b'},
+ c3a:{x:386,y:22,w:120,h:52,t:'C3a',s:'inflammation'},
+ c3b:{x:386,y:318,w:120,h:52,t:'C3b',s:'opsonisation'},
+ c5conv:{x:544,y:168,w:124,h:64,t:'C5 convertase',s:''},
+ c5:{x:702,y:168,w:104,h:64,t:'C5',s:'→ C5a + C5b'},
+ c5a:{x:702,y:22,w:104,h:52,t:'C5a',s:'chemotaxis'},
+ mac:{x:702,y:290,w:104,h:92,t:'MAC',s:'C5b–C9 pore'}
+};
+const CE={
+ e_cl:'M176 62C196 62 194 131 214 131',e_le:'M176 200C196 200 194 131 214 131',e_al:'M176 338H214',
+ e_clc3:'M348 131C368 131 366 200 386 200',e_alc3:'M348 338C368 338 366 200 386 200',
+ e_c3a:'M446 168V74',e_c3b:'M446 232V318',e_loop:'M446 370C446 396 281 396 281 370',
+ e_c3c5:'M506 200H544',e_c3b5:'M506 344C560 344 606 300 606 232',e_c5:'M668 200H702',e_c5a:'M754 168V74',e_mac:'M754 232V290'
+};
+const CTAIL=(conv,c5)=>[
+ {t:'C3 is split',n:[conv,'c3','c3a','c3b'],e:[conv==='conv_al'?'e_alc3':'e_clc3','e_c3a','e_c3b'].concat(conv==='conv_al'?['e_loop']:[]),
+  s:'The C3 convertase splits C3 into C3a, which inflames, and C3b, which coats the microbe so phagocytes can eat it.',
+  d:conv==='conv_al'?'Every new C3b can build another C3bBb, so the alternative pathway is the amplification loop for all three pathways.':'C3b also feeds the alternative pathway amplification loop, multiplying the signal.'},
+ {t:'C5 convertase',n:['c3b','c5conv'],e:['e_c3b5','e_c3c5'],s:`One more C3b joins the C3 convertase, making the C5 convertase (${c5}).`,d:'C5 convertases from the classical/lectin and alternative routes both cut C5 at the same place.'},
+ {t:'C5 is split',n:['c5conv','c5','c5a'],e:['e_c5','e_c5a'],s:'C5a calls neutrophils in and makes vessels leaky; C5b starts the attack complex.',d:'C3a and C5a are anaphylatoxins: they make mast cells release histamine. Eculizumab blocks C5 cleavage.'},
+ {t:'Membrane attack complex',n:['c5','mac'],e:['e_mac'],s:'C5b, C6, C7, C8 and many C9 molecules build a pore in the membrane, so the cell leaks and bursts.',d:'The MAC matters most against Neisseria: terminal (C5–C9) deficiency causes recurrent neisserial infection. CD59 on host cells blocks MAC formation; its loss causes paroxysmal nocturnal haemoglobinuria (PNH).'}
+];
+const CPATH={
+ cl:{name:'Classical',k:'--k-g',conv:'conv_cl',c5:'C4b2a3b',kw:'c1q c1r c1s c4 c2 antibody igm igg immune complex',steps:[
+  {t:'Antibody meets antigen',n:['trig_cl'],e:[],s:'IgM, or two IgG molecules close together, bound to antigen give C1q something to grab.',d:'One bound IgM pentamer is enough; IgG needs at least two side by side. IgG3 > IgG1 > IgG2; IgG4 does not activate complement.'},
+  {t:'C1 cleaves C4 and C2',n:['trig_cl','conv_cl'],e:['e_cl'],s:'Activated C1s cuts C4 and C2. The large pieces join to form the C3 convertase, C4b2a.',d:'Newer nomenclature calls the larger C2 fragment C2b, so the convertase is also written C4b2b. C1-inhibitor switches off C1r and C1s.'}
+ ].concat(CTAIL('conv_cl','C4b2a3b'))},
+ le:{name:'Lectin',k:'--k-a',conv:'conv_cl',c5:'C4b2a3b',kw:'mbl mannose ficolin masp',steps:[
+  {t:'MBL binds microbe sugars',n:['trig_le'],e:[],s:'Mannose-binding lectin (MBL) or ficolins recognise mannose and other sugars on microbes. No antibody is needed.',d:'MBL is shaped like C1q. MBL deficiency is common and usually mild, with more infections mainly in infancy.'},
+  {t:'MASPs cleave C4 and C2',n:['trig_le','conv_cl'],e:['e_le'],s:'MASP-2 cuts C4 and C2, making the same C3 convertase as the classical pathway (C4b2a).',d:'C1-inhibitor also controls the MASPs.'}
+ ].concat(CTAIL('conv_cl','C4b2a3b'))},
+ al:{name:'Alternative',k:'--k-m',conv:'conv_al',c5:'C3bBb3b',kw:'factor b factor d properdin tickover factor h factor i amplification',steps:[
+  {t:'C3 tickover',n:['trig_al'],e:[],s:'C3 breaks down slowly by itself all the time. C3b that lands on a microbe is not switched off.',d:'On host cells, factor H, factor I, DAF (CD55) and MCP (CD46) inactivate C3b; microbes lack these regulators.'},
+  {t:'Factor B and factor D',n:['trig_al','conv_al'],e:['e_al'],s:'Factor B binds C3b, factor D cuts it, forming the C3 convertase C3bBb. Properdin holds it together.',d:'Factor H or factor I defects let this convertase run unchecked (atypical HUS, C3 glomerulopathy). C3 nephritic factor is an autoantibody that stabilises C3bBb.'}
+ ].concat(CTAIL('conv_al','C3bBb3b'))}
+};
+const CC={
+ norm:{c3:'N',c4:'N',k:'--good',t:'Normal C3 and C4',p:'No consumption',simple:'Both proteins are in the normal range.',list:['Normal levels do not rule out an inherited complement deficiency','If recurrent Neisseria or SLE-like disease: measure CH50 and AH50'],next:'Use functional tests (CH50, AH50) when a deficiency is suspected.'},
+ both:{c3:'L',c4:'L',k:'--bad',t:'Low C3 and low C4',p:'Classical pathway consumption',simple:'Immune complexes are using up complement through the classical pathway.',list:['Active SLE (flare, lupus nephritis)','Mixed cryoglobulinaemia (C4 often very low; hepatitis C)','Serum sickness and other immune-complex disease','Hypocomplementaemic urticarial vasculitis (anti-C1q)'],next:'In SLE, falling C3 and C4 with rising anti-dsDNA suggest a flare.',detail:'Severe liver disease lowers both by reduced synthesis rather than consumption.'},
+ c4:{c3:'N',c4:'L',k:'--mark',t:'Low C4, normal C3',p:'Early classical pathway (C4) consumption',simple:'Only C4 is low. The classic cause is C1-inhibitor deficiency.',list:['Hereditary angioedema (C1-inhibitor deficiency): C4 low even between attacks','Acquired C1-inhibitor deficiency (lymphoma, autoantibody)','Cryoglobulinaemia','Inherited partial C4 deficiency (C4A/C4B null genes)'],next:'Measure C1-inhibitor level AND function (type II HAE has a normal level but poor function).',detail:'ACE-inhibitor angioedema and histamine angioedema have a normal C4. HAE swelling is caused by bradykinin, so antihistamines and steroids do not work; use C1-inhibitor concentrate or icatibant.'},
+ c3:{c3:'L',c4:'N',k:'--k-m',t:'Low C3, normal C4',p:'Alternative pathway consumption',simple:'Only C3 is low, so the alternative pathway is being used up.',list:['Post-streptococcal glomerulonephritis (C3 recovers in about 8 weeks)','C3 glomerulopathy / membranoproliferative GN (C3 nephritic factor)','Atypical HUS (factor H or factor I problems)','Gram-negative sepsis'],next:'If C3 stays low beyond 8–12 weeks after a sore throat, think of C3 glomerulopathy.',detail:'C3 nephritic factor is also linked with acquired partial lipodystrophy.'},
+ high:{c3:'H',c4:'N',k:'--accent',t:'Raised C3 and/or C4',p:'Acute-phase response',simple:'C3 and C4 are acute-phase proteins, so they rise with inflammation.',list:['Infection, trauma, surgery','Active inflammation without immune-complex consumption','Pregnancy'],next:'A "normal" C3 in an inflamed SLE patient may hide consumption: follow the trend.'}
+};
+const CDEF=[
+ ['Low','Normal','Early classical (C1q, C1r/s, C2, C4)','SLE-like disease, encapsulated bacteria. C2 deficiency is the commonest inherited complement deficiency in people of European descent.'],
+ ['Normal','Low','Alternative (factor B, factor D, properdin)','Neisseria infections (properdin deficiency is X-linked)'],
+ ['Low','Low','C3 or terminal (C5–C9)','C3: severe pyogenic infections. C5–C9: recurrent Neisseria meningitidis'],
+ ['Normal','Normal','Lectin (MBL) or none','Usually mild; check MBL if infections in infancy']
+];
+
+/* hypersensitivity */
+const HS=[
+ {id:'I',name:'Type I',nick:'Immediate (anaphylactic)',k:'--k-e',time:'Minutes (late phase 2–24 h)',who:'IgE on mast cells and basophils',
+  simple:'An allergen links two IgE antibodies on a mast cell, which bursts open and releases histamine within minutes.',
+  mech:['Sensitisation: the first exposure makes allergen-specific IgE (Th2 help, IL-4)','Re-exposure: the allergen cross-links IgE bound to FcεRI on mast cells','Degranulation: histamine, tryptase, leukotrienes and prostaglandin D2 cause leaky vessels, wheeze and itch'],
+  ex:['Anaphylaxis (food, drug, insect sting)','Allergic rhinitis and conjunctivitis','Allergic asthma','Acute urticaria'],
+  tests:['Skin prick test','Allergen-specific IgE','Serum tryptase 1–2 h after anaphylaxis'],
+  detail:'The late phase is driven by eosinophils and Th2 cytokines. Intramuscular adrenaline is first-line treatment for anaphylaxis.'},
+ {id:'II',name:'Type II',nick:'Antibody-mediated (cytotoxic)',k:'--k-ag',time:'Minutes to days',who:'IgG or IgM against a cell surface or tissue antigen',
+  simple:'Antibodies stick to the body’s own cells (or to transfused cells). Complement or phagocytes then destroy them, or the antibody switches a receptor on or off.',
+  mech:['Complement activation: cell lysis by the MAC, or opsonisation','Phagocytosis and ADCC by macrophages and NK cells','Receptor antibodies block (myasthenia gravis) or stimulate (Graves disease) without killing the cell'],
+  ex:['ABO-incompatible transfusion (IgM anti-A/anti-B)','Haemolytic disease of the newborn (anti-D, IgG)','Autoimmune haemolytic anaemia, immune thrombocytopenia','Goodpasture syndrome (anti-GBM)','Myasthenia gravis, Graves disease, pemphigus vulgaris'],
+  tests:['Direct antiglobulin (Coombs) test','Anti-GBM, anti-AChR, TSH-receptor antibodies','Linear IgG along the GBM on immunofluorescence'],
+  detail:'Receptor-antibody diseases are sometimes called type V. Pemphigus vulgaris targets desmoglein 3 (blisters within the epidermis).'},
+ {id:'III',name:'Type III',nick:'Immune complex',k:'--k-m',time:'Hours (Arthus 4–8 h) to 1–2 weeks (serum sickness)',who:'Antigen–antibody (immune) complexes',
+  simple:'Small clumps of antibody and antigen circulate, get stuck in vessel walls, kidneys, joints and skin, and switch on complement there.',
+  mech:['Soluble immune complexes form, typically with slight antigen excess','They deposit in small vessels, glomeruli, joints and skin','Complement is activated (C3 and C4 fall) and neutrophils damage the tissue (vasculitis)'],
+  ex:['Systemic lupus erythematosus','Post-streptococcal glomerulonephritis','Serum sickness (antivenom, some drugs)','Arthus reaction (local, after a booster)','Mixed cryoglobulinaemia (hepatitis C)'],
+  tests:['Low C3 and C4','Granular ("lumpy-bumpy") deposits on immunofluorescence','Cryoglobulins'],
+  detail:'Hypersensitivity pneumonitis (farmer’s lung) involves both type III and type IV mechanisms. Polyarteritis nodosa linked to hepatitis B is a classic immune-complex vasculitis.'},
+ {id:'IV',name:'Type IV',nick:'Delayed (T-cell mediated)',k:'--k-d',time:'48–72 hours',who:'T cells (CD4 Th1 with macrophages; CD8 cytotoxic)',
+  simple:'No antibodies are involved. Sensitised T cells recognise the antigen, call in macrophages and release cytokines, so the reaction takes 2–3 days.',
+  mech:['CD4 Th1 cells release IFN-γ and activate macrophages','CD8 cytotoxic T cells kill cells displaying the antigen','Persistent antigen leads to granulomas'],
+  ex:['Tuberculin (Mantoux) skin test','Contact dermatitis (nickel, poison ivy, hair dye)','Granulomas (TB, sarcoidosis)','Type 1 diabetes, multiple sclerosis','Acute cellular transplant rejection, severe drug rashes (SJS/TEN)'],
+  tests:['Patch test (read at 48 h and 96 h)','Mantoux test (read at 48–72 h)','Interferon-γ release assay (IGRA)'],
+  detail:'Contact allergens are haptens: small chemicals that bind skin proteins. IGRA measures IFN-γ released by T cells exposed to TB antigens.'}
+];
+const HSO=['Type I','Type II','Type III','Type IV'];
+
+/* primary immunodeficiencies */
+const PID=[
+ {id:'xla',name:'XLA (Bruton)',short:'X-linked agammaglobulinaemia',k:'--k-g',gene:'BTK (Bruton tyrosine kinase)',inh:'X-linked recessive (boys)',cells:{B:'Absent (< 2%)',T:'Normal',NK:'Normal'},ig:{G:.05,A:.03,M:.05},
+  age:'After about 6 months, when maternal IgG wanes',inf:'Encapsulated bacteria (pneumococcus, H. influenzae), enteroviruses, Giardia',
+  feat:['Tiny or absent tonsils and lymph nodes','Recurrent otitis, sinusitis and pneumonia','No antibody response to vaccines'],
+  tests:['Very low IgG, IgA and IgM','Absent CD19+ B cells on flow cytometry','BTK gene or protein test'],tx:'Lifelong IgG replacement; avoid live oral polio vaccine.',
+  simple:'B cells never mature, so no antibodies of any class are made.',detail:'B-cell development stops at the pre-B stage in the marrow. Serology cannot diagnose infections in these patients, so use PCR. Carrier mothers are healthy.',cls:['g','a','m'],cases:['c29']},
+ {id:'cvid',name:'CVID',short:'Common variable immunodeficiency',k:'--k-d',gene:'Mostly unknown (e.g. TACI variants)',inh:'Usually sporadic',cells:{B:'Normal or low; few switched memory B cells',T:'Usually normal',NK:'Normal'},ig:{G:.3,A:.2,M:.4},
+  age:'Any age; peaks 20–40 years',inf:'Recurrent sinus and chest infections, bronchiectasis, Giardia',
+  feat:['Autoimmunity (ITP, haemolytic anaemia)','Granulomatous disease and a big spleen','Higher risk of lymphoma'],
+  tests:['Low IgG plus low IgA and/or IgM','Poor response to vaccines (pneumococcal, tetanus)','Exclude secondary causes (drugs, CLL, protein loss)'],tx:'IgG replacement (intravenous or subcutaneous).',
+  simple:'B cells are present but do not make enough antibody. Usually found in adults.',detail:'Diagnosis needs low IgG with low IgA and/or IgM, poor vaccine responses and secondary causes excluded. Many patients wait years for the diagnosis.',cls:['g','a','m'],cases:['c9']},
+ {id:'iga',name:'Selective IgA deficiency',short:'The commonest primary immunodeficiency',k:'--k-a',gene:'Unknown',inh:'Often familial',cells:{B:'Normal',T:'Normal',NK:'Normal'},ig:{G:1,A:0,M:1},
+  age:'Diagnosed after age 4',inf:'Most have no symptoms; some get sinus, chest and gut infections (Giardia)',
+  feat:['Coeliac disease and autoimmunity are more common','Anti-IgA antibodies can cause reactions to blood products','IgA-based tests (anti-tTG IgA) are falsely negative'],
+  tests:['Serum IgA < 0.07 g/L with normal IgG and IgM','Normal vaccine responses'],tx:'Treat infections; there is no IgA replacement.',
+  simple:'Only IgA is missing. Most people never know they have it.',detail:'About 1 in 500 people of European descent. A few progress to CVID. Use IgG-based coeliac serology.',cls:['a'],cases:['c10']},
+ {id:'scid',name:'SCID',short:'Severe combined immunodeficiency',k:'--k-ag',gene:'Many; commonest IL2RG (common γ chain); ADA deficiency',inh:'X-linked (IL2RG) or autosomal recessive (ADA and others)',cells:{B:'Varies (present but useless in X-linked SCID)',T:'Absent or very low',NK:'Often absent'},ig:{G:.4,A:.03,M:.05},
+  age:'First months of life',inf:'Pneumocystis, persistent thrush, chronic diarrhoea, severe viral infections, failure to thrive',
+  feat:['No thymic shadow on chest X-ray','Live vaccines (BCG, rotavirus) can cause disseminated infection','A paediatric emergency'],
+  tests:['Very low lymphocyte count (low T cells)','Newborn screening: low TRECs','Flow cytometry: T−B+NK− (IL2RG) or T−B−NK− (ADA)'],tx:'Urgent stem-cell transplant; IgG replacement; Pneumocystis prophylaxis; irradiated, CMV-negative blood.',
+  simple:'No working T cells, so B cells cannot work either. Babies get every kind of infection.',detail:'IgG in the first months is mostly from the mother, which can hide the defect. ADA deficiency can also be treated with enzyme replacement or gene therapy.',cls:['g'],cases:['c31']},
+ {id:'dig',name:'DiGeorge',short:'22q11.2 deletion syndrome',k:'--k-e',gene:'22q11.2 deletion (TBX1)',inh:'Usually new (de novo); autosomal dominant if inherited',cells:{B:'Normal',T:'Low (absent in complete DiGeorge, < 1%)',NK:'Normal'},ig:{G:1,A:1,M:1},
+  age:'Newborn',inf:'Usually mild; viral and fungal infections if T cells are very low',
+  feat:['Hypocalcaemia from small parathyroids (seizures, tetany)','Conotruncal heart defects (tetralogy of Fallot, interrupted aortic arch, truncus arteriosus)','Cleft palate, typical face, learning and psychiatric problems'],
+  tests:['Low calcium and PTH','Low CD3+ T cells','FISH or chromosomal microarray for 22q11.2'],tx:'Calcium and vitamin D; heart surgery; irradiated blood; thymus transplant if complete.',
+  simple:'The thymus is small or missing, so fewer T cells are made. The heart and parathyroids are affected too.',detail:'Mnemonic CATCH-22: Cardiac defects, Abnormal face, Thymic hypoplasia, Cleft palate, Hypocalcaemia, chromosome 22. Immunoglobulins are usually normal.',cls:['g'],cases:['c30']},
+ {id:'higm',name:'Hyper-IgM syndrome',short:'Class-switching defect',k:'--k-m',gene:'CD40 ligand (CD40L, CD154) on T cells; rarer CD40, AID',inh:'X-linked (CD40L, commonest)',cells:{B:'Normal',T:'Normal number, missing CD40L',NK:'Normal'},ig:{G:.05,A:.05,M:1.6},
+  age:'First 2 years',inf:'Pneumocystis pneumonia, Cryptosporidium (diarrhoea, cholangitis), recurrent bacterial infections',
+  feat:['B cells cannot switch from IgM to IgG, IgA or IgE','Neutropenia is common','Liver and bile-duct disease from Cryptosporidium'],
+  tests:['Normal or high IgM; very low IgG, IgA and IgE','Absent CD40L on activated T cells (flow cytometry)'],tx:'IgG replacement, Pneumocystis prophylaxis, boiled or filtered water; stem-cell transplant.',
+  simple:'B cells keep making IgM but cannot switch to IgG, IgA or IgE.',detail:'CD40L on T helper cells must bind CD40 on B cells to trigger class switching. The T-cell defect also explains Pneumocystis infections.',cls:['m','g'],cases:['c32']}
+];
+
+/* new cases */
+CASES.push(
+ {id:'c17',t:'ANCA',title:'Nosebleeds, cough and blood in the urine',p:'A 45-year-old man has months of crusty, bloody nasal discharge, then cough with blood. CT shows cavitating lung nodules. Urine has blood and red cell casts.',anca:{id:'c',titre:'1:320'},
+  q:[{q:'The ethanol-fixed neutrophils show this pattern. What is it?',o:['c-ANCA (granular cytoplasmic)','p-ANCA (perinuclear)','Atypical ANCA','Negative'],a:0,x:'Granular cytoplasmic staining with accentuation between the nuclear lobes, unchanged on formalin, is c-ANCA.'},
+     {q:'Which antigen and diagnosis fit best?',o:['PR3: granulomatosis with polyangiitis','MPO: microscopic polyangiitis','dsDNA: SLE','Lactoferrin: ulcerative colitis'],a:0,x:'Upper airway, lung and kidney disease with PR3-ANCA is classic GPA. Confirm with a PR3 immunoassay and biopsy.'}],
+  learn:'c-ANCA → PR3 → granulomatosis with polyangiitis (nose, lung, kidney).'},
+ {id:'c18',t:'ANCA',title:'Kidneys failing over a few weeks',p:'A 68-year-old woman has lost weight and her creatinine has doubled over six weeks. Urine shows blood, protein and red cell casts. She has no sinus or ear problems.',anca:{id:'p',titre:'1:160'},
+  q:[{q:'Perinuclear staining on ethanol that turns cytoplasmic on formalin. Which antigen is this most likely?',o:['MPO','PR3','dsDNA','Centromere'],a:0,x:'MPO moves onto the nucleus during ethanol fixation (p-ANCA) but stays in the granules on formalin.'},
+     {q:'What is the most likely diagnosis?',o:['Microscopic polyangiitis','Granulomatosis with polyangiitis','IgA nephropathy','Post-streptococcal glomerulonephritis'],a:0,x:'Rapidly progressive glomerulonephritis with MPO-ANCA and no granulomatous ENT disease fits MPA. Biopsy shows pauci-immune necrotising crescentic GN.'}],
+  learn:'p-ANCA → MPO → microscopic polyangiitis (pauci-immune crescentic GN).'},
+ {id:'c19',t:'ANCA',title:'A p-ANCA that is not an ANCA',p:'A 30-year-old woman with lupus is sent for ANCA. The ethanol slide shows perinuclear staining, but MPO and PR3 immunoassays are negative and lymphocyte nuclei are also bright.',anca:{id:'ana',titre:'1:320'},
+  q:[{q:'What is the most likely explanation?',o:['ANA interference','True MPO-ANCA','Atypical ANCA from colitis','A technical failure of the immunoassay'],a:0,x:'ANA bind neutrophil nuclei and mimic p-ANCA. Staining of lymphocyte nuclei, a positive HEp-2 ANA and negative MPO/PR3 assays give it away.'},
+     {q:'What does the formalin-fixed slide show in this situation?',o:['Weak nuclear staining or negative; not cytoplasmic','Bright granular cytoplasmic staining','A perinuclear rim','Centromere dots'],a:0,x:'True MPO-ANCA turns cytoplasmic on formalin; ANA do not.'}],
+  learn:'Perinuclear + lymphocyte nuclei positive + MPO/PR3 negative → ANA interference, not ANCA.'},
+ {id:'c20',t:'ANCA',title:'Bloody diarrhoea and an odd ANCA',p:'A 28-year-old man with ulcerative colitis has itching and an ALP three times normal. ANCA shows a broad perinuclear rim; MPO and PR3 immunoassays are negative.',anca:{id:'x',titre:'1:160'},
+  q:[{q:'How should this ANCA be reported?',o:['Atypical ANCA','c-ANCA','p-ANCA with MPO specificity','ANA interference'],a:0,x:'A perinuclear pattern without MPO or PR3 reactivity, in inflammatory bowel disease, is atypical (x-) ANCA.'},
+     {q:'Which liver disease does this combination suggest?',o:['Primary sclerosing cholangitis','Primary biliary cholangitis','Hepatitis A','Gilbert syndrome'],a:0,x:'Ulcerative colitis + cholestatic liver tests + atypical ANCA suggests PSC. MRCP shows beaded bile ducts.'}],
+  learn:'Atypical ANCA (MPO/PR3 negative) → ulcerative colitis, PSC, autoimmune hepatitis; not vasculitis.'},
+ {id:'c21',t:'SPEP',title:'Back pain, anaemia and a high calcium',p:'A 66-year-old man has back pain and tiredness. Hb 85 g/L, calcium 3.0 mmol/L, creatinine raised. Total protein 92 g/L with albumin 37 g/L.',spep:{p:'mband',m:'gk',ife:true},
+  q:[{q:'What does the electrophoresis show?',o:['A monoclonal band in the γ region','A polyclonal increase in γ','An acute-phase pattern','A nephrotic pattern'],a:0,x:'A tall, narrow spike is a monoclonal (M) protein; a polyclonal increase is broad.'},
+     {q:'The immunofixation shows bands in the G and κ lanes. What is the M-protein, and the likely diagnosis?',o:['IgG kappa: multiple myeloma','IgM lambda: Waldenström','IgA kappa: MGUS','No M-protein'],a:0,x:'One heavy chain (G) + one light chain (κ) = IgG κ. With CRAB features (calcium, renal, anaemia, bone pain) this suggests multiple myeloma: bone marrow and imaging next.'}],
+  learn:'M-band + CRAB → myeloma; immunofixation names the heavy and light chain.'},
+ {id:'c22',t:'SPEP',title:'Swollen legs and frothy urine',p:'A 40-year-old woman has swollen legs and frothy urine. Urine protein is 7 g/day, serum albumin 17 g/L and cholesterol is high.',spep:{p:'neph'},
+  q:[{q:'Which SPEP pattern is this?',o:['Nephrotic pattern','Acute-phase response','Monoclonal band','Hypogammaglobulinaemia'],a:0,x:'Very low albumin with a tall α2 band (and low γ) is the nephrotic pattern.'},
+     {q:'Why is the α2 band raised?',o:['α2-macroglobulin is too large to be lost in urine, and the liver makes more','Haptoglobin is released by red cells','It is an M-protein','The sample is haemolysed'],a:0,x:'Small proteins (albumin, IgG) leak out; the very large α2-macroglobulin is retained while hepatic synthesis increases.'}],
+  learn:'Nephrotic SPEP: albumin ↓↓, α2 ↑, γ often ↓.'},
+ {id:'c23',t:'SPEP',title:'Chest infections and a flat γ region',p:'A 70-year-old man has had three chest infections this year. His SPEP shows a very low γ fraction and no visible band.',spep:{p:'hypo'},
+  q:[{q:'Which cause must be excluded first in a man of this age?',o:['Light-chain myeloma or CLL','Selective IgA deficiency','X-linked agammaglobulinaemia','Hereditary angioedema'],a:0,x:'Light-chain myeloma and CLL suppress normal immunoglobulins and may show no band on SPEP.'},
+     {q:'Which test is most useful next?',o:['Serum free light chains (κ/λ ratio)','Anti-dsDNA','Skin prick test','C1-inhibitor level'],a:0,x:'An abnormal κ:λ free light chain ratio (outside about 0.26–1.65) suggests a clonal plasma-cell disorder; also check urine Bence Jones protein and a blood film.'}],
+  learn:'Low γ in an older adult → think light-chain myeloma or CLL; check free light chains.'},
+ {id:'c24',t:'Complement',title:'Swelling without hives',p:'A 22-year-old woman has attacks of swelling of the hands, face and lips, and bouts of abdominal pain. There is never any itch or urticaria, and antihistamines do not help. Her mother has similar attacks. C3 normal, C4 low.',
+  q:[{q:'What is the most likely diagnosis?',o:['Hereditary angioedema (C1-inhibitor deficiency)','Type I food allergy','Post-streptococcal glomerulonephritis','Selective IgA deficiency'],a:0,x:'Recurrent non-itchy swelling, a family history and low C4 with normal C3 point to C1-inhibitor deficiency.'},
+     {q:'Which mediator causes the swelling?',o:['Bradykinin','Histamine','IgE','C5a'],a:0,x:'Bradykinin causes HAE swelling, so antihistamines, steroids and adrenaline work poorly. Treat attacks with C1-inhibitor concentrate or icatibant; protect the airway.'}],
+  learn:'Low C4 + normal C3 + angioedema without urticaria → C1-inhibitor deficiency (bradykinin).'},
+ {id:'c25',t:'Complement',title:'Dark urine after a sore throat',p:'A 9-year-old boy had a sore throat 2 weeks ago. Now he has cola-coloured urine, puffy eyes and high blood pressure. C3 is low, C4 is normal.',
+  q:[{q:'Which complement pathway is mainly activated?',o:['Alternative','Classical','Lectin only','None'],a:0,x:'Low C3 with normal C4 means alternative pathway consumption, typical of post-streptococcal glomerulonephritis.'},
+     {q:'What usually happens to the C3 level?',o:['It returns to normal within about 8 weeks','It stays low for life','It rises far above normal','It falls further every year'],a:0,x:'C3 normalises within about 6–8 weeks. If it stays low, consider C3 glomerulopathy or lupus.'}],
+  learn:'Post-streptococcal GN: low C3, normal C4, recovers in about 8 weeks.'},
+ {id:'c26',t:'Hypersensitivity',title:'A rash 10 days after antivenom',p:'A 35-year-old man was treated with horse antivenom after a snakebite. Ten days later he has fever, an urticarial rash, painful joints and protein in the urine. C3 and C4 are low.',
+  q:[{q:'Which type of hypersensitivity is this?',o:['Type III (serum sickness)','Type I','Type II','Type IV'],a:0,x:'Antibodies to the foreign horse proteins form immune complexes that deposit in skin, joints and kidneys about 1–2 weeks later.'},
+     {q:'Why are C3 and C4 low?',o:['Immune complexes activate the classical pathway','C1-inhibitor is missing','The liver has failed','IgE uses up complement'],a:0,x:'Deposited complexes consume complement through the classical pathway, lowering both C3 and C4.'}],
+  learn:'Serum sickness = type III; low C3 and C4 from immune-complex consumption.'},
+ {id:'c27',t:'Hypersensitivity',title:'Fever and red urine during a transfusion',p:'Minutes into a blood transfusion, a 60-year-old woman develops fever, back pain, low blood pressure and red urine. A labelling error is found.',
+  q:[{q:'Which hypersensitivity type is an ABO-incompatible transfusion reaction?',o:['Type II','Type I','Type III','Type IV'],a:0,x:'Pre-formed antibodies bind antigens on the transfused red cells, so it is antibody-mediated cytotoxic (type II).'},
+     {q:'Which antibody class causes this rapid intravascular haemolysis?',o:['IgM anti-A / anti-B','IgE','IgD','IgA'],a:0,x:'Natural anti-A and anti-B are mainly IgM, which activates complement strongly, causing MAC lysis in the bloodstream. Stop the transfusion; the DAT is positive.'}],
+  learn:'ABO transfusion reaction = type II, IgM, complement-mediated intravascular haemolysis.'},
+ {id:'c28',t:'Hypersensitivity',title:'An itchy rash under a watch buckle',p:'A 25-year-old woman has an itchy, red, blistering rash exactly under her metal watch buckle and earrings. It started 2 days after she began wearing a new watch.',
+  q:[{q:'Which hypersensitivity type is this?',o:['Type IV (delayed, T-cell)','Type I','Type II','Type III'],a:0,x:'Allergic contact dermatitis to nickel is T-cell mediated, appearing 48–72 h after exposure.'},
+     {q:'Which test confirms it?',o:['Patch test read at 48 h and 96 h','Skin prick test read at 15 minutes','Serum tryptase','Specific IgE to nickel'],a:0,x:'Patch tests detect delayed T-cell reactions; skin prick and specific IgE are for type I allergy.'}],
+  learn:'Contact dermatitis = type IV; confirm with a patch test.'},
+ {id:'c29',t:'Immunodeficiency',title:'A boy who got sick after 6 months',p:'A 14-month-old boy has had pneumonia twice and repeated ear infections since 7 months of age. His tonsils are tiny. IgG, IgA and IgM are all very low and CD19+ B cells are absent.',
+  q:[{q:'What is the most likely diagnosis?',o:['X-linked agammaglobulinaemia (Bruton)','DiGeorge syndrome','Selective IgA deficiency','Hyper-IgM syndrome'],a:0,x:'A boy with absent B cells and all immunoglobulins very low has XLA (BTK mutation).'},
+     {q:'Why did infections start only after about 6 months?',o:['Maternal IgG protected him until it waned','He was breast-fed with IgM','T cells mature at 6 months','Vaccines were given at 6 months'],a:0,x:'IgG crosses the placenta (FcRn) and protects the baby for the first months. Treatment is lifelong IgG replacement.'}],
+  learn:'Boy, absent B cells, all Ig low, infections after 6 months → XLA.'},
+ {id:'c30',t:'Immunodeficiency',title:'A baby with seizures and a heart murmur',p:'A 3-day-old baby has seizures. Calcium is low. Echo shows tetralogy of Fallot and the chest X-ray has no thymic shadow. He has a cleft palate.',
+  q:[{q:'What is the most likely diagnosis?',o:['DiGeorge syndrome (22q11.2 deletion)','SCID','XLA','Hyper-IgM syndrome'],a:0,x:'Hypocalcaemia + conotruncal heart defect + thymic hypoplasia + cleft palate = 22q11.2 deletion (CATCH-22).'},
+     {q:'Which cells are mainly reduced?',o:['T cells','B cells','Neutrophils','Eosinophils'],a:0,x:'The thymus is underdeveloped, so T cells are low. Use irradiated blood products.'}],
+  learn:'Hypocalcaemia + heart defect + absent thymus → DiGeorge; T cells low.'},
+ {id:'c31',t:'Immunodeficiency',title:'A baby who will not thrive',p:'A 4-month-old has persistent oral thrush, chronic diarrhoea and is losing weight. He now has Pneumocystis pneumonia. His lymphocyte count is very low and newborn screening showed low TRECs.',
+  q:[{q:'What is the most likely diagnosis?',o:['Severe combined immunodeficiency (SCID)','Selective IgA deficiency','CVID','XLA'],a:0,x:'Opportunistic infections, failure to thrive and very low lymphocytes (low TRECs) in early infancy mean SCID.'},
+     {q:'Which of these must be avoided?',o:['Live vaccines such as BCG and rotavirus','All antibiotics','IgG replacement','Breast milk'],a:0,x:'Live vaccines can cause disseminated infection. Use irradiated, CMV-negative blood and arrange urgent stem-cell transplant.'}],
+  learn:'Infant + opportunistic infections + low lymphocytes/TRECs → SCID; no live vaccines; urgent transplant.'},
+ {id:'c32',t:'Immunodeficiency',title:'Pneumocystis in a boy with high IgM',p:'A 2-year-old boy has Pneumocystis pneumonia and chronic diarrhoea with Cryptosporidium. IgM is high; IgG and IgA are very low. B-cell numbers are normal.',
+  q:[{q:'What is the most likely diagnosis?',o:['X-linked hyper-IgM syndrome (CD40L deficiency)','Waldenström macroglobulinaemia','XLA','Acute infection'],a:0,x:'High IgM with absent IgG and IgA, normal B cells and opportunistic infections in a boy fit CD40L deficiency.'},
+     {q:'Which process fails in his B cells?',o:['Class switching','Antigen recognition','Somatic recombination of the light chain','Phagocytosis'],a:0,x:'Without CD40L–CD40 signalling, B cells cannot switch from IgM to IgG, IgA or IgE.'}],
+  learn:'High IgM + low IgG/IgA + Pneumocystis in a boy → CD40L deficiency (no class switching).'}
+);
+
+/* more facts for the home page */
+FACTS.push(
+ 'p-ANCA is an ethanol artefact: MPO moves onto the nucleus.',
+ 'In hereditary angioedema the swelling is caused by bradykinin, not histamine.',
+ 'Albumin makes up more than half of serum protein.',
+ 'A tuberculin skin test is read at 48–72 hours: type IV hypersensitivity.',
+ 'Babies with SCID must not receive live vaccines such as BCG.',
+ 'Terminal complement (C5–C9) deficiency causes recurrent Neisseria infections.'
+);
+
 /* ===================== art ===================== */
 let UID=0;const uid=p=>p+(++UID);
 function rng(seed){let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
@@ -840,6 +1366,130 @@ function floaters(k,pos){
     default:return ''}};
   pts.forEach(([x,y])=>s+=one(x,y));return s}
 
+
+/* --- new characters --- */
+Object.assign(TOON,{
+ neu:()=>{const r=rng(3);let g='';for(let i=0;i<30;i++){const a=r()*6.283,d=24+r()*13;g+=`<circle cx="${(60+Math.cos(a)*d).toFixed(1)}" cy="${(62+Math.sin(a)*d).toFixed(1)}" r="${(1.5+r()*1.4).toFixed(1)}" fill="#c98bb0" opacity=".8"/>`}
+  return `<svg viewBox="0 0 120 120">${SHD}<circle cx="60" cy="62" r="42" fill="#f7e1ea" stroke="#d99ab4" stroke-width="3"/>${g}<path d="M36 44Q48 33 60 40Q72 33 84 44M38 47Q30 66 45 79M82 47Q90 66 75 79" stroke="#7a4fb0" stroke-width="10" fill="none" stroke-linecap="round"/><ellipse cx="60" cy="65" rx="19" ry="15" fill="#fbeef3"/>${FACE(60,65,.66)}</svg>`},
+ mac:()=>{let st='';for(let i=0;i<9;i++)st+=`<rect x="${(29+i*7.4).toFixed(1)}" y="40" width="6.4" height="56" rx="3" fill="${i%2?'#e9a23b':'#f2b85a'}"/>`;
+  return `<svg viewBox="0 0 120 120">${SHD}<rect x="14" y="88" width="92" height="14" rx="7" fill="#c9d4dd"/><rect x="14" y="88" width="92" height="5" rx="2.5" fill="#aebdca"/>${st}<ellipse cx="60" cy="40" rx="33" ry="11" fill="#f6c870" stroke="#d68e22" stroke-width="2.5"/><ellipse cx="60" cy="40" rx="19" ry="6" fill="#4a2c10" opacity=".75"/><ellipse cx="60" cy="69" rx="19" ry="14" fill="#fde7c0"/>${FACE(60,68,.62)}</svg>`},
+ mast:()=>{const r=rng(9);let g='';for(let i=0;i<22;i++){const a=r()*6.283,d=22+r()*14;g+=`<circle cx="${(60+Math.cos(a)*d).toFixed(1)}" cy="${(72+Math.sin(a)*d*.78).toFixed(1)}" r="${(2.2+r()*1.6).toFixed(1)}" fill="#5b2f86"/>`}
+  const y=(x,yy,rot)=>`<g transform="translate(${x} ${yy}) rotate(${rot})"><path d="M0 0V-11M0 -11L-6 -19M0 -11L6 -19" stroke="#b8901a" stroke-width="4" stroke-linecap="round" fill="none"/></g>`;
+  return `<svg viewBox="0 0 120 120">${SHD}<ellipse cx="60" cy="72" rx="42" ry="36" fill="#c9a4e4" stroke="#8a5bb5" stroke-width="3"/>${g}${y(36,44,-35)}${y(60,36,0)}${y(84,44,35)}<ellipse cx="60" cy="73" rx="20" ry="15" fill="#efe1f7"/>${FACE(60,73,.66)}</svg>`},
+ tcell:()=>{let sp='';for(let i=0;i<12;i++){const a=i/12*6.283;sp+=`<path d="M${(60+Math.cos(a)*34).toFixed(1)} ${(64+Math.sin(a)*34).toFixed(1)}L${(60+Math.cos(a)*43).toFixed(1)} ${(64+Math.sin(a)*43).toFixed(1)}" stroke="#3d5fb0" stroke-width="4" stroke-linecap="round"/><circle cx="${(60+Math.cos(a)*44).toFixed(1)}" cy="${(64+Math.sin(a)*44).toFixed(1)}" r="3.3" fill="#e08a3c"/>`}
+  return `<svg viewBox="0 0 120 120">${SHD}${sp}<circle cx="60" cy="64" r="35" fill="#a9bdf0" stroke="#3d5fb0" stroke-width="3"/><circle cx="60" cy="65" r="24" fill="#e6ecfb"/>${FACE(60,66,.7)}</svg>`},
+ gel:()=>`<svg viewBox="0 0 120 120">${SHD}<rect x="18" y="18" width="84" height="92" rx="10" fill="#eef2f5" stroke="#7d8d9c" stroke-width="3"/>${[33,51,69,87].map((x,i)=>`<rect x="${x-6}" y="26" width="12" height="76" rx="3" fill="#dfe6eb"/><rect x="${x-6}" y="31" width="12" height="7" rx="2" fill="#30307a" opacity=".85"/>${i===2?`<rect x="${x-6}" y="86" width="12" height="5" rx="2" fill="#30307a"/>`:`<rect x="${x-6}" y="80" width="12" height="14" rx="3" fill="#30307a" opacity=".25"/>`}`).join('')}<ellipse cx="60" cy="61" rx="25" ry="16" fill="#fff" opacity=".93"/>${FACE(60,61,.66)}</svg>`
+});
+
+/* --- ANCA neutrophil field (IIF) --- */
+const ANCA_NEU=[[72,74,15],[204,62,-25],[334,82,40],[82,226,-12],[318,224,22],[196,236,70]],ANCA_LY=[[150,150],[262,146]];
+function ancaSVG(pid,{fix='eth',titre=160,seed=7,small=false}={}){
+  const R=rng(seed+pid.charCodeAt(0)*13+(fix==='eth'?0:5)),G='#5dff8a',fid=uid('f'),gid=uid('gr');
+  const mult={20:.5,40:.62,80:.74,160:.86,320:.95,640:1}[titre]||.86;
+  const eff=pid==='p'&&fix==='form'?'c':pid;
+  const LB=[[-14,-5,9.5,7.5],[1,-13,8.5,7],[15,-1,9,7.5],[1,12,8.5,6.5]];
+  const inLobe=(x,y,m=0)=>LB.some(([a,b,c,d])=>((x-a)/(c+m))**2+((y-b)/(d+m))**2<1);
+  const dots=(n,r,r0,r1,o0,o1,keep)=>{let s='';for(let i=0,g=0;i<n&&g<n*25;g++){const x=(R()*2-1)*r,y=(R()*2-1)*r;if(x*x+y*y>r*r)continue;if(keep&&!keep(x,y))continue;i++;s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(r0+R()*(r1-r0)).toFixed(2)}" fill="${G}" opacity="${(o0+R()*(o1-o0)).toFixed(2)}"/>`}return s};
+  const lobes=(fill,op,stroke,sw,sop)=>`<path d="M-14 -5L1 -13L15 -1L1 12" stroke="${fill}" stroke-width="3.2" opacity="${op}" fill="none"/>`+LB.map(([a,b,c,d])=>`<ellipse cx="${a}" cy="${b}" rx="${c}" ry="${d}" fill="${fill}" opacity="${op}"${stroke?` stroke="${stroke}" stroke-width="${sw}" stroke-opacity="${sop}"`:''}/>`).join('');
+  let cells='';
+  ANCA_NEU.forEach(([x,y,rot])=>{let c='';
+    switch(eff){
+      case 'c':c=`<circle r="30" fill="${G}" opacity=".07"/>`+dots(170,30,.6,1.2,.45,1,(a,b)=>!inLobe(a,b,1.5))+dots(70,18,.6,1.1,.6,1,(a,b)=>!inLobe(a,b,1))+lobes('#020504',.95);break;
+      case 'p':c=`<circle r="30" fill="${G}" opacity=".04"/>`+lobes(G,.38,G,3.2,.95)+dots(50,28,.6,1.1,.5,1,(a,b)=>inLobe(a,b,5)&&!inLobe(a,b,0));break;
+      case 'x':c=`<circle r="30" fill="${G}" opacity="${fix==='eth'?.08:.04}"/>`+lobes(G,fix==='eth'?.16:.08,G,6,fix==='eth'?.55:.33);break;
+      case 'ana':c=lobes(G,fix==='eth'?.92:.3);break;
+    }
+    cells+=`<g transform="translate(${x} ${y}) rotate(${rot})"><circle r="31" fill="#0a1a10" opacity=".95"/><g filter="url(#${fid})">${c}</g></g>`});
+  ANCA_LY.forEach(([x,y])=>{const nuc=pid==='ana'?`<circle r="14.5" fill="${G}" opacity="${fix==='eth'?.85:.28}"/>`:`<circle r="14.5" fill="#020504" opacity=".9"/>`;
+    cells+=`<g transform="translate(${x} ${y})"><circle r="19" fill="#0a1a10" opacity=".95"/><g filter="url(#${fid})">${nuc}</g></g>`});
+  return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${pid} ANCA pattern, ${fix==='eth'?'ethanol':'formalin'}-fixed">
+   <defs><filter id="${fid}" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="${small?0.9:0.7}" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+   <radialGradient id="${gid}v" cx=".5" cy=".5" r=".75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".75"/></radialGradient></defs>
+   <rect width="400" height="300" fill="#020504"/><g opacity="${mult}">${cells}</g><rect width="400" height="300" fill="url(#${gid}v)"/></svg>`}
+
+/* --- serum protein electrophoresis --- */
+const gpdf=(x,c,w)=>Math.exp(-((x-c)**2)/(2*w*w))/(w*2.5066);
+function spComps(pre,mid){const v=pre.v,gw=pre.gw||.085,c=[['alb',.15,.038,v.alb],['a1',.31,.022,v.a1],['a2',.43,.03,v.a2],['b',.552,.02,v.b*.6],['b',.618,.019,v.b*.4],['g',.80,gw,v.g]];
+  if(pre.m){const m=SPM.find(x=>x.id===(mid||SP_M))||SPM[0];c.push(['m',m.x,.011,m.amt])}return c}
+function spCurve(comps,x){let s=0;for(const [,c,w,a] of comps)s+=a*gpdf(x,c,w);return s}
+function spFractions(comps){const out=[0,0,0,0,0],N=1200;for(let i=0;i<N;i++){const x=(i+.5)/N,f=spCurve(comps,x)/N;let k=0;while(k<4&&x>=SPB[k+1])k++;out[k]+=f}return out}
+function spepSVG(pre,{m,mini=false}={}){
+  const comps=spComps(pre,m),N=240,X=x=>40+x*560,pts=[];let mx=0;
+  for(let i=0;i<=N;i++){const x=i/N,f=spCurve(comps,x);pts.push([x,f]);mx=Math.max(mx,f)}
+  const Y=f=>212-f/mx*178;
+  let fills='';for(let k=0;k<5;k++){const seg=pts.filter(([x])=>x>=SPB[k]-1e-9&&x<=SPB[k+1]+1e-9);if(!seg.length)continue;
+    fills+=`<path d="M${X(seg[0][0]).toFixed(1)} 212${seg.map(([x,f])=>`L${X(x).toFixed(1)} ${Y(f).toFixed(1)}`).join('')}L${X(seg[seg.length-1][0]).toFixed(1)} 212Z" fill="${SPF[k].c}" opacity=".3"/>`}
+  const line='M'+pts.map(([x,f])=>`${X(x).toFixed(1)} ${Y(f).toFixed(1)}`).join('L');
+  const lab=mini?'':SPF.map((f,k)=>`<text x="${X((SPB[k]+SPB[k+1])/2).toFixed(1)}" y="232" text-anchor="middle" font-size="12" font-weight="700" font-family="Sora,sans-serif" fill="${f.c}">${f.name}</text>`).join('')+
+    SPB.slice(1,5).map(b=>`<path d="M${X(b).toFixed(1)} 30V212" stroke="var(--line-2)" stroke-dasharray="3 4"/>`).join('')+
+    `<text x="40" y="250" font-size="10.5" font-family="IBM Plex Mono,monospace" fill="var(--muted)">(+) anode</text><text x="600" y="250" text-anchor="end" font-size="10.5" font-family="IBM Plex Mono,monospace" fill="var(--muted)">cathode (−)</text>`;
+  let mk='';if(pre.m&&!mini){const mm=SPM.find(x=>x.id===(m||SP_M))||SPM[0],fx=X(mm.x),fy=Y(spCurve(comps,mm.x));
+    mk=`<path d="M${(fx+30).toFixed(1)} ${(fy+4).toFixed(1)}L${(fx+5).toFixed(1)} ${(fy+8).toFixed(1)}" stroke="var(--bad)" stroke-width="2"/><text x="${(fx+34).toFixed(1)}" y="${(fy+8).toFixed(1)}" font-size="12" font-weight="800" font-family="Sora,sans-serif" fill="var(--bad)">M-spike</text>`}
+  return `<svg viewBox="0 ${mini?20:12} 640 ${mini?200:248}" role="img" aria-label="Serum protein electrophoresis: ${esc(pre.name)}"><path d="M40 212H600" stroke="var(--line-2)" stroke-width="1.5"/>${fills}<path d="${line}" fill="none" stroke="var(--ink)" stroke-width="${mini?4:2.4}" stroke-linejoin="round"/>${lab}${mk}</svg>`}
+function gelSVG(pre,mid){
+  const comps=spComps(pre,mid),m=pre.m?(SPM.find(x=>x.id===(mid||SP_M))||SPM[0]):null,g=pre.v.g,k=.0116;
+  let mx=0;for(let i=0;i<=200;i++)mx=Math.max(mx,spCurve(comps.filter(c=>c[0]!=='m'),i/200));
+  const lanes=[['ELP',x=>Math.min(.95,spCurve(comps,x)/mx*.85)],
+   ['G',x=>g*.75*gpdf(x,.8,pre.gw||.085)*k+(m&&m.h==='G'?m.amt*gpdf(x,m.x,.011)*k:0)],
+   ['A',x=>(pre.id==='poly'?3.5:1.6)*gpdf(x,.72,.07)*k+(m&&m.h==='A'?m.amt*gpdf(x,m.x,.011)*k:0)],
+   ['M',x=>(pre.id==='poly'?1.8:1)*gpdf(x,.76,.065)*k+(m&&m.h==='M'?m.amt*gpdf(x,m.x,.011)*k:0)],
+   ['κ',x=>g*.62*gpdf(x,.79,(pre.gw||.085)*1.05)*k+(m&&m.l==='κ'?m.amt*gpdf(x,m.x,.011)*k:0)],
+   ['λ',x=>g*.33*gpdf(x,.79,(pre.gw||.085)*1.05)*k+(m&&m.l==='λ'?m.amt*gpdf(x,m.x,.011)*k:0)]];
+  const T=34,H=250;let s='';
+  lanes.forEach(([n,I],i)=>{const x0=16+i*52;s+=`<rect x="${x0}" y="${T}" width="40" height="${H}" rx="5" fill="#ccd4db"/>`;
+    for(let j=0;j<125;j++){const xx=(j+.5)/125,o=Math.min(.95,I(xx));if(o<.02)continue;s+=`<rect x="${x0+2}" y="${(T+j*2).toFixed(0)}" width="36" height="2.2" fill="#2c2f78" opacity="${o.toFixed(2)}"/>`}
+    s+=`<text x="${x0+20}" y="24" text-anchor="middle" font-size="${n==='ELP'?11:13}" font-weight="800" font-family="Sora,sans-serif" fill="#3a4654">${n}</text>`});
+  return `<svg viewBox="0 0 330 306" role="img" aria-label="Immunofixation gel"><rect x="6" y="6" width="318" height="294" rx="14" fill="#dde3e8" stroke="#8d99a6"/>${s}<text x="165" y="297" text-anchor="middle" font-size="9" font-family="IBM Plex Mono,monospace" fill="#7d8d9c">(+) top · application point near the bottom</text></svg>`}
+
+/* --- complement cascade diagram --- */
+function cmSVG(pk,step){
+  const P=CPATH[pk],cur=P.steps[step]||P.steps[0],before=P.steps.slice(0,step);
+  const allN=new Set(P.steps.flatMap(s=>s.n)),litN=new Set(before.flatMap(s=>s.n)),nowN=new Set(cur.n);
+  const doneE=new Set(before.flatMap(s=>s.e)),onE=new Set(cur.e);
+  const edges=Object.entries(CE).map(([id,d])=>`<path id="cmp-${id}" class="cedge${onE.has(id)?' on':doneE.has(id)?' done':''}" d="${d}"/>`).join('');
+  const toks=[...onE].map(id=>`<circle r="5" fill="var(--el)"><animateMotion dur="1.4s" repeatCount="indefinite"><mpath href="#cmp-${id}"/></animateMotion></circle>`).join('');
+  const nodes=Object.entries(CN).map(([id,n])=>{const cls=nowN.has(id)?'now':litN.has(id)?'lit':allN.has(id)?'':'dim';
+    const sub=id==='c5conv'?P.c5:n.s;const cx=n.x+n.w/2;
+    const pore=id==='mac'?`<g transform="translate(${cx} ${n.y+66})">${Array.from({length:7},(_,i)=>`<rect x="${-21+i*6}" y="-8" width="5" height="16" rx="2.5" fill="${i%2?'#e9a23b':'#f2b85a'}"/>`).join('')}<ellipse cy="-8" rx="22" ry="5" fill="#f6c870" stroke="#d68e22"/><ellipse cy="-8" rx="12" ry="2.6" fill="#4a2c10" opacity=".7"/></g>`:'';
+    return `<g class="cnode ${cls}"><rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="14"/><text class="t1" x="${cx}" y="${n.y+(id==='mac'?24:26)}" text-anchor="middle">${n.t}</text><text class="t2" x="${cx}" y="${n.y+(id==='mac'?40:46)}" text-anchor="middle">${sub}</text>${pore}</g>`}).join('');
+  return `<svg viewBox="0 0 820 404" role="img" aria-label="${P.name} complement pathway, step ${step+1}">${edges}${nodes}${toks}
+   <text x="364" y="398" text-anchor="middle" font-size="10" font-family="IBM Plex Mono,monospace" fill="var(--muted)">amplification loop</text></svg>`}
+
+/* --- hypersensitivity scenes --- */
+const yAb=(x,y,rot,col,s=1)=>`<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})"><path d="M0 0V-13M0 -13L-8 -23M0 -13L8 -23" stroke="${col}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>`;
+const lbl=(x,y,t,a='middle')=>`<text x="${x}" y="${y}" text-anchor="${a}" font-size="11.5" font-weight="600" font-family="IBM Plex Mono,monospace" fill="currentColor" opacity=".75">${t}</text>`;
+function hsArt(id){
+  const r=rng(id.length*7+3);
+  if(id==='I'){let gr='';for(let i=0;i<40;i++){const a=r()*6.283,d=Math.sqrt(r()),x=160+Math.cos(a)*d*80,y=176+Math.sin(a)*d*58;if(((x-160)/34)**2+((y-186)/26)**2<1)continue;gr+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(3+r()*2.5).toFixed(1)}" fill="#5b2f86"/>`}
+    let out='';for(let i=0;i<13;i++){const x=250+r()*56,y=32+r()*62;out+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(2.5+r()*2).toFixed(1)}" fill="#8a4fb0" opacity=".85"/>`}
+    let sp='';for(let i=0;i<8;i++){const a=i/8*6.283;sp+=`<path d="M${(160+Math.cos(a)*14).toFixed(1)} ${(64+Math.sin(a)*14).toFixed(1)}L${(160+Math.cos(a)*21).toFixed(1)} ${(64+Math.sin(a)*21).toFixed(1)}" stroke="#d24a5c" stroke-width="3.5" stroke-linecap="round"/>`}
+    const ys=[-54,-22,22,54].map(d=>{const a=d*Math.PI/180,x=160+96*Math.sin(a),y=176-74*Math.cos(a),rot=Math.atan2(Math.sin(a)/96,Math.cos(a)/74)*180/Math.PI;return yAb(x.toFixed(1),(y+3).toFixed(1),rot.toFixed(1),'#b8901a',1.2)}).join('');
+    return `<svg viewBox="2 16 326 248" role="img" aria-label="Type I hypersensitivity"><ellipse cx="160" cy="176" rx="96" ry="74" fill="#c9a4e4" stroke="#8a5bb5" stroke-width="3"/>${gr}${ys}${sp}<circle cx="160" cy="64" r="15" fill="#e45b6e"/>${out}<path d="M244 104l10-9M254 116l12-6" stroke="#8a4fb0" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="160" cy="186" rx="28" ry="20" fill="#efe1f7"/>${FACE(160,186,.85)}
+     ${lbl(58,58,'allergen →','start')}${lbl(30,118,'IgE','start')}${lbl(318,152,'histamine','end')}${lbl(14,250,'mast cell','start')}</svg>`}
+  if(id==='II'){let ab='';for(let i=0;i<9;i++){const a=-150+i*28,rd=a*Math.PI/180;ab+=yAb((120+Math.cos(rd)*66).toFixed(1),(122+Math.sin(rd)*66).toFixed(1),a+90,'#2a8a84',1.1)}
+    const mac=(x,y,rot)=>`<g transform="translate(${x} ${y}) rotate(${rot})">${Array.from({length:5},(_,i)=>`<rect x="${-12+i*5}" y="-7" width="4.2" height="14" rx="2" fill="${i%2?'#e9a23b':'#f2b85a'}"/>`).join('')}<ellipse cy="-7" rx="13" ry="3.4" fill="#f6c870" stroke="#d68e22"/></g>`;
+    return `<svg viewBox="0 0 320 230" role="img" aria-label="Type II hypersensitivity"><circle cx="120" cy="122" r="64" fill="#e45b72"/><circle cx="120" cy="122" r="34" fill="#ef8a9b"/>${ab}${mac(120,186,0)}${mac(62,150,55)}<path d="M258 72c34 0 50 30 46 62s-26 58-58 54c-22-3-26-24-48-28-14-3-18-16-8-26 14-12 20-62 68-62z" fill="#b7c3cf" stroke="#7d8d9c" stroke-width="2.5"/><path d="M252 104c10-8 26-4 28 8s-8 22-20 20-16-20-8-28z" fill="#5a6f88"/><ellipse cx="120" cy="124" rx="22" ry="16" fill="#fbd5dc"/>${FACE(120,124,.72)}
+     ${lbl(10,30,'IgG on the red cell','start')}${lbl(120,224,'complement (MAC)')}${lbl(262,212,'macrophage')}</svg>`}
+  if(id==='III'){const cx=(x,y)=>`<g transform="translate(${x} ${y})"><circle r="9" fill="#e8903c"/>${[0,90,180,270].map(a=>yAb(0,0,a,'#8a4fb0',.8)).join('')}</g>`;
+    let sp='';for(let i=0;i<9;i++)sp+=`<path d="M${(150+r()*120).toFixed(1)} ${(150+r()*18).toFixed(1)}l4 -8 4 8" stroke="#e8c23a" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+    return `<svg viewBox="0 0 320 230" role="img" aria-label="Type III hypersensitivity"><rect x="0" y="18" width="320" height="26" fill="#f2b4c0"/><rect x="0" y="176" width="320" height="30" fill="#f2b4c0"/><rect x="0" y="44" width="320" height="132" fill="#fde9ee" opacity=".45"/>${cx(70,90)}${cx(120,120)}${cx(40,140)}${cx(170,165)}${cx(214,166)}${cx(256,164)}${sp}<g transform="translate(250 92) scale(.62)">${TOON.neu().replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'').replace(SHD,'')}</g>
+     ${lbl(10,72,'immune complexes','start')}${lbl(160,222,'deposits in the vessel wall → complement + neutrophils')}</svg>`}
+  /* IV */
+  let cy='';for(let i=0;i<10;i++){const x=150+r()*40,y=80+r()*70;cy+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3" fill="#3d5fb0" opacity=".8"/>`}
+  return `<svg viewBox="0 0 320 230" role="img" aria-label="Type IV hypersensitivity"><g transform="translate(36 52) scale(1.05)">${TOON.tcell().replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'').replace(SHD,'')}</g><path d="M232 52c40 0 66 30 62 70s-34 64-74 60c-34-3-46-30-44-62s20-68 56-68z" fill="#b7c3cf" stroke="#7d8d9c" stroke-width="2.5"/><path d="M222 92c14-10 34-4 36 12s-12 28-28 26-18-28-8-38z" fill="#5a6f88"/><circle cx="182" cy="114" r="8" fill="#e08a3c"/><path d="M188 108l8-5M188 120l8 5" stroke="#7d8d9c" stroke-width="3"/>${cy}
+   ${lbl(96,208,'T cell')}${lbl(240,212,'macrophage')}${lbl(170,34,'IFN-γ · 48–72 h')}</svg>`}
+function hsIcon(id){if(id==='I')return TOON.mast();if(id==='IV')return TOON.tcell();
+  if(id==='II'){let ab='';for(let i=0;i<6;i++){const a=i*60,rd=a*Math.PI/180;ab+=yAb((60+Math.cos(rd)*34).toFixed(1),(62+Math.sin(rd)*34).toFixed(1),a+90,'#2a8a84',.8)}
+    return `<svg viewBox="0 0 120 120">${SHD}${ab}<circle cx="60" cy="62" r="33" fill="#e45b72"/><circle cx="60" cy="63" r="19" fill="#fbd5dc"/>${FACE(60,63,.62)}</svg>`}
+  return `<svg viewBox="0 0 120 120">${SHD}${[[38,52],[82,50],[60,86]].map(([x,y])=>`<g transform="translate(${x} ${y})"><circle r="11" fill="#e8903c"/>${[0,90,180,270].map(a=>yAb(0,0,a,'#8a4fb0',.85)).join('')}</g>`).join('')}<circle cx="60" cy="62" r="20" fill="#efe1f7" stroke="#8a4fb0" stroke-width="3"/>${FACE(60,62,.6,'worried')}</svg>`}
+
+/* --- immunoglobulin level chart for an immunodeficiency --- */
+function pidChart(d){
+  const ks=[['G','IgG','--k-g'],['A','IgA','--k-a'],['M','IgM','--k-m']],Y=v=>176-Math.min(1.8,v)/1.8*140;
+  return `<svg viewBox="0 0 320 210" role="img" aria-label="Immunoglobulin levels in ${esc(d.name)}"><path d="M30 176H300" stroke="var(--line-2)"/><path d="M30 ${Y(1)}H300" stroke="var(--muted)" stroke-dasharray="5 5"/><text x="300" y="${Y(1)-6}" text-anchor="end" font-size="10.5" font-family="IBM Plex Mono,monospace" fill="var(--muted)">normal</text>
+   ${ks.map(([k,n,c],i)=>{const x=60+i*84,v=d.ig[k];return `<rect x="${x}" y="${Y(v)}" width="54" height="${Math.max(2,176-Y(v))}" rx="8" fill="var(${c})"/><text x="${x+27}" y="196" text-anchor="middle" font-size="13" font-weight="800" font-family="Sora,sans-serif" fill="currentColor">${n}</text><text x="${x+27}" y="${Y(v)-7}" text-anchor="middle" font-size="10.5" font-family="IBM Plex Mono,monospace" fill="currentColor" opacity=".75">${v<.1?'very low':v<.7?'low':v>1.2?'high':'normal'}</text>`}).join('')}</svg>`}
+const igMini=d=>`<div class="igmini">${[['G','--k-g'],['A','--k-a'],['M','--k-m']].map(([k,c])=>`<span><i style="height:${Math.max(2,Math.min(1.8,d.ig[k])/1.8*100)}%;background:var(${c})"></i>Ig${k}</span>`).join('')}</div>`;
+
 /* ===================== 3D engine (from MicroSight) ===================== */
 const TAU=Math.PI*2;
 const M4={
@@ -978,12 +1628,13 @@ $('#nameForm').onsubmit=e=>{e.preventDefault();const f=$('#nmF').value.trim().sl
 
 /* ---------- theme ---------- */
 const mq=matchMedia('(prefers-color-scheme: dark)');
-const T_ICO={auto:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',light:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',dark:'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>'};
+const T_ICO={auto:'<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" stroke="none"/>',light:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',dark:'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>'};
 const theme=()=>store.get('theme','light');
-function applyTheme(){const t=theme(),dk=t==='dark'||(t==='auto'&&mq.matches);document.documentElement.classList.toggle('dk',dk);
-  $('#themeIco').innerHTML=T_ICO[t];$('#themeTag').hidden=t!=='auto';$('#themeBtn').title=`Theme: ${t==='auto'?'auto (follows your device)':t}`}
-$('#themeBtn').onclick=()=>{const o=['auto','light','dark'],n=o[(o.indexOf(theme())+1)%3];store.set('theme',n);applyTheme();toast(`Theme: ${n}`);if(cur==='ab')R.ab()};
-mq.addEventListener&&mq.addEventListener('change',applyTheme);
+const isNight=()=>{const h=new Date().getHours();return h>=19||h<6};
+function applyTheme(){const t=theme(),dk=t==='dark'||(t==='auto'&&isNight());document.documentElement.classList.toggle('dk',dk);{const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=dk?'#1e2934':'#e1e5e8'}
+  $('#themeIco').innerHTML=T_ICO[t];$('#themeTag').hidden=t!=='auto';$('#themeBtn').title=`Theme: ${t==='auto'?'auto (light 6 am–7 pm, dark at night)':t}`}
+$('#themeBtn').onclick=()=>{const o=['auto','light','dark'],n=o[(o.indexOf(theme())+1)%3];store.set('theme',n);applyTheme();toast(n==='auto'?`Theme: auto (${isNight()?'dark at night':'light in the day'})`:`Theme: ${n}`);if(cur==='ab')R.ab()};
+setInterval(()=>{if(theme()==='auto'&&document.documentElement.classList.contains('dk')!==isNight()){applyTheme();if(cur==='ab')R.ab()}},60000);
 
 /* ---------- Simple / Detailed ---------- */
 const level=()=>store.get('level','simple');
@@ -995,84 +1646,111 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-lvl]');if(
 
 /* ---------- router ---------- */
 let cur='home';const R={};
-function go(t,opts={}){if(!R[t])t='home';cur=t;store.set('tab',t);
+function go(t,opts={}){if(!R[t])t='home';cur=t;store.set('tab',t);if(t!=='home')store.set('last',t);document.body.dataset.page=t;
   $$('.tabs [data-go]').forEach(b=>b.setAttribute('aria-selected',b.dataset.go===t));
+  {const tb=$('.tabs'),ab=$(`.tabs [data-go="${t}"]`);if(tb&&ab&&tb.scrollWidth>tb.clientWidth+1){const r1=tb.getBoundingClientRect(),r2=ab.getBoundingClientRect(),want=tb.scrollLeft+(r2.left-r1.left)-(tb.clientWidth-r2.width)/2;tb.scrollTo({left:Math.max(0,Math.min(tb.scrollWidth-tb.clientWidth,want)),behavior:'instant'})}}
   $$('main .view').forEach(v=>v.hidden=v.dataset.view!==t);
   if(!opts.keep)R[t]();
   const tb=$(`.tabs [data-go="${t}"]`);tb&&tb.scrollIntoView&&tb.scrollIntoView({block:'nearest',inline:'nearest'});
   try{if(location.protocol!=='about:'&&location.hash!=='#'+t)history.replaceState(null,'','#'+t)}catch(e){}
   if(!opts.noscroll)window.scrollTo({top:0,behavior:REDUCE?'auto':'smooth'});
-  if(t!=='home')stopTalk();if(t!=='elisa')stopPlay()}
+  if(t!=='home')stopTalk();if(t!=='elisa')stopPlay();if(t!=='comp')stopCm();if(SR.open)sClose()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){e.preventDefault();go(b.dataset.go)}});
 window.addEventListener('hashchange',()=>{const t=location.hash.slice(1);if(t&&t!==cur)go(t)});
 
 /* ===================== HOME ===================== */
-const FTOON=['g','m','a','hep','g','plate','hep','e'];
+const FTOON=['g','m','a','hep','g','plate','hep','e','neu','mac','gel','tcell','tcell','mac'];
 const TOONS=[
- {k:'g',x:60,y:5,w:132,d:5.2,line:'Only I can cross the placenta!',go:'ab'},
- {k:'m',x:82,y:7,w:132,d:6,line:'First to arrive, with ten arms!',go:'ab'},
- {k:'a',x:69,y:37,w:124,d:5.6,line:'I guard your gut and breast milk.',go:'ab'},
- {k:'e',x:88,y:39,w:126,d:5,line:'Sneezing? Blame me and the mast cells!',go:'ab'},
- {k:'hep',x:60,y:69,w:118,d:6.4,line:'Look at my nucleus under UV light!',go:'ana'},
- {k:'plate',x:81,y:71,w:112,d:5.4,line:'Wash me well, or I turn yellow!',go:'elisa'}
+ {k:'g',px:17,py:3,x:49,y:7,w:132,d:5.2,line:'Only I can cross the placenta!',go:'ab'},
+ {k:'m',px:50,py:9,x:67,y:13,w:132,d:6,line:'First to arrive, with ten arms!',go:'ab'},
+ {k:'a',px:83,py:3,x:85,y:7,w:124,d:5.6,line:'I guard your gut and breast milk.',go:'ab'},
+ {k:'e',px:17,py:58,x:49,y:58,w:126,d:5,line:'Sneezing? Blame me and the mast cells!',go:'ab'},
+ {k:'hep',px:50,py:63,x:67,y:63,w:118,d:6.4,line:'Look at my nucleus under UV light!',go:'ana'},
+ {k:'plate',px:83,py:58,x:85,y:59,w:112,d:5.4,line:'Wash me well, or I turn yellow!',go:'elisa'}
 ];
 let TI=0,TT=null;
-function stopTalk(){clearTimeout(TT)}
-function talk(){const hero=$('#hero');if(!hero||cur!=='home')return;const ts=$$('.toon',hero),b=$('#bub');if(!ts.length)return;
-  const i=TI%ts.length,t=ts[i];ts.forEach(x=>x.classList.toggle('talk',x===t));b.classList.remove('on');
-  setTimeout(()=>{b.textContent=TOONS[i].line;const hr=hero.getBoundingClientRect(),r=t.getBoundingClientRect(),w=b.offsetWidth,h=b.offsetHeight;
-    const rel=r=>({l:r.left-hr.left,t:r.top-hr.top,r:r.right-hr.left,b:r.bottom-hr.top});
-    /* resting box of each cartoon, widened by its full bob (10px) and hop (14px) range */
-    const box=el=>({l:el.offsetLeft-4,t:el.offsetTop-26,r:el.offsetLeft+el.offsetWidth+4,b:el.offsetTop+el.offsetHeight+4});
-    const me=box(t),cx=(me.l+me.r)/2,cy=(me.t+me.b)/2;
-    const M=8,G=10;
-    const blocks=$$('.toon',hero).map(box);const gr=$('.greet',hero);if(gr){const g=rel(gr.getBoundingClientRect());blocks.push({l:g.l,t:g.t,r:g.l+Math.min(g.r-g.l,(gr.querySelector('h2')||gr).scrollWidth+40),b:g.b})}
-    const hits=(x,y)=>blocks.some(o=>x<o.r+M&&x+w>o.l-M&&y<o.b+M&&y+h>o.t-M);
-    const ok=(x,y)=>x>=8&&y>=8&&x+w<=hr.width-8&&y+h<=hr.height-8&&!hits(x,y);
-    const cand=[];for(const dx of [0,-.3,.3,-.45,.45])cand.push(['up',cx-w/2+dx*w,me.t-h-G],['down',cx-w/2+dx*w,me.b+G]);
-    cand.push(['left',me.l-w-G,cy-h/2],['right',me.r+G,cy-h/2]);
-    let pos=cand.find(([,x,y])=>ok(x,y));
-    if(!pos){let best=null,bd=1e9;for(let y=8;y<=hr.height-h-8;y+=6)for(let x=8;x<=hr.width-w-8;x+=8){if(hits(x,y))continue;const d=Math.hypot(x+w/2-cx,y+h/2-cy);if(d<bd){bd=d;best=[y+h/2<cy?'up':'down',x,y]}}pos=best}
-    if(!pos)pos=['up',Math.max(8,Math.min(hr.width-w-8,cx-w/2)),8];
-    const [dir,x,y]=pos;b.className='bubble '+dir;b.style.left=x+'px';b.style.top=y+'px';
-    b.style.setProperty('--tx',Math.max(16,Math.min(w-16,cx-x))+'px');b.style.setProperty('--ty',Math.max(12,Math.min(h-12,cy-y))+'px');
-    requestAnimationFrame(()=>b.classList.add('on'))},200);
-  TI++;TT=setTimeout(talk,3600)}
+function stopTalk(){clearTimeout(TT);clearTimeout(talk.h);const b=$('#bub');if(b)b.classList.remove('on');$$('.toon.talk').forEach(x=>x.classList.remove('talk'));HQ=null}
+function talk(force){const hero=$('#hero');if(!hero||cur!=='home')return;const ts=$$('.toon',hero),b=$('#bub');if(!ts.length)return;
+  if(document.hidden&&!force){TT=setTimeout(talk,3800);return}
+  const i=(force!=null?force:TI)%ts.length,t=ts[i];TI=i+1;ts.forEach(x=>x.classList.remove('talk'));void t.offsetWidth;t.classList.add('talk');
+  b.className='bubble on';b.style.animation='none';b.textContent=TOONS[i].line;b.style.visibility='hidden';b.style.left='0px';b.style.top='0px';
+  const hr=hero.getBoundingClientRect(),hw=hr.width,hh=hr.height,G=10,E=6,M=6;
+  /* resting box of each cartoon (layout position, widened for its bob and wiggle) */
+  const box=el=>{const w=el.offsetWidth,h=el.offsetHeight;return [el.offsetLeft-w*.06,el.offsetTop-14-h*.06,el.offsetLeft+w*1.06,el.offsetTop+h*1.04]};
+  const me=box(t),cx=(me[0]+me[2])/2,cy=(me[1]+me[3])/2;
+  const obs=ts.filter(x=>x!==t).map(box);const gr=$('.greet',hero);if(gr){const q=gr.getBoundingClientRect(),h2=gr.querySelector('h2'),tp=gr.querySelector('.topics');
+    const wid=Math.max(h2?h2.scrollWidth:0,tp&&tp.offsetParent?tp.scrollWidth:0,(gr.querySelector('.g1')||gr).scrollWidth);obs.push([q.left-hr.left,q.top-hr.top,q.left-hr.left+Math.min(q.width,wid+16),q.bottom-hr.top])}
+  const area=(x,y,w,h)=>obs.reduce((a,o)=>{const ix=Math.min(o[2]+M,x+w)-Math.max(o[0]-M,x),iy=Math.min(o[3]+M,y+h)-Math.max(o[1]-M,y);return a+(ix>0&&iy>0?ix*iy:0)},0)
+    +Math.max(0,Math.min(me[2],x+w)-Math.max(me[0],x))*Math.max(0,Math.min(me[3],y+h)-Math.max(me[1],y));
+  const cl=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
+  const mob=innerWidth<=760||matchMedia('(pointer:coarse)').matches&&innerWidth<=1100;
+  const widths=[Math.round(cl(hw*(mob?.6:.42),130,mob?200:250)),170,140,118];let best=null,bw=0,bh=0;
+  for(const mw of widths){b.style.maxWidth=mw+'px';bw=b.offsetWidth;bh=b.offsetHeight;
+    const xs=[cx-bw/2,cx-bw+28,cx-28],ys=[cy-bh/2,cy-bh+20,cy-20],c=[];
+    [0,14,28,42].forEach(d=>[['top',me[1]-bh-G-d],['below',me[3]+G-8+d]].forEach(([p,y])=>xs.forEach((x,k)=>c.push([p,cl(x,E,hw-bw-E),y,k+d/7]))));
+    [['left',me[0]-bw-G],['right',me[2]+G]].forEach(([p,x])=>ys.forEach((y,k)=>c.push([p,x,cl(y,E,hh-bh-E),k])));
+    for(const [p,x,y,k] of c){if(x<E||y<E||x+bw>hw-E||y+bh>hh-E)continue;
+      if((p==='top'||p==='below')&&(cx<x+14||cx>x+bw-14))continue;if((p==='left'||p==='right')&&(cy<y+12||cy>y+bh-12))continue;
+      const ov=area(x,y,bw,bh),sc=ov*10+k*4+(p==='top'?0:p==='below'?6:3);if(!best||sc<best.sc)best={sc,ov,p,x,y,bw,bh,mw}}
+    if(best&&best.ov===0)break}
+  if(!best)best={p:'top',x:cl(cx-bw/2,E,hw-bw-E),y:cl(me[1]-bh-G,E,hh-bh-E),bw,bh,mw:widths[widths.length-1]};
+  b.style.maxWidth=best.mw+'px';b.style.left=best.x+'px';b.style.top=best.y+'px';
+  b.style.setProperty('--ax',cl(cx-best.x,14,best.bw-14)+'px');b.style.setProperty('--ay',cl(cy-best.y,12,best.bh-12)+'px');
+  b.className='bubble at-'+best.p;void b.offsetWidth;b.style.animation='';b.classList.add('on');b.style.visibility='';HQ=t;
+  clearTimeout(talk.h);talk.h=setTimeout(()=>{b.classList.remove('on');t.classList.remove('talk');HQ=null},3300);
+  clearTimeout(TT);TT=setTimeout(talk,3800)}
 function greeting(){const h=new Date().getHours();return h<5?'Good night':h<12?'Good morning':h<17?'Good afternoon':h<22?'Good evening':'Good night'}
 let HQ=null;
 R.home=()=>{
   const n=userName(),v=$('#v-home');
-  const hourIg=IG[new Date().getHours()%IG.length],dayPat=ANA[Math.floor(Date.now()/864e5)%ANA.length];
-  const cdone=Object.keys(store.get('cdone',{})).length;
+  const hourIg=IG[new Date().getHours()%IG.length],DPOOL=[...ANA.map(p=>['ana',p]),...ANCA.map(p=>['anca',p])],[dpk,dayPat]=DPOOL[Math.floor(Date.now()/864e5)%DPOOL.length];
+  const cdone=Object.keys(store.get('cdone',{})).length,dn=Math.floor(Date.now()/864e5),dayCase=CASES[dn%CASES.length],daySp=SPP[dn%SPP.length];
   v.innerHTML=`<div class="home">
    <div>
     <div class="hero" id="hero">
-      <div class="dots" aria-hidden="true"><span style="left:6%;top:12%;width:26px;height:26px"></span><span style="left:40%;top:86%;width:16px;height:16px;animation-delay:-2s"></span><span style="left:30%;top:8%;width:12px;height:12px;animation-delay:-4s"></span></div>
+      <div class="dots" aria-hidden="true"><i style="left:5%;top:20%;--s:44px;animation-delay:-3s"></i><i style="left:47%;top:78%;--s:30px;animation-delay:-6s"></i><span style="left:6%;top:12%;width:26px;height:26px"></span><span style="left:40%;top:86%;width:16px;height:16px;animation-delay:-2s"></span><span style="left:30%;top:8%;width:12px;height:12px;animation-delay:-4s"></span></div>
       <div class="greet"><div class="g1"><svg viewBox="0 0 32 32">${new Date().getHours()<17&&new Date().getHours()>=5?'<circle cx="16" cy="16" r="6.5" fill="#f4b73c"/><g stroke="#f4b73c" stroke-width="2.4" stroke-linecap="round"><path d="M16 3v3.5M16 25.5V29M3 16h3.5M25.5 16H29M6.8 6.8l2.5 2.5M22.7 22.7l2.5 2.5M6.8 25.2l2.5-2.5M22.7 9.3l2.5-2.5"/></g>':'<path d="M21.5 20.5A9.5 9.5 0 0 1 11.5 6a10 10 0 1 0 14 13 9.4 9.4 0 0 1-4 1.5z" fill="#9db4e8"/>'}</svg><span>${greeting()}${n?',':''}</span></div>
-        <h2>${n?esc(((n.f||'')+' '+(n.l||'')).trim()):'Welcome to ImmunoSight'}</h2></div>
-      ${TOONS.map((t,i)=>`<button class="toon" type="button" data-go="${t.go}" aria-label="${t.go}" style="--tx:${t.x};--ty:${t.y};left:${t.x}%;top:${t.y}%;--w:clamp(${Math.round(t.w*.55)}px,${(t.w/14).toFixed(1)}vw,${t.w}px);--d:${t.d}s;--dl:${-i*.7}s;translate:-50% 0">${TOON[t.k]()}</button>`).join('')}
+        <h2${n?'':' class="wel"'}>${n?esc(((n.f||'')+' '+(n.l||'')).trim()):'Welcome to ImmunoSight'}</h2><div class="topics" aria-label="Explore topics">${[['ana','ANA','hep'],['anca','ANCA','neu'],['spep','SPEP','gel'],['comp','Complement','mac'],['hs','Hypersensitivity','mast'],['pid','Deficiencies','tcell']].map(([g,l,t])=>`<button class="tchip" type="button" data-go="${g}"><span>${TOON[t]()}</span>${l}</button>`).join('')}</div></div>
+      ${TOONS.map((t,i)=>`<button class="toon" type="button" data-go="${t.go}" aria-label="${t.go}" style="--px:${t.px};--py:${t.py};--tx:${t.x};--ty:${t.y};left:${t.x}%;top:${t.y}%;--w:clamp(${Math.round(t.w*.55)}px,${(t.w/14).toFixed(1)}vw,${t.w}px);--d:${t.d}s;--dl:${-i*.7}s">${TOON[t.k]()}</button>`).join('')}
       <div class="bubble" id="bub"></div>
     </div>
+   <div class="sh xh"><h3>Explore</h3></div>
+   <div class="explore">
+    <div class="card xq" id="hq"></div>
+    <button class="card xf" type="button" id="hfact"></button>
+    <button class="card xc" type="button" id="hcont"></button>
+   </div>
    </div>
    <aside class="hside">
     <div class="sh"><h3>Pattern of the day</h3></div>
-    <button class="card mini" data-pat="${dayPat.id}"><span class="go">›</span><span class="thumb">${anaSVG(dayPat.id,{titre:640,seed:3,small:true})}</span><span><span class="eyebrow">${dayPat.ac} · ANA</span><h4>${dayPat.name}</h4><p>${dayPat.ag.join(', ')}</p></span></button>
-    <div class="sh"><h3>Antibody of the hour</h3></div>
-    <button class="card mini hourcard" data-cls="${hourIg.id}" style="--el:${IGC(hourIg.id)}"><span class="go">›</span><span class="thumb lt">${TOON[hourIg.id]()}</span><span><span class="kv">${hourIg.form}</span><h4>${hourIg.name}</h4><p>${hourIg.simple}</p></span></button>
-    <div class="sh"><h3>Quick quiz</h3><span class="eyebrow">streak <b id="hqS">0</b></span></div>
-    <div class="card qq" id="hq"></div>
-    <div class="sh"><h3>Did you know?</h3></div>
-    <div class="card dyk">${shuffle(FACTS.map((f,i)=>[f,FTOON[i]])).slice(0,6).map(([f,t])=>`<div class="dk1"><span class="dkt">${TOON[t]()}</span><span>${f}</span></div>`).join('')}</div>
+    <button class="card mini" ${dpk==='ana'?'data-pat':'data-anc'}="${dayPat.id}"><span class="go">›</span><span class="thumb">${dpk==='ana'?anaSVG(dayPat.id,{titre:640,seed:3,small:true}):ancaSVG(dayPat.id,{fix:'eth',titre:320,seed:3,small:true})}</span><span><span class="eyebrow">${dpk==='ana'?dayPat.ac+' · ANA':'IIF neutrophils · ANCA'}</span><h4>${dayPat.name}</h4><p>${dayPat.ag.join(', ')}</p></span></button>
+    <div class="sh phide"><h3>Antibody of the hour</h3></div>
+    <button class="card mini hourcard phide" data-cls="${hourIg.id}" style="--el:${IGC(hourIg.id)}"><span class="go">›</span><span class="thumb lt">${TOON[hourIg.id]()}</span><span><span class="kv">${hourIg.form}</span><h4>${hourIg.name}</h4><p>${hourIg.simple}</p></span></button>
+    <div class="sh phide"><h3>Case of the day</h3></div>
+    <button class="card mini phide" data-gocase="${dayCase.id}"><span class="go">›</span><span class="thumb lt cthumb">${caseThumb(dayCase)}</span><span><span class="eyebrow">${dayCase.t}</span><h4>${dayCase.title}</h4><p>${dayCase.p}</p></span></button>
+    <div class="sh"><h3>Electrophoresis</h3></div>
+    <button class="card spmini" type="button" data-spd="${daySp.id}"><span class="go">›</span><b>${daySp.name}</b><span class="spv">${spepSVG(daySp,{m:'gk',mini:true})}</span><p>${daySp.simple}</p></button>
    </aside></div>`;
   $$('[data-pat]',v).forEach(b=>b.onclick=()=>{ANA_SEL=b.dataset.pat;go('ana')});
+  $$('[data-anc]',v).forEach(b=>b.onclick=()=>{ANCA_SEL=b.dataset.anc;go('anca')});
   $$('[data-cls]',v).forEach(b=>b.onclick=()=>{AB_TAB='classes';AB_CLS=b.dataset.cls;go('ab')});
-  fitFacts();homeQuiz();stopTalk();TI=0;if(!REDUCE)TT=setTimeout(talk,700);
+  $$('[data-spd]',v).forEach(b=>b.onclick=()=>{SP_P=b.dataset.spd;go('spep')});
+  $('#hero').addEventListener('click',e=>{const t=e.target.closest('.toon');if(!t)return;if(HQ===t)return;e.preventDefault();e.stopImmediatePropagation();e.stopPropagation();stopTalk();talk($$('.toon',$('#hero')).indexOf(t))},true);
+  homeFact(0);homeCont();homeQuiz();stopTalk();TI=0;if(!REDUCE)TT=setTimeout(talk,700);
 };
 function fitFacts(){const d=$('.dyk');if(!d||innerWidth<=980)return;requestAnimationFrame(()=>{let k=d.children.length;while(k>1&&d.scrollHeight>d.clientHeight+1){d.lastElementChild.remove();k--}})}
 window.addEventListener('resize',()=>{if(cur==='home'&&innerWidth>980)R.home()});
-let HQS=0;
-function homeQuiz(){const q=genQ(pick(['ab','elisa','ana2'])),el=$('#hq');if(!el)return;
-  el.innerHTML=`<h4>${esc(q.q)}</h4><div class="qopts">${q.o.map((o,i)=>`<button type="button" data-i="${i}">${esc(o)}</button>`).join('')}</div><div class="qx" hidden></div>`;
+let HQS=0,HFI=0;
+const IC_Q='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.6 2.6 0 0 1 5 .9c0 1.7-2.5 2.2-2.5 3.6"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg>';
+const IC_BULB='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>';
+const LASTN={ab:['Antibodies','g'],elisa:['ELISA lab','plate'],ana:['ANA patterns','hep'],anca:['ANCA patterns','neu'],spep:['Protein electrophoresis','gel'],comp:['Complement','mac'],hs:['Hypersensitivity','mast'],pid:['Immunodeficiencies','tcell'],cases:['Cases','m'],quiz:['Quiz','e']};
+function homeFact(step){const el=$('#hfact');if(!el)return;if(!step)HFI=Math.floor(Math.random()*FACTS.length);else HFI=(HFI+1)%FACTS.length;
+  el.innerHTML=`<span class="go">›</span><span class="xi">${IC_BULB}</span><b>Did you know?</b><p>${FACTS[HFI]}</p><span class="xt">${TOON[FTOON[HFI]||'g']()}</span>`;el.onclick=()=>homeFact(1)}
+function homeCont(){const el=$('#hcont');if(!el)return;const last=store.get('last','ana'),[nm,tk]=LASTN[last]||LASTN.ana,d=Object.keys(store.get('cdone',{})).length;
+  el.innerHTML=`<span class="go">›</span><div class="xch"><span class="xav">${TOON[tk]()}</span><span><span class="eyebrow">Continue in</span><b>${nm}</b></span></div><div class="xcp"><span>${d}/${CASES.length} cases done</span><i><b style="width:${Math.max(2,d/CASES.length*100)}%"></b></i></div>`;
+  el.onclick=()=>go(last)}
+function homeQuiz(){const q=genQ(pick(['ab','elisa','ana2','anca2','spep2','comp','hs','pid'])),el=$('#hq');if(!el)return;
+  el.innerHTML=`<div class="xqh"><span class="xi">${IC_Q}</span><b>Quick quiz</b><span class="eyebrow">streak <b id="hqS">${HQS}</b></span></div><div class="xqb"><div><h4>${esc(q.q)}</h4><div class="qx" hidden></div></div><div class="qopts">${q.o.map((o,i)=>`<button type="button" data-i="${i}">${esc(o)}</button>`).join('')}</div></div>`;
   $$('.qopts button',el).forEach(b=>b.onclick=()=>{if(el.dataset.done)return;el.dataset.done=1;const i=+b.dataset.i;
     $$('.qopts button',el).forEach((x,j)=>{if(j===q.a)x.classList.add('ok')});if(i!==q.a){b.classList.add('no');HQS=0}else HQS++;
     $('#hqS').textContent=HQS;const x=$('.qx',el);x.hidden=false;x.innerHTML=esc(q.x||'')+` <button class="btn" type="button" style="margin-left:6px;padding:4px 10px">Next</button>`;$('button',x).onclick=()=>{delete el.dataset.done;homeQuiz()}})}
@@ -1252,15 +1930,15 @@ let CF='All',CS={id:null,step:0,ans:[]};
 R.cases=()=>{const v=$('#v-cases'),done=store.get('cdone',{});
   if(!CS.id){
     const list=CASES.filter(c=>CF==='All'||c.t===CF);
-    v.innerHTML=`<div class="pagehead"><div><div class="eyebrow">Clinical cases</div><h2>Bench-to-bedside cases</h2><p>Each case gives a patient, sometimes a slide, and two questions. ${Object.keys(done).length}/${CASES.length} done.</p></div>
-     <div class="tools"><div class="cfilt">${['All','ANA','Antibodies','ELISA'].map(f=>`<button class="chip" type="button" data-cf="${f}" aria-pressed="${CF===f}">${f} <span style="opacity:.6">${f==='All'?CASES.length:CASES.filter(c=>c.t===f).length}</span></button>`).join('')}</div></div></div>
-     <div class="cgrid">${list.map(c=>`<button class="ccard" type="button" data-c="${c.id}">${done[c.id]?'<span class="done">✓ done</span>':''}<span class="cth${c.img?' dk2':''}">${c.img?anaSVG(c.img.ana,{titre:640,seed:4,small:true}):TOON[c.t==='ELISA'?'plate':({c9:'g',c10:'a',c11:'m',c12:'m',c13:'e'}[c.id]||'g')]()}</span><span class="eyebrow">${c.t}</span><b>${c.title}</b><p>${c.p}</p></button>`).join('')}</div>`;
+    v.innerHTML=`<div class="pagehead"><div><div class="eyebrow">Clinical cases</div><h2>Bench-to-bedside cases</h2><p>Each case gives a patient, sometimes a slide, and two questions. ${Object.keys(done).length}/${CASES.length} done.</p></div></div>
+     <div class="cfilt crow" role="group" aria-label="Filter cases">${['All','ANA','ANCA','Antibodies','ELISA','SPEP','Complement','Hypersensitivity','Immunodeficiency'].map(f=>`<button class="chip" type="button" data-cf="${f}" aria-pressed="${CF===f}">${f} <span style="opacity:.6">${f==='All'?CASES.length:CASES.filter(c=>c.t===f).length}</span></button>`).join('')}</div>
+     <div class="cgrid">${list.map(c=>`<button class="ccard" type="button" data-c="${c.id}">${done[c.id]?'<span class="done">✓ done</span>':''}${caseThumb(c)}<span class="eyebrow">${c.t}</span><b>${c.title}</b><p>${c.p}</p></button>`).join('')}</div>`;
     $$('[data-cf]',v).forEach(b=>b.onclick=()=>{CF=b.dataset.cf;R.cases()});
     $$('[data-c]',v).forEach(b=>b.onclick=()=>{CS={id:b.dataset.c,step:0,ans:[]};R.cases()});return}
   const c=CASES.find(x=>x.id===CS.id),fin=CS.step>=c.q.length;
   v.innerHTML=`<div class="pagehead"><div><button class="btn" type="button" id="cBack">‹ All cases</button><div class="eyebrow" style="margin-top:10px">${c.t} case</div><h2>${c.title}</h2></div></div>
    <div class="caseview"><div class="card"><h4 style="margin:0 0 6px">The patient</h4><p style="margin:0;font-size:15.5px">${c.p}</p>
-     ${c.img?`<div class="scope pic3d" style="margin-top:12px" data-o3="ana:${ANA.findIndex(x=>x.id===c.img.ana)}" title="Open in 3D">${b3d()}${anaSVG(c.img.ana,{titre:+c.img.titre.split(':')[1]>1280?1280:+c.img.titre.split(':')[1],seed:21})}<span class="lab">ANA · HEp-2</span><span class="tit">${c.img.titre}</span></div>`:''}</div>
+     ${caseImg(c)}</div>
     <div class="card" style="--el:var(--accent)"><div class="progress">${c.q.map((_,i)=>`<i class="${i<CS.step||fin?'on':''}"></i>`).join('')}</div><div id="cq"></div></div></div>`;
   $('#cBack').onclick=()=>{CS={id:null};R.cases()};
   const cq=$('#cq');
@@ -1302,7 +1980,11 @@ const QEL=[
  ['Colour in the blank well most likely means…','Poor washing or blocking','High background invalidates the run.',['Poor washing or blocking','A strong positive','A broken plate reader','Correct result']],
  ['What does a sandwich ELISA measure?','Antigen','The antigen is caught between capture and detection antibodies.',['Antigen','Patient antibodies only','Complement','Cells']]];
 function genQ(mode){
-  if(mode==='mixed')mode=pick(['ana','ab','elisa','ana2','part']);
+  if(mode==='mixed')mode=pick(['ana','ab','elisa','ana2','part','anca','anca2','spep','spep2','comp','hs','pid']);
+  if(mode==='anca'){const p=pick(ANCA),o=shuffle(ANCA);return{img:ancaSVG(p.id,{fix:'eth',titre:320,seed:Math.floor(Math.random()*999)}),q:'Name this ANCA result (ethanol-fixed neutrophils)',o:o.map(x=>x.name),a:o.indexOf(p),x:`${p.name}: ${p.eth}`}}
+  if(mode==='spep'){const p=pick(SPP),o=shuffle([p,...shuffle(SPP.filter(x=>x!==p)).slice(0,3)]);return{img:spepSVG(p,{m:'gk'}),lt:true,q:'Which serum protein electrophoresis pattern is this?',o:o.map(x=>x.name),a:o.indexOf(p),x:`${p.name}: ${p.simple}`}}
+  const LQ={anca2:[QAN,'neu'],spep2:[QSP,'gel'],comp:[QCM,'mac'],hs:[QHS,'mast'],pid:[QPD,'tcell']}[mode];
+  if(LQ){const [q,a,x,opts]=pick(LQ[0]),o=shuffle(opts||HSO);return{toon:LQ[1],q,o,a:o.indexOf(a),x}}
   if(mode==='ana'){const p=pick(ANA),o=shuffle([p,...shuffle(ANA.filter(x=>x!==p)).slice(0,3)]);return{img:anaSVG(p.id,{titre:640,seed:Math.floor(Math.random()*999)}),q:'Name this ANA pattern',o:o.map(x=>x.name),a:o.indexOf(p),x:`${p.name} (${p.ac}): ${p.look}`}}
   if(mode==='ana2'){const p=pick(ANA),o=shuffle([p,...shuffle(ANA.filter(x=>x!==p&&x.ag[0]!==p.ag[0])).slice(0,3)]);return{toon:'hep',q:`Which antibody gives the ${p.name.toLowerCase()} pattern?`,o:o.map(x=>x.ag[0]),a:o.indexOf(p),x:`${p.name}: ${p.ag.join(', ')}. Linked with ${p.dis[0]}.`}}
   if(mode==='part'){const [q,a,x,opts]=pick(QPART),o=shuffle(opts);return{toon:'g',q,o,a:o.indexOf(a),x}}
@@ -1310,13 +1992,13 @@ function genQ(mode){
   const [q,a,x]=pick(QAB),o=shuffle(['IgG','IgA','IgM','IgE','IgD']).filter(n=>n!==a).slice(0,3);o.push(a);const oo=shuffle(o);return{toon:pick(['g','m','a','e','d','ag']),q,o:oo,a:oo.indexOf(a),x}}
 let QM='mixed',QS={score:0,total:0,streak:0,q:null,locked:false};
 R.quiz=()=>{const v=$('#v-quiz');
-  v.innerHTML=`<div class="quiz"><div class="qhead"><div><div class="eyebrow">Quiz</div><div class="seg" style="margin-top:6px">${[['mixed','Mixed'],['ana','ANA images'],['ab','Antibodies'],['elisa','ELISA']].map(([k,l])=>`<button type="button" data-qm="${k}" aria-pressed="${QM===k}">${l}</button>`).join('')}</div></div>
+  v.innerHTML=`<div class="quiz"><div class="qhead"><div><div class="eyebrow">Quiz</div><div class="seg qmseg" style="margin-top:6px">${[['mixed','Mixed'],['ana','ANA images'],['ab','Antibodies'],['elisa','ELISA'],['anca','ANCA'],['spep','SPEP'],['comp','Complement'],['hs','Hypersensitivity'],['pid','Deficiencies']].map(([k,l])=>`<button type="button" data-qm="${k}" aria-pressed="${QM===k}">${l}</button>`).join('')}</div></div>
    <div class="score"><div><b id="qSc">${QS.score}/${QS.total}</b><small>SCORE</small></div><div><b id="qSt">${QS.streak}</b><small>STREAK</small></div><div><b id="qBe">${store.get('qbest',0)}</b><small>BEST</small></div><button class="btn" type="button" id="qReset">Reset</button></div></div>
    <div class="card" style="margin-top:12px"><div id="qBody"></div></div></div>`;
   $$('[data-qm]',v).forEach(b=>b.onclick=()=>{QM=b.dataset.qm;$$('[data-qm]',v).forEach(x=>x.setAttribute('aria-pressed',x===b));nextQ()});
   $('#qReset').onclick=()=>{QS={score:0,total:0,streak:0};R.quiz()};nextQ()};
-function nextQ(){let m=QM;if(m==='ab')m=pick(['ab','ab','part']);const q=genQ(m);QS.q=q;QS.locked=false;
-  $('#qBody').innerHTML=`<div class="qbody">${q.img?`<div class="qimg">${q.img}</div>`:`<div class="qtoon">${q.toon?TOON[q.toon]():''}</div>`}<div class="qq2"><div class="eyebrow">Question ${QS.total+1}</div><h3>${esc(q.q)}</h3><div class="grid2">${q.o.map((o,i)=>`<button type="button" data-i="${i}">${esc(o)}</button>`).join('')}</div><div id="qx"></div></div></div>`;
+function nextQ(){let m=QM;if(m==='ab')m=pick(['ab','ab','part']);if(m==='anca')m=pick(['anca','anca2']);if(m==='spep')m=pick(['spep','spep2']);const q=genQ(m);QS.q=q;QS.locked=false;
+  $('#qBody').innerHTML=`<div class="qbody">${q.img?`<div class="qimg${q.lt?' lt':''}">${q.img}</div>`:`<div class="qtoon">${q.toon?TOON[q.toon]():''}</div>`}<div class="qq2"><div class="eyebrow">Question ${QS.total+1}</div><h3>${esc(q.q)}</h3><div class="grid2">${q.o.map((o,i)=>`<button type="button" data-i="${i}">${esc(o)}</button>`).join('')}</div><div id="qx"></div></div></div>`;
   $$('.grid2 button').forEach(b=>b.onclick=()=>{if(QS.locked)return;QS.locked=true;const i=+b.dataset.i,ok=i===q.a;QS.total++;
     if(ok){QS.score++;QS.streak++;if(QS.streak>store.get('qbest',0))store.set('qbest',QS.streak)}else QS.streak=0;
     $$('.grid2 button').forEach((x,j)=>{if(j===q.a)x.classList.add('ok')});if(!ok)b.classList.add('no');
@@ -1324,6 +2006,266 @@ function nextQ(){let m=QM;if(m==='ab')m=pick(['ab','ab','part']);const q=genQ(m)
     $('#qx').innerHTML=`<div class="expl"><b style="color:${ok?'var(--good)':'var(--bad)'}">${ok?'Correct!':'Not quite.'}</b> ${esc(q.x)}</div><div class="ctrls"><button class="btn dark" type="button" id="qN">Next question ›</button></div>`;
     $('#qN').onclick=nextQ;$('#qN').focus()})}
 
+
+
+/* ===================== ANCA ===================== */
+let ANCA_SEL='c',ANCA_FIX='eth',ANCA_TIT=160;
+const ANCA_TAG=(id,f)=>({c:'Granular cytoplasmic, brightest between the lobes',p:f==='eth'?'Perinuclear rim on the lobes':'Turned cytoplasmic: MPO fixed in the granules',x:f==='eth'?'Broad perinuclear rim':'Still perinuclear, weaker',ana:f==='eth'?'Nuclear lobes glow (mimics p-ANCA)':'Weak nuclear, not cytoplasmic'})[id];
+const IC_REP='<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="7" width="30" height="36" rx="4"/><path d="M17 7V4h14v3"/><path d="M15 17h18M15 24h18M15 31h12"/></svg>';
+const IC_COPY='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
+const repBar=(p,sub)=>`<div class="repwide"><div class="ri">${IC_REP}</div><div class="rbody"><div class="rt"><b>Report</b><span class="eyebrow">${sub}</span></div><div class="rcols"><pre id="${p}A"></pre><pre id="${p}B"></pre></div><div class="rfoot"><button class="rcopy" type="button" id="${p}Copy">${IC_COPY}Copy report</button></div><pre id="${p}Txt" hidden></pre></div></div>`;
+function fillRep(p,txt){const k=txt.indexOf('\nComment:');$('#'+p+'Txt').textContent=txt;$('#'+p+'A').textContent=txt.slice(0,k).trim();$('#'+p+'B').textContent=txt.slice(k).trim()}
+R.anca=()=>{const v=$('#v-anca');
+  v.innerHTML=`<div class="pagehead"><div><div class="eyebrow">Indirect immunofluorescence on human neutrophils</div><h2>ANCA patterns</h2><p>The patient’s serum goes on neutrophils fixed in ethanol and in formalin. A fluorescent anti-human IgG shows where antibodies stuck. The two slides behave differently, which separates MPO from its look-alikes.</p></div>
+   <div class="tools"><div class="seg fxseg" role="group" aria-label="Slide fixation"><button type="button" data-fx="eth" aria-pressed="${ANCA_FIX==='eth'}">Ethanol</button><button type="button" data-fx="form" aria-pressed="${ANCA_FIX==='form'}">Formalin</button></div>${lvlSeg()}</div></div>
+   <div class="ana"><div class="plist" id="nplist">${ANCA.map(p=>`<button class="pitem" type="button" data-np="${p.id}" aria-pressed="${p.id===ANCA_SEL}"><span class="th">${ancaSVG(p.id,{fix:'eth',titre:320,seed:11,small:true})}</span><div><b>${p.name}</b><small>${p.code}</small></div></button>`).join('')}</div>
+    <div><div class="scope pic3d" id="nscope" title="Open in 3D"></div>
+     <div class="titre" role="group" aria-label="Titre">${ANCA_TITRES.map(t=>`<button type="button" data-nt="${t}" aria-pressed="${t===ANCA_TIT}">1:${t}</button>`).join('')}</div>
+     <p class="dt" style="font-size:12.5px;color:var(--muted);margin:8px 2px 0">Screening usually starts at 1:20. Brightness at each dilution is illustrative; every positive needs PR3 and MPO immunoassays.</p></div>
+    <div class="acol"><div class="card" id="ninfo"></div></div></div>${repBar('nc','selected pattern and titre')}`;
+  $$('[data-np]',v).forEach(b=>b.onclick=()=>{ANCA_SEL=b.dataset.np;$$('[data-np]',v).forEach(x=>x.setAttribute('aria-pressed',x===b));drawAnca()});
+  $$('[data-nt]',v).forEach(b=>b.onclick=()=>{ANCA_TIT=+b.dataset.nt;$$('[data-nt]',v).forEach(x=>x.setAttribute('aria-pressed',x===b));drawAnca()});
+  $$('[data-fx]',v).forEach(b=>b.onclick=()=>{ANCA_FIX=b.dataset.fx;$$('[data-fx]',v).forEach(x=>x.setAttribute('aria-pressed',x===b));drawAnca()});
+  $('#ncCopy').onclick=()=>copyText($('#ncTxt').textContent);
+  drawAnca();applyLevel();const sel=$(`#nplist [data-np="${ANCA_SEL}"]`);sel&&sel.scrollIntoView({block:'nearest',inline:'nearest'})};
+function drawAnca(){const p=ANCA.find(x=>x.id===ANCA_SEL)||ANCA[0],i=ANCA.indexOf(p),f=ANCA_FIX;
+  const sc=$('#nscope');sc.dataset.o3='anca:'+i;sc.innerHTML=ancaSVG(p.id,{fix:f,titre:ANCA_TIT,seed:5})+`<span class="lab">Neutrophils · ${f==='eth'?'ethanol':'formalin'} · FITC</span><span class="tit">1:${ANCA_TIT}</span>`+b3d();
+  fillRep('nc',ancaReport(p,ANCA_TIT));
+  $('#ninfo').innerHTML=`<div class="eyebrow">${p.code} · IIF</div><h2 style="margin:4px 0 6px;font-size:26px">${p.name}</h2><p style="margin:0 0 10px">${p.simple}</p>
+   <div class="fx2">${['eth','form'].map(k=>`<figure class="${k===f?'on':''}" data-fx2="${k}" title="Show the ${k==='eth'?'ethanol':'formalin'} slide">${ancaSVG(p.id,{fix:k,titre:320,seed:9,small:true})}<figcaption>${k==='eth'?'Ethanol':'Formalin'}</figcaption></figure>`).join('')}</div>
+   <h4 style="margin:0 0 2px">Ethanol slide</h4><p style="margin:0 0 8px">${p.eth}</p><h4 style="margin:0 0 2px">Formalin slide</h4><p style="margin:0 0 10px">${p.form}</p>
+   <h4 style="margin:0 0 4px">Target antigens</h4><div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px">${p.ag.map(a=>`<span class="chip" style="cursor:default">${a}</span>`).join('')}</div>
+   <h4 style="margin:0 0 2px">Linked with</h4><ul class="tight" style="margin-bottom:10px">${p.dis.map(d=>`<li>${d}</li>`).join('')}</ul>
+   <div class="note"><span>➡️</span><span><b>Next step:</b> ${p.next}</span></div>
+   <div class="dt" style="margin-top:10px"><h4 style="margin:0 0 2px">Deeper detail</h4><p style="margin:0;color:var(--ink-2)">${p.detail}</p></div>
+   <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="button" id="ancPrev">‹ Previous</button><button class="btn" type="button" id="ancNext">Next pattern ›</button></div>`;
+  $$('[data-fx2]').forEach(x=>x.onclick=()=>{ANCA_FIX=x.dataset.fx2;$$('[data-fx]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.fx===ANCA_FIX));drawAnca()});
+  $('#ancPrev').onclick=()=>{ANCA_SEL=ANCA[(i-1+ANCA.length)%ANCA.length].id;R.anca()};$('#ancNext').onclick=()=>{ANCA_SEL=ANCA[(i+1)%ANCA.length].id;R.anca()};applyLevel()}
+function ancaReport(p,t){const pos=p.id!=='ana';
+  return ['ANTINEUTROPHIL CYTOPLASMIC ANTIBODY (ANCA)',
+   'Method: IIF on ethanol- and formalin-fixed human neutrophils, screening dilution 1:20','',
+   'Result:'.padEnd(18)+(pos?'POSITIVE':'ANCA NOT DEMONSTRATED (nuclear staining)'),
+   'Titre:'.padEnd(18)+`1:${t}`,
+   'Ethanol slide:'.padEnd(18)+ANCA_ETH[p.id],
+   'Formalin slide:'.padEnd(18)+ANCA_FORM[p.id],
+   'Interpretation:'.padEnd(18)+ANCA_INT[p.id],
+   '','Comment:',
+   pos?`This pattern is associated with ${p.dis.join('; ')}.`:'Probable ANA reactivity on neutrophil nuclei; lymphocyte nuclei also stain.',
+   `Suggest: ${p.next}`,
+   'IIF alone is not diagnostic: confirm with PR3- and MPO-ANCA immunoassays and interpret with clinical findings.'].join('\n')}
+
+/* ===================== SPEP + IFE ===================== */
+let SP_P='norm',SP_M='gk';
+function spFrac(pre,m){return spFractions(spComps(pre,m))}
+function spIfe(pre,m){if(!pre.m)return pre.ife;const x=SPM.find(z=>z.id===m)||SPM[0];
+  return x.h?`Sharp band in the ${x.h} and ${x.l} lanes, matching the spike in the ELP lane: monoclonal ${x.name}.`:`Sharp band in the λ lane only, with no matching heavy-chain band: free λ light chain (Bence Jones protein).`}
+R.spep=()=>{const v=$('#v-spep'),pre=SPP.find(x=>x.id===SP_P)||SPP[0],m=SPM.find(x=>x.id===SP_M)||SPM[0];
+  const fr=spFrac(pre,SP_M),tot=fr.reduce((a,b)=>a+b,0);
+  v.innerHTML=`<div class="pagehead"><div><div class="eyebrow">Serum protein electrophoresis · immunofixation</div><h2>Protein electrophoresis</h2><p>Serum proteins are separated in an electric field. Albumin runs furthest towards the anode; antibodies stay near the start in the γ region. Immunofixation then names any monoclonal band.</p></div><div class="tools">${lvlSeg()}</div></div>
+   <div class="presets cfilt" style="margin:0 2px 12px">${SPP.map(p=>`<button class="chip" type="button" data-sp="${p.id}" aria-pressed="${p.id===pre.id}">${p.name}</button>`).join('')}</div>
+   <div class="sp"><div>
+     <div class="card spc"><div class="sh" style="margin:0 0 4px"><h3>Densitometry curve</h3><span class="eyebrow">total ${tot.toFixed(0)} g/L</span></div>${spepSVG(pre,{m:SP_M})}
+      ${pre.m?`<div class="isoseg"><span class="eyebrow">M-protein type:</span><div class="seg">${SPM.map(x=>`<button type="button" data-spm="${x.id}" aria-pressed="${x.id===m.id}">${x.name}</button>`).join('')}</div></div>`:''}</div>
+     <div class="card spsub" style="margin-top:14px"><div><div class="sh" style="margin:0 0 6px"><h3>Immunofixation</h3></div><div class="gel">${gelSVG(pre,SP_M)}</div></div>
+      <div><div class="sh" style="margin:0 0 6px"><h3>Fractions</h3><span class="eyebrow">g/L</span></div><div class="tblwrap"><table class="cmp frac"><thead><tr><th>Fraction</th><th>Result</th><th>Range</th></tr></thead><tbody>
+      ${SPF.map((f,k)=>{const val=fr[k],fl=val<f.lo?'<span class="fl l">L</span>':val>f.hi?'<span class="fl h">H</span>':'';return `<tr><td style="color:${f.c}">${f.name}</td><td>${val.toFixed(1)}${fl}</td><td>${f.lo}–${f.hi}</td></tr>`}).join('')}
+      ${pre.m?`<tr><td style="color:var(--bad)">M-protein</td><td>${m.amt.toFixed(1)}</td><td>none</td></tr>`:''}<tr><td>Total</td><td>${tot.toFixed(0)}</td><td>60–80</td></tr></tbody></table></div>
+      <p class="note" style="margin-top:10px"><span>🔬</span><span><b>Immunofixation:</b> ${spIfe(pre,SP_M)}</span></p></div></div></div>
+    <div class="card"><div class="eyebrow">Pattern</div><h2 style="margin:4px 0 8px;font-size:26px">${pre.m?`Monoclonal band · ${m.name}`:pre.name}</h2><p style="margin:0 0 10px;font-size:15px">${pre.simple}</p>
+     <h4 style="margin:0 0 4px">How to read the gel</h4><ul class="tight"><li><b>ELP</b> lane: all proteins, like the curve.</li><li><b>G, A, M</b> lanes: heavy chains. <b>κ, λ</b> lanes: light chains.</li><li>A <b>sharp band</b> in one heavy-chain lane and one light-chain lane = monoclonal. A <b>smear</b> = polyclonal.</li></ul>
+     <div class="dt" style="margin-top:10px"><h4 style="margin:0 0 2px">Deeper detail</h4><p style="margin:0;color:var(--ink-2)">${pre.detail}</p>
+      <ul class="tight" style="color:var(--ink-2)"><li>Immunofixation is more sensitive than SPEP and detects bands too small to see on the curve.</li><li>Serum free light chains: normal κ:λ ratio about 0.26–1.65.</li><li>Plasma (fibrinogen) or a haemolysed sample can produce a false band in the β–γ area, so use serum.</li></ul></div>
+     <div class="note" style="margin-top:12px"><span>🔗</span><span>See <button class="btn" type="button" data-gopg="pid" style="padding:3px 9px">Immunodeficiencies</button> for low γ, and <button class="btn" type="button" data-gocls="m" style="padding:3px 9px">IgM</button> for Waldenström.</span></div></div></div>
+   ${repBar('sp','selected pattern')}`;
+  $$('[data-sp]',v).forEach(b=>b.onclick=()=>{SP_P=b.dataset.sp;R.spep();applyLevel()});
+  $$('[data-spm]',v).forEach(b=>b.onclick=()=>{SP_M=b.dataset.spm;R.spep();applyLevel()});
+  $('#spCopy').onclick=()=>copyText($('#spTxt').textContent);
+  fillRep('sp',spReport(pre,SP_M,fr,tot));applyLevel()};
+function spReport(pre,mid,fr,tot){const m=SPM.find(x=>x.id===mid)||SPM[0];
+  const rows=SPF.map((f,k)=>(f.name+':').padEnd(15)+(fr[k].toFixed(1)+' g/L').padEnd(11)+`(${f.lo}–${f.hi})`+(fr[k]<f.lo?' L':fr[k]>f.hi?' H':''));
+  const cm=pre.m?(m.h?`A monoclonal band is present in the ${m.x<SPB[4]?'β':'γ'} region, typed by immunofixation as ${m.name.replace('κ','kappa').replace('λ','lambda')}. M-protein ≈ ${m.amt} g/L.`:'A small band typed by immunofixation as free lambda light chain (no heavy chain). Bence Jones protein.'):pre.comment;
+  const sug=pre.m?'Suggest: serum free light chains, FBC, calcium, creatinine and haematology referral.':'';
+  return ['SERUM PROTEIN ELECTROPHORESIS + IMMUNOFIXATION','Method: agarose electrophoresis with densitometry; IFE with anti-G, A, M, κ, λ','',
+   'Total protein:'.padEnd(15)+`${tot.toFixed(0)} g/L (60–80)`,...rows,
+   'IFE:'.padEnd(15)+(pre.m?(m.h?`Monoclonal ${m.name}`:'Free λ light chain'):'No monoclonal band'),
+   '','Comment:',cm,sug,'Interpret with clinical findings.'].filter(x=>x!=='').join('\n').replace('\nComment:','\n\nComment:')}
+
+/* ===================== COMPLEMENT ===================== */
+let CM_P='cl',CM_S=0,CM_PLAY=null,CM_C3='N',CM_C4='N';
+function stopCm(){clearInterval(CM_PLAY);CM_PLAY=null;const b=$('#cmPlay');if(b)b.textContent='▶ Play'}
+const c34Key=(a,b)=>a==='L'&&b==='L'?'both':a==='L'?'c3':b==='L'?'c4':(a==='H'||b==='H')?'high':'norm';
+R.comp=()=>{const v=$('#v-comp'),P=CPATH[CM_P];
+  v.innerHTML=`<div class="pagehead"><div><div class="eyebrow">The complement system</div><h2>Complement: ${P.name} pathway</h2><p>About 30 blood proteins that switch each other on in a cascade. Three starting routes meet at C3 and end at the membrane attack complex.</p></div>
+   <div class="tools"><div class="seg">${Object.entries(CPATH).map(([k,p])=>`<button type="button" data-cp="${k}" aria-pressed="${k===CM_P}">${p.name}</button>`).join('')}</div>${lvlSeg()}</div></div>
+   <div class="cm" style="--el:var(${P.k})"><div class="card"><div class="cmwrap" id="cmDia"></div>
+     <div class="outs"><div class="note"><span>🍽️</span><span><b>Opsonisation:</b> C3b coats microbes for phagocytes.</span></div><div class="note"><span>🔥</span><span><b>Inflammation:</b> C3a and C5a recruit cells and release histamine.</span></div><div class="note"><span>💥</span><span><b>Lysis:</b> the MAC punches holes, key against Neisseria.</span></div></div></div>
+    <div class="card"><div class="stepnow" id="cmNow"></div><div class="steps" id="cmSteps"></div>
+     <div class="ctrls"><button class="btn" id="cmPrev" type="button">‹ Back</button><button class="btn dark" id="cmNext" type="button">Next ›</button><button class="btn" id="cmPlay" type="button">▶ Play</button></div>
+     <div class="dt" style="margin-top:12px"><h4 style="margin:0 0 2px">Regulators</h4><ul class="tight" style="color:var(--ink-2)"><li><b>C1-inhibitor</b>: C1r, C1s and MASPs (deficient in hereditary angioedema)</li><li><b>Factor H, factor I, MCP (CD46)</b>: break down C3b on host cells</li><li><b>DAF (CD55)</b>: breaks up convertases · <b>CD59</b>: blocks the MAC (both lost in PNH)</li></ul></div></div></div>
+   <div class="card" id="c34" style="margin-top:14px"><div class="sh" style="margin:0 0 8px"><h3>C3 and C4 interpretation</h3><span class="eyebrow">choose the results</span></div><div class="c34">
+    <div>${[['C3','c3'],['C4','c4']].map(([n,k])=>`<div class="row"><b>${n}</b><div class="seg">${[['L','Low'],['N','Normal'],['H','High']].map(([x,l])=>`<button type="button" data-${k}="${x}" aria-pressed="${(k==='c3'?CM_C3:CM_C4)===x}">${l}</button>`).join('')}</div></div>`).join('')}
+     <div class="dt" style="margin-top:12px"><h4 style="margin:0 0 4px">Functional tests (CH50 / AH50)</h4><div class="tblwrap"><table class="cmp"><thead><tr><th>CH50</th><th>AH50</th><th>Missing</th><th>Leads to</th></tr></thead><tbody>${CDEF.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('')}</tbody></table></div></div></div>
+    <div id="c34r"></div></div></div>`;
+  $$('[data-cp]',v).forEach(b=>b.onclick=()=>{CM_P=b.dataset.cp;CM_S=0;stopCm();R.comp()});
+  $$('[data-c3]',v).forEach(b=>b.onclick=()=>{CM_C3=b.dataset.c3;$$('[data-c3]',v).forEach(x=>x.setAttribute('aria-pressed',x===b));drawC34()});
+  $$('[data-c4]',v).forEach(b=>b.onclick=()=>{CM_C4=b.dataset.c4;$$('[data-c4]',v).forEach(x=>x.setAttribute('aria-pressed',x===b));drawC34()});
+  $('#cmPrev').onclick=()=>{stopCm();if(CM_S>0){CM_S--;drawCm()}};
+  $('#cmNext').onclick=()=>{stopCm();CM_S=CM_S<P.steps.length-1?CM_S+1:0;drawCm()};
+  $('#cmPlay').onclick=()=>{if(CM_PLAY){stopCm();return}if(CM_S>=P.steps.length-1)CM_S=0;drawCm();$('#cmPlay').textContent='❚❚ Pause';
+    CM_PLAY=setInterval(()=>{if(CM_S>=CPATH[CM_P].steps.length-1){stopCm();return}CM_S++;drawCm()},2600)};
+  drawCm();drawC34();applyLevel()};
+function drawCm(){const P=CPATH[CM_P],st=P.steps[CM_S];
+  $('#cmDia').innerHTML=cmSVG(CM_P,CM_S);
+  $('#cmNow').innerHTML=`<div class="eyebrow">Step ${CM_S+1} of ${P.steps.length}</div><h3>${st.t}</h3><p>${st.s}</p>${st.d?`<p class="dt" style="margin-top:6px;color:var(--muted);font-size:13.5px">${st.d}</p>`:''}`;
+  $('#cmSteps').innerHTML=P.steps.map((s,i)=>`<button type="button" data-cs="${i}" class="${i<CM_S?'done':i===CM_S?'cur':''}"><span class="n">${i<CM_S?'✓':i+1}</span>${s.t}</button>`).join('');
+  $$('#cmSteps [data-cs]').forEach(b=>b.onclick=()=>{stopCm();CM_S=+b.dataset.cs;drawCm()});
+  $('#cmPrev').disabled=CM_S===0;$('#cmNext').textContent=CM_S>=P.steps.length-1?'↺ Restart':'Next ›';applyLevel()}
+function drawC34(){const c=CC[c34Key(CM_C3,CM_C4)];
+  $('#c34r').innerHTML=`<div style="--el:var(${c.k})"><span class="lvlc">${c.p}</span><h3 style="margin:8px 0 4px;font-size:20px">${c.t}</h3><p style="margin:0 0 8px">${c.simple}</p><h4 style="margin:0 0 2px">Think of</h4><ul class="tight">${c.list.map(x=>`<li>${x}</li>`).join('')}</ul>
+   <div class="note" style="margin-top:10px"><span>➡️</span><span><b>Next:</b> ${c.next}</span></div>${c.detail?`<p class="dt" style="margin:10px 0 0;color:var(--ink-2)">${c.detail}</p>`:''}</div>`;applyLevel()}
+
+/* ===================== HYPERSENSITIVITY ===================== */
+let HS_SEL='I';
+R.hs=()=>{const v=$('#v-hs'),h=HS.find(x=>x.id===HS_SEL)||HS[0];
+  v.innerHTML=`<div class="pagehead"><div><div class="eyebrow">Gell and Coombs classification</div><h2>Hypersensitivity: ${h.name}</h2><p>An immune response that harms the body. Remember <b>ACID</b>: Allergic (I), Cytotoxic antibody (II), Immune complex (III), Delayed T cell (IV).</p></div><div class="tools">${lvlSeg()}</div></div>
+   <div class="hsel">${HS.map(x=>`<button class="hsb" type="button" data-hs="${x.id}" aria-pressed="${x.id===h.id}" style="--el:var(${x.k})">${hsIcon(x.id)}<span><b>${x.name}</b><small>${x.nick}</small></span></button>`).join('')}</div>
+   <div class="card clsview" style="--el:var(${h.k})"><div><div class="clsart hsart pic3d" style="color:var(--ink-2)" data-o3="hs:${HS.indexOf(h)}" title="Open ${h.name} in 3D">${b3d()}${hsArt(h.id)}</div>
+     <dl class="facts" style="margin-top:12px"><dt>Driven by</dt><dd>${h.who}</dd><dt>Timing</dt><dd>${h.time}</dd></dl></div>
+    <div><div class="kv">${h.nick}</div><h2 style="margin:4px 0 6px;font-size:30px">${h.name}</h2><p style="margin:0 0 12px;font-size:15.5px">${h.simple}</p>
+     <h4 style="margin:0 0 2px">How it happens</h4><ul class="tight">${h.mech.map(x=>`<li>${x}</li>`).join('')}</ul>
+     <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px"><div><h4 style="margin:0 0 2px">Examples</h4><ul class="tight">${h.ex.map(x=>`<li>${x}</li>`).join('')}</ul></div><div><h4 style="margin:0 0 2px">Tests</h4><ul class="tight">${h.tests.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>
+     <div class="dt"><h4 style="margin:14px 0 2px">Deeper detail</h4><p style="margin:0;color:var(--ink-2)">${h.detail}</p></div></div></div>
+   <div class="card tblwrap" style="margin-top:14px"><table class="cmp"><thead><tr><th>Type</th><th>Mediator</th><th>Timing</th><th>Classic example</th></tr></thead><tbody>${HS.map(x=>`<tr><td style="color:var(${x.k})">${x.name}</td><td>${x.who}</td><td>${x.time}</td><td>${x.ex[0]}</td></tr>`).join('')}</tbody></table></div>`;
+  $$('[data-hs]',v).forEach(b=>b.onclick=()=>{HS_SEL=b.dataset.hs;R.hs();applyLevel()});applyLevel()};
+
+/* ===================== IMMUNODEFICIENCIES ===================== */
+let PID_SEL='xla';
+R.pid=()=>{const v=$('#v-pid'),d=PID.find(x=>x.id===PID_SEL)||PID[0];
+  v.innerHTML=`<div class="pagehead"><div><div class="eyebrow">Primary immunodeficiencies</div><h2>Immunodeficiencies: quick guide</h2><p>Who gets which infection depends on what is missing: antibodies (bacteria from about 6 months), T cells (viruses, fungi, Pneumocystis from birth) or both.</p></div><div class="tools">${lvlSeg()}</div></div>
+   <div class="pidsel">${PID.map(x=>`<button class="pidb" type="button" data-pd="${x.id}" aria-pressed="${x.id===d.id}" style="--el:var(${x.k})"><b>${x.name}</b><small>${x.short}</small>${igMini(x)}</button>`).join('')}</div>
+   <div class="card clsview" style="--el:var(${d.k})"><div><div class="clsart" style="color:var(--ink-2);min-height:240px">${pidChart(d)}</div>
+     <div class="cellrow" style="margin-top:12px"><b>B cells</b><span>${d.cells.B}</span><b>T cells</b><span>${d.cells.T}</span><b>NK cells</b><span>${d.cells.NK}</span></div></div>
+    <div><div class="kv">${d.short}</div><h2 style="margin:4px 0 6px;font-size:30px">${d.name}</h2><p style="margin:0 0 12px;font-size:15.5px">${d.simple}</p>
+     <dl class="facts"><dt>Defect</dt><dd>${d.gene}</dd><dt>Inheritance</dt><dd>${d.inh}</dd><dt>Presents</dt><dd>${d.age}</dd><dt>Infections</dt><dd>${d.inf}</dd></dl>
+     <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px"><div><h4 style="margin:0 0 2px">Key features</h4><ul class="tight">${d.feat.map(x=>`<li>${x}</li>`).join('')}</ul></div><div><h4 style="margin:0 0 2px">Tests</h4><ul class="tight">${d.tests.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>
+     <div class="note" style="margin-top:12px"><span>💊</span><span><b>Treatment:</b> ${d.tx}</span></div>
+     <div class="dt"><h4 style="margin:14px 0 2px">Deeper detail</h4><p style="margin:0;color:var(--ink-2)">${d.detail}</p></div>
+     <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:12px">${d.cls.map(c=>`<button class="chip" type="button" data-gocls="${c}" style="--sw:var(${IG.find(x=>x.id===c).k})"><i></i>${IG.find(x=>x.id===c).name} class page ›</button>`).join('')}${d.cases.map(c=>`<button class="chip" type="button" data-gocase="${c}">Case: ${esc(CASES.find(x=>x.id===c).title)} ›</button>`).join('')}</div></div></div>
+   <div class="card tblwrap" style="margin-top:14px"><table class="cmp"><thead><tr><th>Disorder</th><th>B cells</th><th>T cells</th><th>IgG</th><th>IgA</th><th>IgM</th><th class="dt">Defect</th></tr></thead><tbody>${PID.map(x=>`<tr><td style="color:var(${x.k})">${x.name}</td><td>${x.cells.B.split(/[;(]/)[0]}</td><td>${x.cells.T.split(/[;(,]/)[0]}</td>${['G','A','M'].map(k=>{const q=x.ig[k];return `<td>${q<.1?'↓↓':q<.7?'↓':q>1.2?'↑':'N'}</td>`}).join('')}<td class="dt">${x.gene.split(/[;(]/)[0]}</td></tr>`).join('')}</tbody></table></div>`;
+  $$('[data-pd]',v).forEach(b=>b.onclick=()=>{PID_SEL=b.dataset.pd;R.pid();applyLevel()});applyLevel()};
+document.addEventListener('click',e=>{const a=e.target.closest('[data-gocls]');if(a){AB_TAB='classes';AB_CLS=a.dataset.gocls;go('ab');return}
+  const c=e.target.closest('[data-gocase]');if(c){CS={id:c.dataset.gocase,step:0,ans:[]};go('cases');return}
+  const p=e.target.closest('[data-gopg]');if(p)go(p.dataset.gopg)});
+
+/* ===================== case art + quiz pools ===================== */
+function caseThumb(c){
+  if(c.img)return `<span class="cth dk2">${anaSVG(c.img.ana,{titre:640,seed:4,small:true})}</span>`;
+  if(c.anca)return `<span class="cth dk2">${ancaSVG(c.anca.id,{fix:'eth',titre:320,seed:4,small:true})}</span>`;
+  if(c.spep)return `<span class="cth" style="background:var(--card)">${spepSVG(SPP.find(p=>p.id===c.spep.p),{m:c.spep.m,mini:true})}</span>`;
+  const k={ELISA:'plate',ANCA:'neu',SPEP:'gel',Complement:'mac',Hypersensitivity:'mast',Immunodeficiency:'tcell'}[c.t]||({c9:'g',c10:'a',c11:'m',c12:'m',c13:'e'}[c.id]||'g');
+  return `<span class="cth">${TOON[k]()}</span>`}
+function caseImg(c){
+  if(c.img)return `<div class="scope pic3d" style="margin-top:12px" data-o3="ana:${ANA.findIndex(x=>x.id===c.img.ana)}" title="Open in 3D">${b3d()}${anaSVG(c.img.ana,{titre:+c.img.titre.split(':')[1]>1280?1280:+c.img.titre.split(':')[1],seed:21})}<span class="lab">ANA · HEp-2</span><span class="tit">${c.img.titre}</span></div>`;
+  if(c.anca)return `<div class="scope pic3d" style="margin-top:12px" data-o3="anca:${ANCA.findIndex(x=>x.id===c.anca.id)}" title="Open in 3D">${b3d()}${ancaSVG(c.anca.id,{fix:'eth',titre:+c.anca.titre.split(':')[1],seed:21})}<span class="lab">ANCA · ethanol</span><span class="tit">${c.anca.titre}</span></div>`;
+  if(c.spep){const p=SPP.find(x=>x.id===c.spep.p);return `<div class="card spc" style="margin-top:12px;background:var(--card)"><div class="eyebrow">Serum protein electrophoresis${c.spep.ife?' + immunofixation':''}</div>${spepSVG(p,{m:c.spep.m})}${c.spep.ife?`<div class="gel" style="max-width:300px;margin:8px auto 0">${gelSVG(p,c.spep.m)}</div>`:''}</div>`}
+  return ''}
+const QAN=[
+ ['c-ANCA usually targets which antigen?','PR3','c-ANCA (granular cytoplasmic) is usually anti-proteinase 3.',['PR3','MPO','Lactoferrin','dsDNA']],
+ ['p-ANCA usually targets which antigen?','MPO','Ethanol moves MPO onto the nucleus, giving a perinuclear pattern.',['MPO','PR3','Histone','Centromere']],
+ ['On formalin-fixed neutrophils, MPO-ANCA looks…','Granular cytoplasmic','Formalin fixes MPO in the granules, so it no longer looks perinuclear.',['Granular cytoplasmic','Perinuclear','Nuclear homogeneous','Negative']],
+ ['Which ANCA is typical of granulomatosis with polyangiitis?','c-ANCA (PR3)','Most patients with active generalised GPA have PR3-ANCA.',['c-ANCA (PR3)','p-ANCA (MPO)','Atypical ANCA','Anti-dsDNA']],
+ ['Which clue suggests ANA interference rather than p-ANCA?','Lymphocyte nuclei also stain','ANCA never stains lymphocytes; ANA stains every nucleus.',['Lymphocyte nuclei also stain','The cytoplasm is granular','The titre is 1:20','MPO assay is positive']],
+ ['Atypical ANCA is most linked with…','Ulcerative colitis and PSC','Atypical (x-) ANCA is seen in IBD and autoimmune liver disease, not vasculitis.',['Ulcerative colitis and PSC','GPA','Goodpasture syndrome','Myeloma']],
+ ['Which drug can cause MPO-ANCA vasculitis?','Hydralazine','Hydralazine and propylthiouracil are classic causes; so is levamisole-adulterated cocaine.',['Hydralazine','Paracetamol','Amoxicillin','Metformin']]];
+const QSP=[
+ ['Which protein mainly forms the α1 band?','α1-antitrypsin','α1-antitrypsin is the main α1 protein and an acute-phase reactant.',['α1-antitrypsin','Transferrin','IgG','Albumin']],
+ ['Why is α2 raised in nephrotic syndrome?','α2-macroglobulin is too big to be lost in urine','Smaller proteins leak out; the liver makes more of everything, so large α2-macroglobulin accumulates.',['α2-macroglobulin is too big to be lost in urine','It is an M-protein','Haemolysis','Acute infection']],
+ ['Which test names the heavy and light chain of an M-band?','Immunofixation','IFE uses anti-G, A, M, κ and λ antisera.',['Immunofixation','Densitometry','ELISA','Nephelometry of albumin']],
+ ['An IgA M-band often runs in which region?','β region','IgA paraproteins frequently migrate in the β or β–γ area and can be missed.',['β region','Albumin','α1','Before albumin']],
+ ['Which bands rise in an acute-phase response?','α1 and α2','α1-antitrypsin and haptoglobin rise; albumin falls.',['α1 and α2','γ only','Albumin','None']],
+ ['A κ:λ free light chain ratio outside about 0.26–1.65 suggests…','A clonal plasma-cell disorder','An abnormal ratio points to clonal excess of one light chain.',['A clonal plasma-cell disorder','Nephrotic syndrome','Acute infection','A normal result']],
+ ['A broad increase in the γ region usually means…','Polyclonal response (infection, liver, autoimmune)','Many clones raise γ diffusely; a monoclonal band is narrow.',['Polyclonal response (infection, liver, autoimmune)','Myeloma','Nephrotic syndrome','IgA deficiency']]];
+const QCM=[
+ ['Which pathway is started by antibody bound to antigen?','Classical','C1q binds the Fc of bound IgM or IgG.',['Classical','Lectin','Alternative','None']],
+ ['Which complement fragment is the main opsonin?','C3b','C3b coats microbes for phagocytes with complement receptors.',['C3b','C5a','C3a','C9']],
+ ['Which fragment strongly attracts neutrophils?','C5a','C5a is the most potent complement chemotaxin.',['C5a','C3b','C4b','C1q']],
+ ['Low C4 with normal C3 and attacks of swelling suggest…','C1-inhibitor deficiency','Uncontrolled C1 uses up C4; swelling is bradykinin-mediated.',['C1-inhibitor deficiency','Post-streptococcal GN','Acute-phase response','Selective IgA deficiency']],
+ ['Deficiency of C5–C9 predisposes to…','Neisseria infections','The MAC is essential for killing Neisseria.',['Neisseria infections','Allergy','Viral warts','Candida']],
+ ['Low C3 with normal C4 points to which pathway?','Alternative','C4 is used only by the classical and lectin pathways.',['Alternative','Classical','Lectin','None']],
+ ['Early classical component deficiency (C1q, C2, C4) predisposes to…','SLE-like disease','Poor clearance of immune complexes and dying cells.',['SLE-like disease','Neisseria only','Asthma','Myeloma']],
+ ['Which regulator protects host cells from the MAC?','CD59','CD59 blocks C9 polymerisation; its loss causes PNH.',['CD59','Factor B','C1q','MBL']]];
+const QHS=[
+ ['Anaphylaxis to peanuts is which hypersensitivity type?','Type I','IgE on mast cells.'],
+ ['Goodpasture syndrome (anti-GBM) is which type?','Type II','Antibody against a tissue antigen.'],
+ ['Serum sickness is which type?','Type III','Immune complexes deposit about 1–2 weeks after the foreign protein.'],
+ ['A positive Mantoux test is which type?','Type IV','Delayed, T-cell mediated, read at 48–72 h.'],
+ ['Graves disease (stimulating TSH-receptor antibodies) is which type?','Type II','Antibody against a cell-surface receptor.'],
+ ['Nickel contact dermatitis is which type?','Type IV','T cells react to a hapten on skin proteins.'],
+ ['Post-streptococcal glomerulonephritis is which type?','Type III','Immune complexes in the glomeruli with low C3.'],
+ ['Haemolytic disease of the newborn (anti-D) is which type?','Type II','Maternal IgG binds fetal red cells.'],
+ ['Which type involves no antibody at all?','Type IV','Type IV is driven by T cells and macrophages.']];
+const QPD=[
+ ['Absent B cells and very low IgG, IgA and IgM in a boy suggest…','X-linked agammaglobulinaemia','BTK mutation blocks B-cell maturation.',['X-linked agammaglobulinaemia','DiGeorge syndrome','Selective IgA deficiency','Hyper-IgM syndrome']],
+ ['Which gene is defective in XLA?','BTK','Bruton tyrosine kinase.',['BTK','CD40L','IL2RG','ADA']],
+ ['Hypocalcaemia, a heart defect and low T cells suggest…','DiGeorge syndrome','22q11.2 deletion: CATCH-22.',['DiGeorge syndrome','SCID','CVID','XLA']],
+ ['High IgM, very low IgG and IgA, and Pneumocystis in a boy suggest…','Hyper-IgM syndrome','CD40L deficiency prevents class switching.',['Hyper-IgM syndrome','Waldenström macroglobulinaemia','XLA','CVID']],
+ ['Which is the commonest primary immunodeficiency?','Selective IgA deficiency','About 1 in 500 people of European descent.',['Selective IgA deficiency','SCID','XLA','DiGeorge syndrome']],
+ ['Newborn screening for SCID measures…','TRECs','T-cell receptor excision circles reflect new T cells leaving the thymus.',['TRECs','IgM','Sweat chloride','CH50']],
+ ['The commonest cause of SCID is a mutation in…','IL2RG (common γ chain)','X-linked SCID: T−B+NK−.',['IL2RG (common γ chain)','BTK','CD40L','TBX1']],
+ ['CVID is defined by low IgG plus…','Low IgA and/or IgM and poor vaccine responses','Secondary causes must be excluded first.',['Low IgA and/or IgM and poor vaccine responses','Absent B cells','High IgM','Low calcium']]];
+
+/* ===================== header tabs: swipe, drag or wheel to scroll ===================== */
+(function(){const t=$('.tabs');if(!t)return;
+  const upd=()=>{const max=t.scrollWidth-t.clientWidth;t.style.setProperty('--fl',t.scrollLeft>2?'28px':'0px');t.style.setProperty('--fr',t.scrollLeft<max-2?'28px':'0px')};
+  t.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);
+  t.addEventListener('wheel',e=>{if(t.scrollWidth<=t.clientWidth+1)return;const d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;if(!d)return;e.preventDefault();t.scrollBy({left:d,behavior:'auto'})},{passive:false});
+  let down=false,moved=false,sx=0,sl=0;
+  t.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;down=true;moved=false;sx=e.clientX;sl=t.scrollLeft});
+  window.addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-sx;if(!moved&&Math.abs(dx)>5){moved=true;t.classList.add('drag')}if(moved)t.scrollLeft=sl-dx});
+  window.addEventListener('pointerup',()=>{if(!down)return;down=false;t.classList.remove('drag');setTimeout(()=>{moved=false},0)});
+  t.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation()}},true);
+  const ctr=()=>{const ab=$('.tabs [aria-selected="true"]');if(!ab||t.scrollWidth<=t.clientWidth+1)return;const r1=t.getBoundingClientRect(),r2=ab.getBoundingClientRect();if(r2.left<r1.left+30||r2.right>r1.right-30)t.scrollTo({left:t.scrollLeft+(r2.left-r1.left)-(t.clientWidth-r2.width)/2,behavior:'instant'});upd()};
+  upd();setTimeout(ctr,400);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(ctr)})();
+
+/* ===================== search ===================== */
+const SR={open:false,sel:0,res:[],idx:null};
+const fold=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/α/g,'alpha ').replace(/β/g,'beta ').replace(/γ/g,'gamma ').replace(/κ/g,'kappa ').replace(/λ/g,'lambda ');
+function sIndex(){const I=[],add=(t,s,k,fn)=>I.push({t,s,f:fold(t),k:fold(t+' '+s+' '+k),fn});
+  const P={home:'Home',ab:'Antibodies',elisa:'ELISA lab',ana:'ANA patterns',anca:'ANCA patterns',spep:'Protein electrophoresis (SPEP)',comp:'Complement',hs:'Hypersensitivity',pid:'Immunodeficiencies',cases:'Cases',quiz:'Quiz'};
+  Object.entries(P).forEach(([k,n])=>add(n,'Page','',()=>go(k)));
+  ANA.forEach(p=>add(p.name+' ANA',`ANA · ${p.ac}`,[...p.ag,...p.dis].join(' '),()=>{ANA_SEL=p.id;go('ana')}));
+  ANCA.forEach(p=>add(p.name,'ANCA pattern',[p.code,...p.ag,...p.dis].join(' '),()=>{ANCA_SEL=p.id;go('anca')}));
+  IG.forEach(c=>add(c.name,'Antibody class',[c.heavy,c.form,...c.roles,...c.high,...c.low].join(' '),()=>{AB_TAB='classes';AB_CLS=c.id;go('ab')}));
+  PARTS.forEach(p=>add(p.name,'Antibody structure',p.simple,()=>{AB_TAB='structure';AB_PART=p.id;go('ab')}));
+  add('Primary vs secondary response','Antibodies','igm igg memory booster vaccine',()=>{AB_TAB='response';go('ab')});
+  add('Compare the classes','Antibodies','table gamed',()=>{AB_TAB='compare';go('ab')});
+  Object.entries(ELISA).forEach(([k,e])=>add(e.name+' ELISA','ELISA format',e.use+' '+e.signal,()=>{EL_T=k;EL_S=0;go('elisa')}));
+  SPP.forEach(p=>add(p.name,'Electrophoresis',p.simple+' spep serum protein',()=>{SP_P=p.id;go('spep')}));
+  SPM.forEach(m=>add('M-band: '+m.name,'Immunofixation','monoclonal paraprotein myeloma ife',()=>{SP_P='mband';SP_M=m.id;go('spep')}));
+  add('Immunofixation (IFE)','Electrophoresis','paraprotein gel heavy light chain',()=>{SP_P='mband';go('spep')});
+  Object.entries(CPATH).forEach(([k,p])=>add(p.name+' pathway','Complement',p.kw,()=>{CM_P=k;CM_S=0;go('comp')}));
+  Object.values(CC).forEach(c=>add(c.t,'C3 / C4',c.p+' '+c.list.join(' ')+' '+(c.detail||''),()=>{CM_C3=c.c3;CM_C4=c.c4;go('comp');setTimeout(()=>{const el=$('#c34');el&&el.scrollIntoView({block:'start',behavior:REDUCE?'auto':'smooth'})},60)}));
+  HS.forEach(h=>add(`${h.name} hypersensitivity`,h.nick,[h.who,...h.ex].join(' '),()=>{HS_SEL=h.id;go('hs')}));
+  PID.forEach(d=>add(d.name,'Immunodeficiency',[d.short,d.gene].join(' '),()=>{PID_SEL=d.id;go('pid')}));
+  CASES.forEach(c=>add(c.title,`${c.t} case`,c.p,()=>{CS={id:c.id,step:0,ans:[]};go('cases')}));
+  return I}
+function sRun(q){if(!SR.idx)SR.idx=sIndex();const t=fold(q).split(/\s+/).filter(Boolean);
+  if(!t.length)return SR.idx.filter(x=>x.s==='Page');
+  return SR.idx.map(x=>{if(!t.every(w=>x.k.includes(w)))return null;const s=x.f.startsWith(t[0])?0:t.every(w=>x.f.includes(w))?1:2;return [s,x]}).filter(Boolean).sort((a,b)=>a[0]-b[0]||a[1].t.length-b[1].t.length).slice(0,14).map(a=>a[1])}
+function sDraw(){const L=$('#srchList');
+  L.innerHTML=SR.res.length?SR.res.map((r,i)=>`<button type="button" class="sres${i===SR.sel?' on':''}" role="option" aria-selected="${i===SR.sel}" data-si="${i}"><b>${esc(r.t)}</b><small>${esc(r.s)}</small></button>`).join(''):'<div class="sempty">No matches. Try a disease, antigen, test or class.</div>';
+  $$('[data-si]',L).forEach(b=>b.onclick=()=>sPick(+b.dataset.si));const on=$('.sres.on',L);on&&on.scrollIntoView({block:'nearest'})}
+function sPick(i){const r=SR.res[i];if(!r)return;sClose();r.fn()}
+function sOpen(){const p=$('#srch'),h=$('header.top').getBoundingClientRect();p.style.top=(h.bottom+8)+'px';p.style.right=Math.max(12,innerWidth-h.right)+'px';p.hidden=false;SR.open=true;
+  $('#srchBtn').setAttribute('aria-expanded','true');const i=$('#srchIn');i.value='';SR.sel=0;SR.res=sRun('');sDraw();setTimeout(()=>i.focus(),20)}
+function sClose(){$('#srch').hidden=true;SR.open=false;$('#srchBtn').setAttribute('aria-expanded','false')}
+$('#srchBtn').onclick=()=>SR.open?sClose():sOpen();
+$('#srchIn').addEventListener('input',e=>{SR.sel=0;SR.res=sRun(e.target.value);sDraw()});
+$('#srchIn').addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();SR.sel=Math.min(SR.res.length-1,SR.sel+1);sDraw()}else if(e.key==='ArrowUp'){e.preventDefault();SR.sel=Math.max(0,SR.sel-1);sDraw()}else if(e.key==='Enter'){e.preventDefault();sPick(SR.sel)}else if(e.key==='Escape'){sClose();$('#srchBtn').focus()}});
+document.addEventListener('mousedown',e=>{if(SR.open&&!e.target.closest('#srch')&&!e.target.closest('#srchBtn'))sClose()});
+document.addEventListener('keydown',e=>{if(!$('#v3').hidden||!$('#nameDlg').hidden)return;const typing=/input|textarea|select/i.test(e.target.tagName);
+  if((e.key==='/'&&!typing)||((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k')){e.preventDefault();sOpen()}});
+window.addEventListener('resize',()=>{if(SR.open)sClose()});
 
 /* ===================== 3D models: antibodies + ANA ===================== */
 function Builder(){const B={parts:[],labels:[],wob:null,
@@ -1424,14 +2366,118 @@ function buildANA(p){const B=Builder();const R=rng(17+p.id.length*7);
   B.label(first.nuc,tag);B.label(first.nl,'Nucleolus',true);B.label(first.cyto,'Cytoplasm');B.label(mt.plate,'Dividing cell: metaphase plate');
   return B}
 
+
+/* ---------- ANCA in 3D: neutrophils ---------- */
+function neuCell(B,at,rot,pid,fix,R){
+  const M=M4.mul(M4.T(at[0],at[1],at[2]),M4.RZ(rot)),eff=pid==='p'&&fix==='form'?'c':pid;
+  B.mesh(ell(.95,.95,.6,[0,0,0],M),CYT,{a:eff==='c'?.5:.3,inner:'#284b37',shine:20});
+  const LB=[[-.42,-.12,0],[.02,-.38,.05],[.44,-.02,0],[.04,.36,-.04]];
+  const nearL=(p,r)=>LB.some(q=>Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2])<r);
+  const pts=(n,rx,ry,rz,keep)=>{const a=[];let g=0;while(a.length<n&&g<n*40){g++;const p=[(R()*2-1)*rx,(R()*2-1)*ry,(R()*2-1)*rz];if(p[0]**2/rx**2+p[1]**2/ry**2+p[2]**2/rz**2>1)continue;if(keep&&!keep(p))continue;a.push(p)}return a};
+  const dots=(arr,r,col,o)=>{if(arr.length)B.mesh(merge(...arr.map(p=>ell(r,r,r,p,M))),col,Object.assign({clip:false,shine:50,tx:0},o||{}))};
+  const lobeCol={c:'#06120b',p:'#1b4a2c',x:'#123321',ana:fix==='eth'?G3:'#2f7a4a'}[eff];
+  B.mesh(merge(...LB.map(p=>ell(.26,.21,.2,p,M)),xform(tube(LB,.075,8,true),M)),lobeCol,{shine:eff==='ana'?60:25,tx:.5});
+  if(eff==='c'){dots(pts(240,.9,.9,.55,p=>!nearL(p,.34)),.024,G3);dots(pts(70,.45,.45,.3,p=>!nearL(p,.3)),.024,G3)}
+  if(eff==='p'){B.mesh(merge(...LB.map(p=>ell(.31,.26,.25,p,M))),G3,{a:.5,inner:G3,shine:70});dots(pts(60,.8,.8,.45,p=>nearL(p,.42)&&!nearL(p,.3)),.022,G3)}
+  if(eff==='x')B.mesh(merge(...LB.map(p=>ell(.37,.31,.3,p,M))),G3,{a:fix==='eth'?.32:.18,inner:G3,shine:40});
+  return {lobe:mp(M,[LB[2][0]+.24,LB[2][1],.2]),cyto:mp(M,[.62,-.6,.25])}}
+function lymCell(B,at,pid,fix){const M=M4.T(at[0],at[1],at[2]);
+  B.mesh(ell(.5,.5,.42,[0,0,0],M),CYT,{a:.3,inner:'#284b37'});
+  B.mesh(ell(.4,.4,.34,[0,0,0],M),pid==='ana'?(fix==='eth'?G3:'#2f7a4a'):'#06120b',{shine:pid==='ana'?60:20,tx:.5,clip:false});
+  return mp(M,[.38,.3,.3])}
+function buildANCA(p){const B=Builder(),R=rng(31+p.id.length*5),f=ANCA_FIX;
+  const L=[[-1.3,.95,.2],[1.2,1.05,-.3],[-1.2,-1.05,.4],[1.25,-.95,-.2]];let first=null;
+  L.forEach((at,i)=>{const r=neuCell(B,at,i*.8,p.id,f,R);if(!i)first=r});
+  const ly=lymCell(B,[0,0,0],p.id,f);
+  B.label(first.lobe,ANCA_TAG(p.id,f));B.label(first.cyto,'Cytoplasm with granules');B.label(mp(M4.T(1.2,1.05,-.3),[-.45,-.15,.25]),'Nuclear lobes');
+  B.label(ly,p.id==='ana'?'Lymphocyte nucleus stains too':'Lymphocyte: ANCA does not stain it');return B}
+
+
+/* ---------- Hypersensitivity in 3D ---------- */
+function rotTo(n){n=V3.nrm(n);const c=n[1];if(c>.9999)return M4.id();if(c<-.9999)return M4.RZ(Math.PI);
+  const ax=V3.nrm(V3.cross([0,1,0],n)),s=Math.sqrt(1-c*c),t=1-c,[x,y,z]=ax,m=M4.id();
+  m[0]=t*x*x+c;m[1]=t*x*y+s*z;m[2]=t*x*z-s*y;m[4]=t*x*y-s*z;m[5]=t*y*y+c;m[6]=t*y*z+s*x;m[8]=t*x*z+s*y;m[9]=t*y*z-s*x;m[10]=t*z*z+c;return m}
+/* one Y antibody (stem from the base along +y), pushed into body/tip arrays */
+function yPush(body,tips,M,s){const S=M4.mul(M,M4.S(s||1));
+  body.push(xform(tube([[0,0,0],[0,.3,0]],.045,8,true),S),xform(tube([[0,.3,0],[-.17,.5,0]],.04,8,true),S),xform(tube([[0,.3,0],[.17,.5,0]],.04,8,true),S));
+  tips.push(ell(.055,.055,.055,[-.17,.5,0],S),ell(.055,.055,.055,[.17,.5,0],S));return [mp(S,[-.17,.5,0]),mp(S,[.17,.5,0]),mp(S,[0,.2,0])]}
+function spiky(B,at,r,col,anim){const g=[ell(r,r,r,at)];for(let i=0;i<14;i++){const u=i/14*TAU,v=Math.acos(1-2*((i*.618)%1)),d=[Math.sin(v)*Math.cos(u),Math.cos(v),Math.sin(v)*Math.sin(u)];
+  g.push(tube([V3.add(at,V3.k(d,r*.8)),V3.add(at,V3.k(d,r*1.55))],r*.18,6,true))}B.mesh(merge(...g),col,{shine:40,clip:false,anim})}
+const HS3=[
+ {id:'I',name:'Type I · mast cell',sub:'IgE on FcεRI · allergen cross-links two IgE · degranulation',col:'#b8901a',build(){
+   const B=Builder(),R=rng(41),EX=1.35,EY=1,EZ=1;
+   B.mesh(sphere(EX,EY,EZ,34,24,d=>1+.035*Math.sin(d[0]*7)*Math.cos(d[2]*6)),'#b78bd8',{a:.42,inner:'#d8c0f0',shine:30});
+   B.mesh(ell(.42,.34,.32,[-.25,-.3,0]),'#6d4a9a',{inner:'#8a64b8',shine:30});
+   const gr=[];for(let k=0;k<70;k++){const p=[(R()*2-1)*1.1,(R()*2-1)*.8,(R()*2-1)*.8];if((p[0]/1.15)**2+(p[1]/.82)**2+(p[2]/.82)**2>1)continue;if(Math.hypot((p[0]+.25)/.5,(p[1]+.3)/.42,p[2]/.4)<1)continue;gr.push(ell(.075,.075,.075,p))}
+   B.mesh(merge(...gr),'#5b2f86',{shine:60,tx:0});
+   const body=[],tips=[],T={};
+   [[-.95,0],[-.48,0],[0,0],[.48,0],[.95,0],[-.6,.55],[.6,.55],[-.3,-.55],[.3,-.55]].forEach(([x,z],i)=>{const y=Math.sqrt(Math.max(.02,1-(x/EX)**2-(z/EZ)**2))*EY,n=[x/EX/EX,y/EY/EY,z/EZ/EZ];
+     T[i]=yPush(body,tips,M4.mul(M4.T(x,y-.02,z),rotTo(n)),.85)});
+   B.mesh(merge(...body),'#b8901a',{shine:50,clip:false});B.mesh(merge(...tips),'#e0598a',{clip:false});
+   const a1=V3.add(V3.k(V3.add(T[1][1],T[2][0]),.5),[0,.1,0]),a2=V3.add(V3.k(V3.add(T[3][1],T[4][0]),.5),[0,.1,0]);
+   spiky(B,a1,.13,'#e45b6e');spiky(B,a2,.13,'#e45b6e');
+   const out=[];for(let k=0;k<16;k++)out.push(ell(.06,.06,.06,[.9+R()*.8,.7+R()*.7,(R()*2-1)*.5]));
+   B.mesh(merge(...out),'#8a4fb0',{clip:false,shine:60,tx:0,anim:t=>M4.T(.12*Math.sin(t),(t*.22)%.7,0)});
+   B.label(a1,'Allergen cross-links two IgE');B.label(T[0][2],'IgE on FcεRI');B.label([1.5,1.4,.3],'Histamine, tryptase, leukotrienes');
+   B.label([.3,-1.0,.5],'Mast cell');B.label([.35,.2,.3],'Granules full of histamine',true);B.label([-.25,-.3,.35],'Nucleus',true);return B}},
+ {id:'II',name:'Type II · red cell',sub:'IgG binds the cell · complement MAC · macrophage Fc receptors',col:'#d24a5c',build(){
+   const B=Builder(),Rr=1.1,prof=[];
+   for(let i=0;i<=24;i++){const u=i/24*Math.PI/2,x=Math.sin(u),h=.62*Math.sqrt(Math.max(0,1-x*x))*(.21+2*x*x-1.12*x**4);prof.push([x*Rr,h/2+.02])}
+   for(let i=24;i>=0;i--){const u=i/24*Math.PI/2,x=Math.sin(u),h=.62*Math.sqrt(Math.max(0,1-x*x))*(.21+2*x*x-1.12*x**4);prof.push([x*Rr,-h/2-.02])}
+   const D=M4.RX(Math.PI/2);B.mesh(xform(lathe(prof,48),D),'#e45b72',{shine:45,tx:.3,inner:'#f2a0ae'});
+   const body=[],tips=[];let rimY=null;
+   for(let k=0;k<12;k++){const f=k/12*TAU;if(k===3||k===10)continue;const n=[Math.cos(f),Math.sin(f),0];const r=yPush(body,tips,M4.mul(M4.T(n[0]*Rr*.98,n[1]*Rr*.98,0),rotTo(n)),.7);if(k===2)rimY=r[2]}
+   [[.45,.2],[-.3,.45],[-.2,-.5],[.5,-.35]].forEach(([x,y])=>yPush(body,tips,M4.mul(M4.T(x,y,.17),rotTo([0,0,1])),.6));
+   B.mesh(merge(...body),'#2a8a84',{shine:50,clip:false});B.mesh(merge(...tips),'#e0598a',{clip:false});
+   const ring=[[.07,0],[.12,0],[.12,.2],[.07,.2],[.07,0]],macs=[];[3,10].forEach(k=>{const f=k/12*TAU,n=[Math.cos(f),Math.sin(f),0];macs.push(xform(lathe(ring,20),M4.mul(M4.T(n[0]*Rr*.96,n[1]*Rr*.96,0),rotTo(n))))});
+   B.mesh(merge(...macs),'#f2b85a',{shine:50,clip:false});
+   B.mesh(xform(sphere(.78,.7,.62,28,18,d=>1+.09*Math.sin(d[0]*5+1)*Math.cos(d[1]*4)),M4.T(2.25,-.25,0)),'#aab6c2',{a:.55,inner:'#cdd6de'});
+   B.mesh(ell(.32,.22,.22,[2.3,-.2,0]),'#5a6f88',{inner:'#7b8ea6'});
+   B.mesh(tube([[1.62,-.05,0],[1.38,.12,.02],[1.2,.3,.05]],t=>.17-.1*t,10,true),'#aab6c2',{a:.75,clip:false});
+   const f3=3/12*TAU;B.label([Math.cos(f3)*1.25,Math.sin(f3)*1.25,.1],'MAC pore (complement)');B.label(rimY||[1,.5,0],'IgG bound to the cell');
+   B.label([-.6,-.75,.25],'Red cell');B.label([2.4,.45,.3],'Macrophage (Fc receptors)');B.label([2.3,-.2,.25],'Nucleus',true);return B}},
+ {id:'III',name:'Type III · immune complexes',sub:'Antigen–antibody complexes deposit in a vessel wall · complement · neutrophils',col:'#8a4fb0',build(){
+   const B=Builder(),R=rng(7),V=M4.RZ(Math.PI/2);
+   B.mesh(xform(lathe([[1,-2.4],[1,2.4]],44),V),'#f2b4c0',{a:.35,inner:'#f7d0d8',shine:20});
+   B.mesh(xform(lathe([[1.14,-2.4],[1.14,2.4]],44),V),'#e8909f',{a:.22,inner:'#f2b4c0',shine:20});
+   const cx=(arr,tps,c,s)=>{tps.push(ell(.11*s,.11*s,.11*s,c));for(let k=0;k<4;k++){const u=k/4*TAU+.4,n=[Math.cos(u),Math.sin(u),(k%2?.4:-.4)];yPush(arr,tps,M4.mul(M4.T(...V3.add(c,V3.k(V3.nrm(n),.09*s))),rotTo(n)),.42*s)}};
+   const dep=[],dt=[];[[-1.5,.15],[-.7,-.3],[.15,.2],[1.0,-.15],[1.75,.25]].forEach(([x,z])=>cx(dep,dt,[x,-.86,z],1));
+   B.mesh(merge(...dep),'#8a4fb0',{shine:40,clip:false});B.mesh(merge(...dt),'#e8903c',{clip:false});
+   const fl=[],ft=[];[[-1.3,.35,.1],[-.2,.55,-.3],[.9,.3,.35],[-.8,.05,-.4]].forEach(c=>cx(fl,ft,c,.9));
+   const drift=t=>M4.T(((t*.35)%1.6)-.8,.05*Math.sin(t*2),0);
+   B.mesh(merge(...fl),'#8a4fb0',{shine:40,clip:false,anim:drift});B.mesh(merge(...ft),'#e8903c',{clip:false,anim:drift});
+   const sp=[];for(let k=0;k<26;k++)sp.push(ell(.035,.035,.035,[-1.9+R()*3.8,-.72+R()*.18,(R()*2-1)*.45]));B.mesh(merge(...sp),'#e8c23a',{clip:false,shine:80,tx:0});
+   B.mesh(ell(.34,.3,.3,[.62,-.45,-.1]),'#f7e1ea',{a:.7,inner:'#fbeef3'});
+   B.mesh(merge(ell(.09,.08,.08,[.52,-.4,0]),ell(.09,.08,.08,[.64,-.36,.05]),ell(.09,.08,.08,[.74,-.46,0])),'#7a4fb0',{clip:false});
+   B.label([0,1.15,.4],'Blood vessel wall');B.label([-.2,.75,-.3],'Immune complexes in the blood');B.label([-1.5,-.95,.3],'Deposited in the wall');
+   B.label([1.4,-.7,.4],'Complement used up (low C3, C4)');B.label([.62,-.2,0],'Neutrophil drawn in by C5a');return B}},
+ {id:'IV',name:'Type IV · T cell + macrophage',sub:'Th1 cell sees antigen on MHC II · IFN-γ activates the macrophage · 48–72 h',col:'#5a6fb8',build(){
+   const B=Builder(),R=rng(13),TC=[-1.05,0,0];
+   B.mesh(ell(.72,.72,.72,TC),'#8fa7e6',{a:.6,inner:'#c7d4f6',shine:40});
+   B.mesh(ell(.55,.55,.55,TC),'#2e4a9a',{inner:'#4a68b8',shine:30});
+   const mv=[];for(let k=0;k<44;k++){const u=R()*TAU,v=Math.acos(2*R()-1),d=[Math.sin(v)*Math.cos(u),Math.cos(v),Math.sin(v)*Math.sin(u)];if(d[0]>.75)continue;mv.push(tube([V3.add(TC,V3.k(d,.7)),V3.add(TC,V3.k(d,.86))],.025,6,true))}
+   B.mesh(merge(...mv),'#3d5fb0',{clip:false});
+   const MC=[1.05,0,0];B.mesh(xform(sphere(1,.9,.85,32,22,d=>1+.08*Math.sin(d[1]*5)*Math.cos(d[2]*4+1)),M4.T(...MC)),'#aab6c2',{a:.5,inner:'#cdd6de'});
+   B.mesh(xform(sphere(.42,.3,.3,22,14,d=>1-.25*Math.max(0,d[0])),M4.T(1.3,.1,0)),'#5a6f88',{inner:'#7b8ea6'});
+   const vac=[];for(let k=0;k<7;k++)vac.push(ell(.08,.08,.08,[1.0+R()*.6,-.5+R()*.3,(R()*2-1)*.4]));B.mesh(merge(...vac),'#e8edf2',{a:.8,clip:true});
+   const mhc=[],ag=[],tcr=[];[-.28,0,.28].forEach(y=>{mhc.push(tube([[.1,y,0],[-.12,y,0]],.035,8,true));ag.push(ell(.07,.07,.07,[-.17,y,0]));tcr.push(tube([[-.33,y,0],[-.24,y,0]],.03,8,true))});
+   B.mesh(merge(...mhc),'#7d8d9c',{clip:false});B.mesh(merge(...ag),'#e08a3c',{clip:false});B.mesh(merge(...tcr),'#3d5fb0',{clip:false});
+   const cy=[];for(let k=0;k<14;k++)cy.push(ell(.045,.045,.045,[-.35+R()*.3,(R()*2-1)*.55,(R()*2-1)*.45]));
+   B.mesh(merge(...cy),'#4a7be0',{clip:false,shine:70,tx:0,anim:t=>M4.T((t*.3)%.55,0,0)});
+   B.label([-1.2,.85,.2],'CD4 T cell (Th1)');B.label([1.4,.85,.3],'Macrophage');B.label([-.17,.28,.1],'Antigen on MHC class II');
+   B.label([0,-.6,.4],'IFN-γ activates the macrophage');B.label([-1.05,0,.4],'Nucleus',true);B.label([1.3,.1,.25],'Macrophage nucleus',true);return B}}
+];
+
 /* ---------- full-screen viewer (MicroSight style) ---------- */
 let V3V=null;const V3S={kind:null,i:0};
+const LIST3=k=>k==='ab'?AB3:k==='hs'?HS3:k==='anca'?ANCA:ANA;
 function open3D(kind,i){V3S.kind=kind;V3S.i=i;const m=$('#v3');m.hidden=false;syncDragHint();document.body.style.overflow='hidden';
   if(!V3V){V3V=viewer3D($('#v3c'),$('#v3l'));if(!V3V){$('#v3l').innerHTML='<p style="padding:40px;text-align:center">This browser could not start 3D graphics (WebGL is off or unsupported).</p>'}}
-  const list=kind==='ab'?AB3:ANA,o=list[i];
-  $('#v3').style.setProperty('--el',kind==='ab'?o.col:G3);$('#v3t').textContent=kind==='ab'?o.name:`${o.name} ANA`;
-  $('#v3s').textContent=kind==='ab'?o.sub:`${o.ac} · ${o.ag.slice(0,3).join(', ')} · HEp-2 cells`;$('#v3').classList.toggle('fluo',kind==='ana');drawStars();
-  if(V3V){V3D.open=true;V3V.load(kind==='ab'?o.build():buildANA(o));if(kind==='ana'){V3V.st.pitch=-.55;V3V.st.dist*=.72}V3V.start();syncV3()}
+  const list=LIST3(kind),o=list[i];
+  const plain=kind==='ab'||kind==='hs';
+  $('#v3').style.setProperty('--el',plain?o.col:G3);$('#v3t').textContent=plain||kind==='anca'?o.name:`${o.name} ANA`;
+  $('#v3s').textContent=plain?o.sub:kind==='anca'?`${ANCA_FIX==='eth'?'Ethanol':'Formalin'}-fixed neutrophils · ${o.ag[0]}`:`${o.ac} · ${o.ag.slice(0,3).join(', ')} · HEp-2 cells`;$('#v3').classList.toggle('fluo',!plain);drawStars();
+  if(V3V){V3D.open=true;V3V.load(plain?o.build():kind==='anca'?buildANCA(o):buildANA(o));if(!plain){V3V.st.pitch=-.55;V3V.st.dist*=.72}V3V.start();syncV3()}
   setTimeout(()=>$('#v3close').focus(),50)}
 function close3D(){$('#v3').hidden=true;V3D.open=false;document.body.style.overflow=''}
 function syncV3(){if(!V3V)return;const st=V3V.st;$$('[data-v3]').forEach(b=>{const k=b.dataset.v3;if(k in{spin:1,cut:1,lab:1,motion:1})b.setAttribute('aria-pressed',k==='spin'?st.spin:k==='cut'?st.cut:k==='lab'?st.lab:st.motion)})}
@@ -1440,9 +2486,9 @@ function drawStars(){const c=$('#v3stars');const w=innerWidth,h=innerHeight;if(c
 $('#v3close').onclick=close3D;
 document.addEventListener('keydown',e=>{if(!$('#v3').hidden){if(e.key==='Escape')close3D();if(e.key==='ArrowRight')$('[data-v3="next"]').click();if(e.key==='ArrowLeft')$('[data-v3="prev"]').click()}});
 $$('[data-v3]').forEach(b=>b.onclick=()=>{if(!V3V)return;const st=V3V.st,k=b.dataset.v3;
-  if(k==='spin')st.spin=!st.spin;else if(k==='cut'){st.cut=!st.cut;if(st.cut)st.lab=true}else if(k==='lab')st.lab=!st.lab;else if(k==='motion')st.motion=!st.motion;else if(k==='reset'){V3V.reset();if(V3S.kind==='ana'){st.pitch=-.55;st.dist*=.72}}
-  else{const list=V3S.kind==='ab'?AB3:ANA;const n=(V3S.i+(k==='next'?1:-1)+list.length)%list.length;open3D(V3S.kind,n);
-    if(V3S.kind==='ana'){ANA_SEL=ANA[n].id;if(cur==='ana')R.ana()}else if(n>0){AB_CLS=AB3[n].id;if(cur==='ab'&&AB_TAB==='classes')R.ab()}}
+  if(k==='spin')st.spin=!st.spin;else if(k==='cut'){st.cut=!st.cut;if(st.cut)st.lab=true}else if(k==='lab')st.lab=!st.lab;else if(k==='motion')st.motion=!st.motion;else if(k==='reset'){V3V.reset();if(V3S.kind==='ana'||V3S.kind==='anca'){st.pitch=-.55;st.dist*=.72}}
+  else{const list=LIST3(V3S.kind);const n=(V3S.i+(k==='next'?1:-1)+list.length)%list.length;open3D(V3S.kind,n);
+    if(V3S.kind==='ana'){ANA_SEL=ANA[n].id;if(cur==='ana')R.ana()}else if(V3S.kind==='anca'){ANCA_SEL=ANCA[n].id;if(cur==='anca')R.anca()}else if(V3S.kind==='hs'){HS_SEL=HS3[n].id;if(cur==='hs')R.hs()}else if(n>0){AB_CLS=AB3[n].id;if(cur==='ab'&&AB_TAB==='classes')R.ab()}}
   syncV3()});
 
 /* drag hint: once a day, gone once the user drags, zooms or switches */
@@ -1453,7 +2499,7 @@ $$('[data-v3="prev"],[data-v3="next"]').forEach(b=>b.addEventListener('click',dr
 document.addEventListener('keydown',e=>{if(!$('#v3').hidden&&(e.key==='ArrowLeft'||e.key==='ArrowRight'))dragDone()});
 
 /* ===================== boot ===================== */
-$('#march').innerHTML=Array(4).fill(['g','ag','m','hep','a','plate','e','d'].map(k=>TOON[k]()).join('')).join('');
+$('#march').innerHTML=Array(4).fill(['g','ag','m','hep','a','plate','e','d','neu','mac','gel','mast','tcell'].map(k=>TOON[k]()).join('')).join('');$('#march').style.animationDuration='130s';
 applyTheme();applyLevel();syncName();
 let start='home';try{start=location.hash.slice(1)||store.get('tab','home')}catch(e){start=store.get('tab','home')}
 go(R[start]?start:'home',{noscroll:true});
@@ -1462,5 +2508,21 @@ let rz;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#nameDlg').hidden=true});
 
 </script>
+<script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){window.addEventListener('load',()=>navigator.serviceWorker&&navigator.serviceWorker.getRegistration('/sw.js').catch(()=>{}))}</script>
+<a class="labhub-home" href="./index.html" aria-label="Back to Lab Hub" title="Lab Hub"><img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect x=%222%22 y=%222%22 width=%2296%22 height=%2296%22 rx=%2222%22 fill=%22%23fff%22/%3E%3Crect x=%2218%22 y=%2218%22 width=%2229%22 height=%2229%22 rx=%228%22 fill=%22%23e07c8c%22/%3E%3Crect x=%2253%22 y=%2218%22 width=%2229%22 height=%2229%22 rx=%228%22 fill=%22%236b4bb8%22/%3E%3Crect x=%2218%22 y=%2253%22 width=%2229%22 height=%2229%22 rx=%228%22 fill=%22%232f8f8a%22/%3E%3Crect x=%2253%22 y=%2253%22 width=%2229%22 height=%2229%22 rx=%228%22 fill=%22%23c9a12a%22/%3E%3C/svg%3E" alt=""></a>
+<style>.labhub-home{position:fixed;z-index:55;left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));width:40px;height:40px;border-radius:13px;transition:transform .25s,opacity .25s!important;display:grid;place-items:center;background:rgba(255,255,255,.92);border:1px solid rgba(28,44,60,.18);box-shadow:0 6px 18px -6px rgba(28,44,60,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:transform .2s}
+.labhub-home:active{transform:scale(.92)}.labhub-home img{width:27px;height:27px;display:block}
+html.dk .labhub-home{background:rgba(30,41,52,.92);border-color:rgba(255,255,255,.18)}
+@media print{.labhub-home{display:none}}
+.refcard{width:min(560px,100%);max-height:calc(100dvh - 40px);overflow:auto}
+.refhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.refhead h2{margin:0}
+.refs{margin:0;padding-left:20px;display:grid;gap:8px;font-size:14px;color:var(--ink-2);line-height:1.45}
+.refcard .refnote{margin:14px 0 0!important;padding-top:12px;border-top:1px dashed var(--line-2);font-size:13px;color:var(--muted)}
+</style>
+<script>(function(){var b=document.querySelector(".labhub-home");if(!b)return;var se=document.scrollingElement||document.documentElement,y=se.scrollTop,t;function set(h){b.style.opacity=h?"0":"1";b.style.pointerEvents=h?"none":"";b.style.transform=h?"translateY(16px)":""}function upd(){var ny=se.scrollTop;if(ny<120)set(false);else if(ny>y+4)set(true);else if(ny<y-4)set(false);y=ny}addEventListener("scroll",function(){if(!t)t=requestAnimationFrame(function(){t=0;upd()})},{passive:true,capture:true})})();</script><script>(function(){var d=document.getElementById('refDlg'),b=document.getElementById('refBtn');if(!d||!b)return;
+function open(){d.hidden=false;setTimeout(function(){var c=d.querySelector('[data-refclose]');c&&c.focus()},30)}function close(){d.hidden=true;b.focus()}
+b.addEventListener('click',open);d.addEventListener('click',function(e){if(e.target===d||e.target.closest('[data-refclose]'))close()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!d.hidden){e.stopPropagation();close()}},true)})();</script>
 </body>
 </html>

@@ -154,7 +154,7 @@ a.app:hover .alogo{transform:rotate(8deg) scale(1.06)}
 .crew{display:flex;flex-direction:column;min-height:0}
 .crewh{display:flex;align-items:baseline;gap:10px}
 .crewh .hint{margin-left:auto;font:500 12px var(--f-mono);color:var(--muted)}
-.stage{position:relative;flex:1 1 auto;min-height:128px;display:flex;align-items:flex-end;justify-content:space-around;gap:4px;padding:40px 4px 2px}
+.stage{position:relative;flex:1 1 auto;min-height:150px;display:flex;align-items:flex-end;justify-content:space-around;gap:4px;padding:52px 4px 2px}
 .ground{position:absolute;left:0;right:0;bottom:22px;border-top:2px dashed var(--line-2);opacity:.8;z-index:0}
 .mate{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:2px;width:clamp(56px,15%,88px);border:0;background:none;padding:0;cursor:pointer;text-decoration:none;color:var(--ink-2);animation:mbob 2.8s ease-in-out infinite}
 .mate svg{width:100%;height:auto;overflow:visible;transition:transform .3s cubic-bezier(.34,1.6,.5,1)}
@@ -316,11 +316,34 @@ footer{margin-top:auto;padding-top:26px}
   .farr.prev{left:14px}.farr.next{right:14px}
   .crewh{flex-direction:column;gap:2px}.crewh .hint{margin-left:0}
   .mate .nm{display:none}
-  .stage{min-height:150px}
+  .stage{min-height:0;padding-top:58px}
+  .crew{min-height:0}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* greeting mascot (phones): lab-coat buddy waving hello */
+.hmascot{display:none}
+@media (max-width:640px){
+  .hero{position:relative;padding-right:112px!important;min-height:156px!important}
+  .hero h2{overflow-wrap:break-word;hyphens:auto}
+  .hero h2.long{font-size:clamp(22px,6.4vw,28px)}
+  .hmascot{display:block;position:absolute;right:8px;top:50%;width:100px;transform:translateY(-50%);pointer-events:none}
+  .hmascot svg{width:100%;height:auto;display:block;overflow:visible}
+  .hmascot *{transform-box:fill-box}
+  .hm-bob{animation:hmBob 2.6s ease-in-out infinite}
+  .hm-shd{transform-origin:center;animation:hmShd 2.6s ease-in-out infinite}
+  .hm-eyes{transform-origin:center;animation:hmBlink 4.2s infinite}
+  .hm-wave{transform-origin:0% 100%;animation:hmWave 1.2s ease-in-out infinite}
+  .hm-gog{animation:hmGog 4s ease-in-out infinite}
+}
+@keyframes hmBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes hmShd{50%{transform:scaleX(.9);opacity:.75}}
+@keyframes hmBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes hmWave{0%,100%{transform:rotate(0)}50%{transform:rotate(-22deg)}}
+@keyframes hmGog{0%,70%,100%{transform:translateY(0)}80%,90%{transform:translateY(12px)}}
+@media (prefers-reduced-motion:reduce){.hmascot *{animation:none!important}}
 </style>
-</head>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png"><meta name="theme-color" content="#e9ebee" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#1e2934" media="(prefers-color-scheme: dark)"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Lab Hub"><meta name="apple-mobile-web-app-status-bar-style" content="default"><script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script></head>
 <body>
 <div class="wrap">
   <header class="top">
@@ -339,6 +362,15 @@ footer{margin-top:auto;padding-top:26px}
         <h2 id="heroName">Welcome to Lab Hub</h2>
         
       </div>
+      <div class="hmascot" aria-hidden="true"><svg viewBox="0 0 120 130"><ellipse class="hm-shd" cx="60" cy="124" rx="30" ry="4.5" fill="rgba(28,44,60,.16)"/><g class="hm-bob">
+<path d="M34 120V84q0-16 26-16t26 16v36z" fill="#fbfdff" stroke="#c9d3dc" stroke-width="2"/>
+<path d="M60 70v50" stroke="#c9d3dc" stroke-width="1.6"/><path d="M52 70l8 12 8-12" fill="#7cc4e8"/>
+<circle cx="47" cy="98" r="1.6" fill="#9fb0bf"/><circle cx="47" cy="108" r="1.6" fill="#9fb0bf"/><rect x="64" y="88" width="10" height="7" rx="1.5" fill="#e0598a"/>
+<g class="hm-wave"><path d="M84 86q12-8 14-22" stroke="#fbfdff" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M84 86q12-8 14-22" stroke="#c9d3dc" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".6"/><circle cx="98.5" cy="61" r="5.5" fill="#f2c9a8"/></g>
+<g><rect x="22" y="86" width="20" height="26" rx="3" fill="#c9a87a"/><rect x="25" y="90" width="14" height="19" rx="1.5" fill="#fff"/><rect x="28" y="84" width="8" height="5" rx="1.5" fill="#7d8d9c"/><path d="M28 95h8M28 99h8M28 103h5" stroke="#9fb0bf" stroke-width="1.4" stroke-linecap="round"/><path d="M34 112q-2-4 2-7" stroke="#fbfdff" stroke-width="7" fill="none" stroke-linecap="round"/></g>
+<circle cx="60" cy="46" r="24" fill="#f2c9a8"/><path d="M36 42q2-22 24-22t24 22q-8-10-24-10t-24 10z" fill="#4b3a2f"/>
+<g class="hm-gog"><rect x="41" y="26" width="16" height="11" rx="5.5" fill="#bfe6f5" stroke="#3b6a94" stroke-width="2.4"/><rect x="63" y="26" width="16" height="11" rx="5.5" fill="#bfe6f5" stroke="#3b6a94" stroke-width="2.4"/><path d="M57 31h6" stroke="#3b6a94" stroke-width="2.4"/></g>
+<g class="hm-eyes"><ellipse cx="54" cy="48" rx="2.3" ry="3" fill="#1d2b3a"/><ellipse cx="66" cy="48" rx="2.3" ry="3" fill="#1d2b3a"/><circle cx="54.8" cy="46.8" r="0.85" fill="#fff"/><circle cx="66.8" cy="46.8" r="0.85" fill="#fff"/></g><ellipse cx="50" cy="52.5" rx="3" ry="1.8" fill="#ff8fb0" opacity=".6"/><ellipse cx="70" cy="52.5" rx="3" ry="1.8" fill="#ff8fb0" opacity=".6"/><path d="M56 52.5q4 3.6 8 0" stroke="#1d2b3a" stroke-width="1.7" fill="none" stroke-linecap="round"/></g></svg></div>
       <div class="orbit" id="orbit" aria-hidden="true"><div class="ring"></div></div>
     </section>
 
@@ -365,7 +397,7 @@ footer{margin-top:auto;padding-top:26px}
   </main>
 
   <footer>
-    <div class="foot"><img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect x=%222%22 y=%222%22 width=%2296%22 height=%2296%22 rx=%2222%22 fill=%22%23fff%22/%3E%3Crect x=%2218%22 y=%2218%22 width=%2229%22 height=%2229%22 rx=%228%22 fill=%22%23e07c8c%22/%3E%3Crect x=%2253%22 y=%2218%22 width=%2229%22 height=%2229%22 rx=%228%22 fill=%22%236b4bb8%22/%3E%3Crect x=%2218%22 y=%2253%22 width=%2229%22 height=%2229%22 rx=%228%22 fill=%22%232f8f8a%22/%3E%3Crect x=%2253%22 y=%2253%22 width=%2229%22 height=%2229%22 rx=%228%22 fill=%22%23c9a12a%22/%3E%3C/svg%3E" alt=""><div><b>Lab Hub</b><br>Keep this file in the same folder as your apps.</div><span class="r" id="footStat"></span></div>
+    <div class="foot"><img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect x=%222%22 y=%222%22 width=%2296%22 height=%2296%22 rx=%2222%22 fill=%22%23fff%22/%3E%3Crect x=%2218%22 y=%2218%22 width=%2229%22 height=%2229%22 rx=%228%22 fill=%22%23e07c8c%22/%3E%3Crect x=%2253%22 y=%2218%22 width=%2229%22 height=%2229%22 rx=%228%22 fill=%22%236b4bb8%22/%3E%3Crect x=%2218%22 y=%2253%22 width=%2229%22 height=%2229%22 rx=%228%22 fill=%22%232f8f8a%22/%3E%3Crect x=%2253%22 y=%2253%22 width=%2229%22 height=%2229%22 rx=%228%22 fill=%22%23c9a12a%22/%3E%3C/svg%3E" alt=""><div><b>Lab Hub</b><br>All your lab apps in one place.</div><span class="r" id="footStat"></span></div>
   </footer>
 </div>
 
@@ -397,9 +429,9 @@ const APPS=[
   chips:['Atlas','Viruses','AST','ID key','Cases'],
   tabs:{home:'Home',atlas:'Atlas',vir:'Viruses',ast:'AST',inf:'Infections',idkey:'ID key',compare:'Compare',lab:'Lab',cfu:'Colony count',report:'Report',cases:'Cases',quiz:'Quiz'}},
  {id:'imm',name:'ImmunoSight',file:'ImmunoSight.html',pre:'ims.',sub:'Immunology',c:'--c-imm',
-  desc:'Antibody structure and classes, an ELISA lab you run step by step, 10 ANA patterns, cases and a quiz.',
-  chips:['Antibodies','ELISA lab','ANA patterns','Cases','Quiz'],
-  tabs:{home:'Home',ab:'Antibodies',elisa:'ELISA lab',ana:'ANA patterns',cases:'Cases',quiz:'Quiz'}},
+  desc:'Antibodies, ELISA, ANA and ANCA patterns, protein electrophoresis, complement, hypersensitivity and immunodeficiencies, with cases and a quiz.',
+  chips:['Antibodies','ELISA lab','ANA','ANCA','SPEP','Complement'],
+  tabs:{home:'Home',ab:'Antibodies',elisa:'ELISA lab',ana:'ANA patterns',anca:'ANCA',spep:'SPEP',comp:'Complement',hs:'Hypersensitivity',pid:'Deficiencies',cases:'Cases',quiz:'Quiz'}},
  {id:'pt',name:'Periodic Table',file:'Periodic_Table.html',pre:'ptl.',sub:'Chemistry',c:'--c-pt',
   desc:'All 118 elements with 3D atoms, periodic trends, a molar mass calculator and solution prep.',
   chips:['Explorer','Trends','Molar mass','Quiz'],
@@ -472,7 +504,7 @@ function progress(a){
   const tab=LS.get(a.pre+'tab',null); if(tab&&a.tabs[tab])out.last=a.tabs[tab];
   if(a.id==='cell'){const d=LS.get('cs.casesDone',null);if(d)out.cases=Object.keys(d).length;out.total=65}
   if(a.id==='micro'){const d=LS.get('ms_cdone',null);if(d&&d.length)out.cases=d.length;out.total=47;const sn=LS.get('ms_seen',null);if(sn&&sn.length)out.seen=sn.length;const qb=LS.get('ms_qbest',0);if(qb)out.best=qb}
-  if(a.id==='imm'){const d=LS.get('ims.cdone',null);if(d)out.cases=Object.keys(d).length;out.total=16;const qb=LS.get('ims.qbest',0);if(qb)out.best=qb}
+  if(a.id==='imm'){const d=LS.get('ims.cdone',null);if(d)out.cases=Object.keys(d).length;out.total=32;const qb=LS.get('ims.qbest',0);if(qb)out.best=qb}
   if(a.id==='chem'){const d=LS.get('chs.done',null);if(d)out.cases=Object.keys(d).length;out.total=74}
   if(a.id==='pt'){const b=LS.get('ptl.best',null);if(b)out.best=b}
   return out;
@@ -608,12 +640,13 @@ function renderCrew(){
 function speak(){
   const st=$('#stage'),mates=[...st.querySelectorAll('.mate')];if(!mates.length)return;
   const a=APPS[CI%APPS.length],m=mates[CI%mates.length],L=LINES[a.id];
+  const _bd=(m.querySelector('svg .body')||m.querySelector('svg')).getBoundingClientRect(),_st=st.getBoundingClientRect(),_bodyTop=_bd.top-_st.top;
   mates.forEach(x=>x.classList.toggle('talk',x===m));
   const say=$('#say');say.classList.remove('on');
   setTimeout(()=>{say.textContent=L[Math.floor(CI/APPS.length)%L.length];
     const sr=st.getBoundingClientRect(),mr=m.getBoundingClientRect(),w=say.offsetWidth;
     let x=mr.left-sr.left+mr.width/2-w/2;x=Math.max(4,Math.min(sr.width-w-4,x));
-    say.style.left=x+'px';say.style.setProperty('--tx',(mr.left-sr.left+mr.width/2-x)+'px');say.classList.add('on')},180);
+    const sy=Math.max(0,_bodyTop-say.offsetHeight-8);say.style.left=x+'px';say.style.top=sy+'px';say.style.setProperty('--tx',(mr.left-sr.left+mr.width/2-x)+'px');say.classList.add('on')},180);
   CI++;clearTimeout(CT);CT=setTimeout(speak,3800);
 }
 window.addEventListener('resize',()=>{clearTimeout(CT);CI=Math.max(0,CI-1);speak()});
@@ -627,6 +660,7 @@ function renderGreet(){
   const n=findName();
   $('#greetIco').innerHTML=ico;$('#greetTxt').textContent=txt+(n?',':'');
   $('#heroName').textContent=n?((n.f||'')+' '+(n.l||'')).trim():'Welcome to Lab Hub';
+  {const hn=$('#heroName');hn.classList.toggle('long',Math.max(...hn.textContent.split(/\s+/).map(w=>w.length))>9)}
   const b=$('#nameBtn');
   if(n){b.innerHTML=`<span class="pav">${esc((n.f||n.l).charAt(0).toUpperCase())}</span>`;b.title=`${((n.f||'')+' '+(n.l||'')).trim()} · change name`}
   else b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>';

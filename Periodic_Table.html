@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect x=%226%22 y=%222%22 width=%2288%22 height=%2296%22 rx=%2220%22 fill=%22%23fff%22/%3E%3Crect x=%2216%22 y=%2222%22 width=%227%22 height=%2258%22 rx=%223.5%22 fill=%22%23b89422%22/%3E%3Ctext x=%2280%22 y=%2222%22 text-anchor=%22end%22 font-family=%22ui-monospace,Menlo,monospace%22 font-size=%2217%22 font-weight=%22600%22 fill=%22%238a7a3a%22%3E78%3C/text%3E%3Ctext x=%2256%22 y=%2280%22 text-anchor=%22middle%22 font-family=%22Inter,Segoe UI,Arial,sans-serif%22 font-size=%2248%22 font-weight=%22800%22 fill=%22%231d2430%22 letter-spacing=%22-1%22%3EPt%3C/text%3E%3C/svg%3E"></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><meta name="theme-color" content="#1e2934"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Periodic Table"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"></head><body>
 <title>Periodic Table</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -986,6 +986,20 @@ body:has(.modal:not([hidden])){overflow:hidden}
 }
 
 @media (max-width:960px) and (orientation:landscape) and (max-height:520px){.hstage .hy{left:56%!important;top:46%!important;bottom:auto!important}}
+
+/* phone sideways: header stays on one line, buttons at the right */
+@media (orientation:landscape) and (max-height:520px) and (max-width:1099.98px){
+  header.top{flex-wrap:nowrap!important;gap:10px!important}
+  header.top .brand{flex:0 1 auto;min-width:0;flex-wrap:nowrap}
+  header.top .brand h1{white-space:nowrap}
+  header.top .brand .t-main{font-size:clamp(15px,2.4vw,19px)}
+  nav.tabs{flex:1 1 auto;min-width:0;flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;margin-left:auto;justify-content:flex-start}
+  nav.tabs::-webkit-scrollbar{display:none}
+  nav.tabs button{flex:0 0 auto;padding:6px clamp(7px,1.3vw,12px)!important;font-size:clamp(10.5px,1.5vw,12px)!important;letter-spacing:.03em!important}
+  header.top .hbtns{flex:0 0 auto}
+}
+
+@media (orientation:landscape) and (max-height:520px) and (max-width:700px){nav.tabs button{padding:6px 6px!important;letter-spacing:0!important}header.top{gap:8px!important}}
 
 /* Centered app width (like reference) */
 .wrap{width:100%;max-width:1680px!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box}
@@ -2130,4 +2144,10 @@ window.addEventListener('hashchange',()=>showTab(location.hash.slice(1)));
 let rsz;addEventListener('resize',()=>{clearTimeout(rsz);rsz=setTimeout(()=>drawSpectrum($('#spec'),SPEC[BYN[S.cur].s]),150)});
 </script>
 
-</body></html>
+<script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.getRegistration('sw.js').catch(()=>{}));</script>
+<a class="labhub-home" href="./index.html" aria-label="Back to Lab Hub" title="Lab Hub"><img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect x=%222%22 y=%222%22 width=%2296%22 height=%2296%22 rx=%2222%22 fill=%22%23fff%22/%3E%3Crect x=%2218%22 y=%2218%22 width=%2229%22 height=%2229%22 rx=%228%22 fill=%22%23e07c8c%22/%3E%3Crect x=%2253%22 y=%2218%22 width=%2229%22 height=%2229%22 rx=%228%22 fill=%22%236b4bb8%22/%3E%3Crect x=%2218%22 y=%2253%22 width=%2229%22 height=%2229%22 rx=%228%22 fill=%22%232f8f8a%22/%3E%3Crect x=%2253%22 y=%2253%22 width=%2229%22 height=%2229%22 rx=%228%22 fill=%22%23c9a12a%22/%3E%3C/svg%3E" alt=""></a>
+<style>.labhub-home{position:fixed;z-index:55;left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));width:40px;height:40px;border-radius:13px;transition:transform .25s,opacity .25s!important;display:grid;place-items:center;background:rgba(255,255,255,.92);border:1px solid rgba(28,44,60,.18);box-shadow:0 6px 18px -6px rgba(28,44,60,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:transform .2s}
+.labhub-home:active{transform:scale(.92)}.labhub-home img{width:27px;height:27px;display:block}
+html.dk .labhub-home{background:rgba(30,41,52,.92);border-color:rgba(255,255,255,.18)}
+@media print{.labhub-home{display:none}}</style>
+<script>(function(){var b=document.querySelector(".labhub-home");if(!b)return;var se=document.scrollingElement||document.documentElement,y=se.scrollTop,t;function set(h){b.style.opacity=h?"0":"1";b.style.pointerEvents=h?"none":"";b.style.transform=h?"translateY(16px)":""}function upd(){var ny=se.scrollTop;if(ny<120)set(false);else if(ny>y+4)set(true);else if(ny<y-4)set(false);y=ny}addEventListener("scroll",function(){if(!t)t=requestAnimationFrame(function(){t=0;upd()})},{passive:true,capture:true})})();</script></body></html>
