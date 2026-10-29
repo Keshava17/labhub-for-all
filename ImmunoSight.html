@@ -629,6 +629,7 @@ body[data-page="home"] .fnotes{display:none}
   .fbar img{width:26px;height:26px;border-radius:8px}
   .fbar b{font-size:15px}
 }
+@media (max-width:1100px) and (pointer:coarse) and (orientation:landscape){.home .lhide{display:none!important}.home{align-items:stretch!important}.home>div{display:flex!important;flex-direction:column}.home .hero{height:auto!important;flex:1 1 auto}}
 </style>
 </head>
 <body>
@@ -1726,8 +1727,8 @@ R.home=()=>{
     <button class="card mini" ${dpk==='ana'?'data-pat':'data-anc'}="${dayPat.id}"><span class="go">›</span><span class="thumb">${dpk==='ana'?anaSVG(dayPat.id,{titre:640,seed:3,small:true}):ancaSVG(dayPat.id,{fix:'eth',titre:320,seed:3,small:true})}</span><span><span class="eyebrow">${dpk==='ana'?dayPat.ac+' · ANA':'IIF neutrophils · ANCA'}</span><h4>${dayPat.name}</h4><p>${dayPat.ag.join(', ')}</p></span></button>
     <div class="sh phide"><h3>Antibody of the hour</h3></div>
     <button class="card mini hourcard phide" data-cls="${hourIg.id}" style="--el:${IGC(hourIg.id)}"><span class="go">›</span><span class="thumb lt">${TOON[hourIg.id]()}</span><span><span class="kv">${hourIg.form}</span><h4>${hourIg.name}</h4><p>${hourIg.simple}</p></span></button>
-    <div class="sh phide"><h3>Case of the day</h3></div>
-    <button class="card mini phide" data-gocase="${dayCase.id}"><span class="go">›</span><span class="thumb lt cthumb">${caseThumb(dayCase)}</span><span><span class="eyebrow">${dayCase.t}</span><h4>${dayCase.title}</h4><p>${dayCase.p}</p></span></button>
+    <div class="sh phide lhide"><h3>Case of the day</h3></div>
+    <button class="card mini phide lhide" data-gocase="${dayCase.id}"><span class="go">›</span><span class="thumb lt cthumb">${caseThumb(dayCase)}</span><span><span class="eyebrow">${dayCase.t}</span><h4>${dayCase.title}</h4><p>${dayCase.p}</p></span></button>
     <div class="sh"><h3>Electrophoresis</h3></div>
     <button class="card spmini" type="button" data-spd="${daySp.id}"><span class="go">›</span><b>${daySp.name}</b><span class="spv">${spepSVG(daySp,{m:'gk',mini:true})}</span><p>${daySp.simple}</p></button>
    </aside></div>`;
