@@ -654,6 +654,50 @@ section[data-view].on{animation:vin .32s cubic-bezier(.2,.8,.3,1) both}
 .res tr.zero td{color:var(--muted);opacity:.6}
 .flag{color:var(--bad);font-weight:700}
 
+
+/* ---------- reticulocyte counter ---------- */
+.cmodebar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 12px}
+.cmode button{padding:6px 16px;font-size:13px}
+.cmodehint{font-size:12px;color:var(--muted)}
+.rtag{background:color-mix(in oklab,#2f6db5 14%,var(--card))!important;color:#2f6db5!important;border-color:color-mix(in oklab,#2f6db5 40%,var(--line))!important}
+.rkeys{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.rman{display:flex;flex-direction:column;justify-content:center;gap:6px;padding:9px 12px;border:1px dashed var(--line-2);border-radius:14px;background:var(--card-2)}
+.rman .rml{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.rman label{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;font-weight:700;color:var(--ink-2)}
+.rman input{width:84px;padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-family:var(--f-mono);font-size:14px;text-align:right}
+.rman input:focus{outline:2px solid #2f6db5;outline-offset:1px}
+.rkey{position:relative;display:flex;align-items:center;gap:10px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;cursor:pointer;text-align:left;min-height:78px;touch-action:manipulation;transition:transform .08s ease,box-shadow .15s}
+.rkey.ret{--cat:#2f6db5;background:linear-gradient(180deg,color-mix(in oklab,#2f6db5 6%,var(--card)),color-mix(in oklab,#2f6db5 15%,var(--card)));border-color:color-mix(in oklab,#2f6db5 35%,var(--line))}
+.rkey.rbc{--cat:#5aa79c;background:linear-gradient(180deg,color-mix(in oklab,#5aa79c 6%,var(--card)),color-mix(in oklab,#5aa79c 14%,var(--card)));border-color:color-mix(in oklab,#5aa79c 35%,var(--line))}
+.rkey:active,.rkey.hit{transform:scale(.96);box-shadow:0 0 0 2px var(--cat)}
+.rkey .ric{width:50px;height:50px;flex:none}.rkey .ric svg{width:100%;height:100%}
+.rkey .kn{font-size:13px;font-weight:700;color:var(--ink)}
+.rkey .kc{font-family:var(--f-mono);font-size:24px;font-weight:600;color:var(--head);line-height:1}
+.rkey .kk{position:absolute;top:5px;right:7px;font-family:var(--f-mono);font-size:9.5px;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+.rkey.bump .kc{animation:bump .25s ease}
+.rmeth{margin:10px 0 0;color:var(--muted)}
+.rprac{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px}
+.rprachead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.rprachead b{font-size:13px;color:var(--head)}.rprachead span{font-family:var(--f-mono);font-size:10.5px;color:var(--muted);flex:1}
+.rprachead .btn{padding:5px 12px;font-size:12px}
+.rfw{position:relative;width:min(100%,460px);aspect-ratio:1;margin:0 auto}
+.rfw canvas{width:100%;height:100%;display:block;border-radius:50%;cursor:crosshair;box-shadow:0 0 0 8px var(--card-2),0 0 0 9px var(--line-2),0 18px 40px rgba(0,0,0,.18);touch-action:manipulation}
+.rmarks{position:absolute;inset:0;pointer-events:none}
+.rmarks i{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.4);animation:rpop .25s both}
+.rmarks i.r{background:#2f6db5}.rmarks i.m{background:#5aa79c}
+@keyframes rpop{from{transform:scale(0)}}
+.rins{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rins label{display:flex;flex-direction:column;gap:4px;font-size:11.5px;font-weight:700;color:var(--ink-2)}
+.rins input{padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-family:var(--f-mono);font-size:13px;width:100%}
+.rres{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rcard{border:1px solid var(--line);border-radius:12px;padding:9px 11px;background:var(--card-2)}
+.rcard .rl{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.rcard .rv{font-family:var(--f-display);font-size:22px;font-weight:800;color:var(--head);line-height:1.15}
+.rcard .rf{font-family:var(--f-mono);font-size:10.5px;color:var(--muted);margin-top:2px}
+.rcard.hi .rv{color:var(--bad)}.rcard.lo .rv{color:#2f6db5}
+.rint{border-radius:12px;padding:10px 12px;background:var(--card-2);border:1px solid var(--line);font-size:12.5px;line-height:1.5}
+@media (max-width:760px){.rkeys{grid-template-columns:1fr 1fr}.rman{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;align-items:center}.rman .rml{flex:1 1 100%}.rman label{flex:1 1 140px}.rkey{min-height:70px;padding:10px}.rkey .ric{width:40px;height:40px}.rres{grid-template-columns:1fr 1fr}}
+
 /* quiz */
 .quiz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center}
 .qtop{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:12px}
@@ -954,7 +998,8 @@ window.__csApply=function(){var m=window.__csMode(),d=m==='auto'?window.__csNigh
 
   <!-- COUNTER -->
   <section id="view-counter" data-view="counter" hidden>
-    <div class="ctr">
+    <div class="cmodebar"><span class="seg2 cmode" role="group" aria-label="Counter type"><button type="button" data-cm="diff" aria-pressed="true">Differential</button><button type="button" data-cm="retic" aria-pressed="false">Reticulocyte</button></span><span class="cmodehint" id="cmHint">WBC differential on a blood film</span></div>
+    <div class="ctr" id="ctrDiff">
       <div class="frame">
         <div class="ctlbar">
           <span class="tag">Differential counter</span>
@@ -974,6 +1019,45 @@ window.__csApply=function(){var m=window.__csMode(),d=m==='auto'?window.__csNigh
           <button class="btn ghost" id="cUndo" type="button">Undo</button>
           <button class="btn ghost" id="cReset" type="button">Reset</button>
           <button class="btn" id="cCopy" type="button">Copy result</button>
+        </div>
+      </div>
+    </div>
+      <div class="ctr rtr" id="ctrRet" hidden>
+      <div class="frame">
+        <div class="ctlbar">
+          <span class="tag rtag">Reticulocyte counter</span>
+          <span class="seg2" role="group" aria-label="Counting method"><button type="button" data-rm="direct" aria-pressed="true">Direct</button><button type="button" data-rm="miller" aria-pressed="false">Miller disc</button></span>
+          <span class="seg2" role="group" aria-label="Red cells to count" id="rTargetSeg"><button type="button" data-rt="500" aria-pressed="false">500</button><button type="button" data-rt="1000" aria-pressed="true">1000</button></span>
+          <label for="rSnd"><input id="rSnd" type="checkbox" checked style="width:auto"> Sound</label>
+        </div>
+        <div class="rkeys">
+          <button class="rkey ret" type="button" data-rk="ret"><span class="ric"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="14" fill="#bfe0db" stroke="#7fb7b0"/><path d="M12 18q4-5 8-1t7 0M13 24q5-3 9 0t6-2M17 14l3 6l5-4M16 27l4-3" stroke="#1f3f9a" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="23" cy="21" r="1.4" fill="#1f3f9a"/></svg></span><span><span class="kn">Reticulocyte</span><br><span class="kc" id="rkRet">0</span></span></button>
+          <button class="rkey rbc" type="button" data-rk="rbc"><span class="ric"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="14" fill="#cfe6e1" stroke="#8fbfb8"/><circle cx="20" cy="20" r="6" fill="#e3f1ee"/></svg></span><span><span class="kn" id="rbcKeyName">Mature RBC</span><br><span class="kc" id="rkRbc">0</span></span></button>
+          <div class="rman"><div class="rml">Or type the counts</div>
+            <label for="rMRet"><span>Reticulocytes</span><input id="rMRet" type="number" min="0" step="1" inputmode="numeric" placeholder="0"></label>
+            <label for="rMRbc"><span id="rMRbcL">Mature RBC</span><input id="rMRbc" type="number" min="0" step="1" inputmode="numeric" placeholder="0"></label>
+          </div>
+        </div>
+        <p class="txt rmeth" id="rMeth"></p>
+        <div class="rprac">
+          <div class="rprachead"><b>Practice field</b><span>New methylene blue · ×1000 oil</span><button class="btn ghost" type="button" id="rNewF">New field</button></div>
+          <div class="rfw"><canvas id="rField" aria-label="Supravitally stained red cells. Tap each cell to count it."></canvas><div class="rmarks" id="rMarks"></div></div>
+          <p class="txt" style="color:var(--muted);margin:8px 0 0">Tap each red cell once. Cells with blue granules or a blue network count as reticulocytes; the counter sorts them for you and marks each one.</p>
+        </div>
+      </div>
+      <div class="frame" style="display:flex;flex-direction:column;gap:10px">
+        <div class="ch" style="--el:#2f6db5"><span>Progress</span><b id="rProgTxt">0 / 1000</b></div>
+        <div class="prog"><i id="rProgBar" style="width:0;background:linear-gradient(90deg,#7fb7b0,#2f6db5)"></i></div>
+        <div class="rins">
+          <label for="rRbcIn">RBC count <input id="rRbcIn" type="number" step="0.01" min="0" inputmode="decimal" placeholder="×10¹²/L"></label>
+          <label for="rHctIn">Haematocrit <input id="rHctIn" type="number" step="0.5" min="0" max="80" inputmode="decimal" placeholder="%"></label>
+        </div>
+        <div class="rres" id="rRes"></div>
+        <div class="txt rint" id="rInt"></div>
+        <div class="acts" style="justify-content:flex-start">
+          <button class="btn ghost" id="rUndo" type="button">Undo</button>
+          <button class="btn ghost" id="rReset" type="button">Reset</button>
+          <button class="btn" id="rCopy" type="button">Copy result</button>
         </div>
       </div>
     </div>
@@ -4890,8 +4974,87 @@ let resetArm=0;$('#cReset').onclick=()=>{if(Date.now()-resetArm<2500){C.n={};C.h
 $('#cCopy').onclick=()=>{const T=total();if(!T){toast('Nothing counted yet');return}const W=parseFloat($('#wbcIn').value),nr=C.n.nrbc||0,per=T?nr*100/T:0,cw=isFinite(W)&&W>0?(nr?W*100/(100+per):W):null;
   let s=`Differential count (${T} cells):\n`;KEYS.filter(k=>k[0]!=='nrbc'&&C.n[k[0]]).forEach(([id,nm])=>{nm=nm.replace(/\u00ad/g,'');const p=C.n[id]/T*100;s+=`${nm}: ${p.toFixed(0)} %${cw!=null?` (${(cw*p/100).toFixed(2)} ×10⁹/L)`:''}\n`});
   if(nr)s+=`nRBC: ${per.toFixed(1)} /100 WBC${cw!=null?`; corrected WBC ${cw.toFixed(2)} ×10⁹/L`:''}\n`;copyText(s.trim(),'Result copied')};
-document.addEventListener('keydown',ev=>{if($('#view-counter').hidden||ev.target.closest('input,select,textarea')||ev.metaKey||ev.ctrlKey||ev.altKey)return;const k=KEYS.find(k=>k[2].toLowerCase()===ev.key.toLowerCase());
+document.addEventListener('keydown',ev=>{if($('#view-counter').hidden||document.body.dataset.cmode==='retic'||ev.target.closest('input,select,textarea')||ev.metaKey||ev.ctrlKey||ev.altKey)return;const k=KEYS.find(k=>k[2].toLowerCase()===ev.key.toLowerCase());
   if(k){ev.preventDefault();tally(k[0])}else if(ev.key==='Backspace'){ev.preventDefault();$('#cUndo').click()}});
+
+
+/* ---------- reticulocyte counter ---------- */
+let CM=store.get('cmode','diff');
+const RC=Object.assign({target:1000,meth:'direct',ret:0,rbc:0,hist:[],seed:1,marks:[]},store.get('retic',{}));RC.marks=RC.marks||[];
+function setCMode(m){CM=m;store.set('cmode',m);document.body.dataset.cmode=m;$('#ctrDiff').hidden=m!=='diff';$('#ctrRet').hidden=m!=='retic';
+  document.querySelectorAll('[data-cm]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cm===m));
+  $('#cmHint').textContent=m==='diff'?'WBC differential on a blood film':'Supravital stain (new methylene blue): reticulocytes per red cells counted';
+  if(m==='retic')renderRetic(true);else renderCount()}
+document.querySelectorAll('[data-cm]').forEach(b=>b.onclick=()=>setCMode(b.dataset.cm));
+const rSave=()=>store.set('retic',{target:RC.target,meth:RC.meth,ret:RC.ret,rbc:RC.rbc,hist:RC.hist,seed:RC.seed,marks:RC.marks});
+const rDenom=()=>RC.meth==='miller'?RC.rbc*9:RC.ret+RC.rbc;
+const rGoal=()=>RC.meth==='miller'?(RC.target===1000?112:56):RC.target;
+const rProgress=()=>RC.meth==='miller'?RC.rbc:RC.ret+RC.rbc;
+function rBeep(f){if(!$('#rSnd').checked)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f;g.gain.value=.06;o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+.07)}catch(x){}}
+function rTally(k,fromField){if(rProgress()>=rGoal()&&!(RC.meth==='miller'&&k==='ret')){toast(RC.meth==='miller'?`${rGoal()} cells counted in the small squares. Undo or Reset to continue.`:`${RC.target} red cells counted. Undo or Reset to continue.`);rBeep(300);return false}
+  RC[k]++;RC.hist.push(k);rSave();rBeep(k==='ret'?1040:760);
+  const b=document.querySelector(`[data-rk="${k}"]`);if(b){b.classList.remove('bump','hit');void b.offsetWidth;b.classList.add('bump','hit');setTimeout(()=>b.classList.remove('hit'),120)}
+  renderRetic();if(rProgress()===rGoal()){toast('Count complete');rBeep(1320);try{navigator.vibrate&&navigator.vibrate([60,40,60])}catch(x){}}return true}
+document.querySelectorAll('[data-rk]').forEach(b=>b.onclick=()=>rTally(b.dataset.rk));
+['#rMRet','#rMRbc'].forEach(id=>$(id).addEventListener('input',()=>{const k=id==='#rMRet'?'ret':'rbc',v=Math.max(0,Math.floor(+$(id).value||0));RC[k]=v;RC.hist=[];RC.marks=[];rSave();renderRetic()}));
+document.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{if(RC.meth===b.dataset.rm)return;if(RC.ret+RC.rbc&&!confirm('Changing the method clears the current count. Continue?'))return;RC.meth=b.dataset.rm;RC.ret=RC.rbc=0;RC.hist=[];RC.marks=[];rSave();renderRetic(true)});
+document.querySelectorAll('[data-rt]').forEach(b=>b.onclick=()=>{RC.target=+b.dataset.rt;rSave();renderRetic()});
+['#rRbcIn','#rHctIn'].forEach(id=>{const el=$(id);el.value=store.get(id.slice(1),'');el.addEventListener('input',()=>{store.set(id.slice(1),el.value);renderRetic()})});
+$('#rUndo').onclick=()=>{const k=RC.hist.pop();if(k){RC[k]--;const mi=RC.marks.map(m=>m[3]).lastIndexOf(RC.hist.length);if(mi>=0)RC.marks.splice(mi,1);rSave();renderRetic(true)}};
+let rtArm=0;$('#rReset').onclick=()=>{if(Date.now()-rtArm<2500){RC.ret=RC.rbc=0;RC.hist=[];RC.marks=[];rSave();renderRetic(true);$('#rReset').textContent='Reset';toast('Reticulocyte count cleared');rtArm=0}else{rtArm=Date.now();$('#rReset').textContent='Tap again to reset';setTimeout(()=>$('#rReset').textContent='Reset',2500)}};
+$('#rNewF').onclick=()=>{RC.seed++;RC.marks=[];rSave();rDrawField()};
+const maturation=h=>h>=40?1:h>=35?1.5:h>=25?2:h>=15?2.5:3;
+function rCalc(){const d=rDenom(),pct=d?RC.ret/d*100:null,rbc=parseFloat($('#rRbcIn').value),hct=parseFloat($('#rHctIn').value);
+  const abs=pct!=null&&rbc>0?pct/100*rbc*1000:null,corr=pct!=null&&hct>0?pct*hct/45:null,mf=hct>0?maturation(hct):null,rpi=corr!=null?corr/mf:null;return {d,pct,rbc,hct,abs,corr,mf,rpi}}
+function renderRetic(redraw){const r=rCalc(),g=rGoal(),pr=rProgress(),mil=RC.meth==='miller';
+  $('#rkRet').textContent=RC.ret;$('#rkRbc').textContent=RC.rbc;$('#rbcKeyName').textContent=mil?'RBC (small square)':'Mature RBC';
+  {const a=$('#rMRet'),b=$('#rMRbc');if(document.activeElement!==a)a.value=RC.ret||'';if(document.activeElement!==b)b.value=RC.rbc||'';$('#rMRbcL').textContent=mil?'RBC (small sq.)':'Mature RBC'}
+  document.querySelectorAll('[data-rm]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.rm===RC.meth));document.querySelectorAll('[data-rt]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.rt===RC.target));
+  $('#rMeth').innerHTML=mil?`<b>Miller disc:</b> count reticulocytes in the <b>large square</b> and all red cells in the <b>small square</b> (1/9 of the area), field after field. Stop when about <b>${g}</b> red cells are counted in the small squares (≈ ${g*9} cells in the large squares). Retic % = retics ÷ (small-square RBC × 9) × 100.`
+    :`<b>Direct count:</b> count every red cell in each field: reticulocytes (any blue granules or network, ICSH) and mature red cells. Count <b>${RC.target}</b> red cells across well-spread fields. Retic % = retics ÷ total red cells × 100.`;
+  $('#rProgTxt').textContent=`${pr} / ${g}${mil?' (small sq.)':''}`;$('#rProgBar').style.width=Math.min(100,pr/g*100)+'%';
+  const card=(l,v,f,cls='')=>`<div class="rcard ${cls}"><div class="rl">${l}</div><div class="rv">${v}</div><div class="rf">${f}</div></div>`;
+  const pc=r.pct;
+  $('#rRes').innerHTML=card('Reticulocytes',pc!=null?pc.toFixed(2)+' %':'—',pc!=null?`${RC.ret} ÷ ${mil?RC.rbc+' × 9':r.d} × 100`:'count some cells',pc==null?'':pc>2.5?'hi':pc<0.5?'lo':'')
+    +card('Absolute count',r.abs!=null?r.abs.toFixed(0)+' ×10⁹/L':'—',r.abs!=null?`${pc.toFixed(2)}% × ${r.rbc} ×10¹²/L × 10`:'enter RBC count',r.abs==null?'':r.abs>100?'hi':r.abs<25?'lo':'')
+    +card('Corrected retic %',r.corr!=null?r.corr.toFixed(2)+' %':'—',r.corr!=null?`${pc.toFixed(2)} × ${r.hct} ÷ 45`:'enter haematocrit')
+    +card('RPI',r.rpi!=null?r.rpi.toFixed(2):'—',r.rpi!=null?`${r.corr.toFixed(2)} ÷ ${r.mf} (maturation)`:'needs Hct',r.rpi==null?'':r.rpi>=2?'hi':'lo');
+  let t='';if(pc==null)t='Adult reference (approximate): retics 0.5–2.5 %, absolute about 25–100 ×10⁹/L. Use your own laboratory’s ranges.';
+  else{t=pr<g?`<b>Count in progress:</b> ${g-pr} more ${mil?'small-square red cells':'red cells'} to reach ${g}. `:'';
+    if(r.rpi!=null)t+=r.rpi>=2?`<b>RPI ${r.rpi.toFixed(1)} ≥ 2:</b> the marrow is responding well (think haemolysis, bleeding or response to treatment). `:`<b>RPI ${r.rpi.toFixed(1)} &lt; 2:</b> response inadequate for the degree of anaemia (hypoproliferative: iron, B12/folate deficiency, marrow failure, kidney disease). `;
+    else t+=pc>2.5?'Raised reticulocyte percentage. ':pc<0.5?'Low reticulocyte percentage. ':'Within the usual adult range. ';
+    t+='<span style="color:var(--muted)">Maturation factor by Hct: ≥40 % = 1.0 · 35–39 = 1.5 · 25–34 = 2.0 · 15–24 = 2.5 · &lt;15 = 3.0.</span>'}
+  $('#rInt').innerHTML=t;
+  if(redraw)rDrawField();else rMarks()}
+/* practice field: supravitally stained red cells */
+let RFC=[];
+function rDrawField(){const cv=$('#rField');if(!cv||$('#ctrRet').hidden)return;const size=Math.round(cv.parentElement.clientWidth)||420,dpr=Math.min(2,devicePixelRatio||1);cv.width=size*dpr;cv.height=size*dpr;
+  const c=cv.getContext('2d');c.setTransform(cv.width/1000,0,0,cv.height/1000,0,0);const R=rngOf('retic'+RC.seed);RFC=[];
+  c.save();c.beginPath();c.arc(500,500,500,0,Math.PI*2);c.clip();c.fillStyle='#eef6f4';c.fillRect(0,0,1000,1000);
+  for(let k=0;k<260;k++){c.fillStyle='rgba(120,170,165,.08)';c.beginPath();c.arc(R()*1000,R()*1000,2+R()*6,0,6.3);c.fill()}
+  const pts=[];for(let t=0;t<1600&&pts.length<95;t++){const a=R()*6.283,d=Math.sqrt(R())*470,x=500+Math.cos(a)*d,y=500+Math.sin(a)*d;if(pts.every(p=>Math.hypot(p[0]-x,p[1]-y)>68))pts.push([x,y])}
+  const share=.04+((RC.seed*7)%9)/100;
+  pts.forEach(([x,y],i)=>{const r=30+R()*4,isR=R()<share*2.2;const g=c.createRadialGradient(x-6,y-8,4,x,y,r);g.addColorStop(0,isR?'#c4e3df':'#d9eeea');g.addColorStop(.55,isR?'#b5d9d4':'#cde6e1');g.addColorStop(1,isR?'#93c4be':'#a9d1cb');
+    c.fillStyle=g;c.beginPath();c.ellipse(x,y,r,r*(.94+R()*.06),R()*3,0,6.3);c.fill();c.strokeStyle='rgba(90,150,145,.45)';c.lineWidth=1.4;c.stroke();
+    c.fillStyle='rgba(255,255,255,.35)';c.beginPath();c.arc(x,y,r*.38,0,6.3);c.fill();
+    if(isR){const kind=R();c.strokeStyle='#1f3f9a';c.fillStyle='#1f3f9a';c.lineCap='round';
+      if(kind<.45){c.lineWidth=2.4;for(let s=0;s<5;s++){c.beginPath();let px=x+(R()-.5)*r*1.1,py=y+(R()-.5)*r*1.1;c.moveTo(px,py);for(let q=0;q<4;q++){px+=(R()-.5)*16;py+=(R()-.5)*16;c.lineTo(px,py)}c.stroke()}}
+      else{const n=kind<.8?7:3;for(let s=0;s<n;s++){c.beginPath();c.arc(x+(R()-.5)*r*1.2,y+(R()-.5)*r*1.2,2.2+R()*1.4,0,6.3);c.fill()}}}
+    RFC.push([x,y,isR?1:0,r])});
+  c.restore();const v=c.createRadialGradient(500,480,300,500,500,520);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(.85,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(40,70,70,.25)');c.fillStyle=v;c.fillRect(0,0,1000,1000);
+  rMarks()}
+function rMarks(){const m=$('#rMarks');if(m)m.innerHTML=RC.marks.filter(k=>k[4]===RC.seed).map(k=>`<i class="${k[2]?'r':'m'}" style="left:${k[0]/10}%;top:${k[1]/10}%"></i>`).join('')}
+$('#rField').addEventListener('click',e=>{const cv=$('#rField'),b=cv.getBoundingClientRect(),x=(e.clientX-b.left)/b.width*1000,y=(e.clientY-b.top)/b.height*1000;
+  if(Math.hypot(x-500,y-500)>500)return;let best=null,bd=1e9;RFC.forEach(p=>{const d=Math.hypot(p[0]-x,p[1]-y);if(d<p[3]+6&&d<bd){bd=d;best=p}});if(!best){toast('Tap on a red cell');return}
+  if(RC.marks.some(m=>m[4]===RC.seed&&m[0]===best[0]&&m[1]===best[1])){toast('Already counted');return}
+  if(RC.meth==='miller'){toast('The practice field uses the direct method');return}
+  if(rTally(best[2]?'ret':'rbc',true)){RC.marks.push([best[0],best[1],best[2],RC.hist.length-1,RC.seed]);rSave();rMarks()}});
+$('#rCopy').onclick=()=>{const r=rCalc();if(r.pct==null){toast('Nothing counted yet');return}
+  let s=`Reticulocyte count (${RC.meth==='miller'?'Miller disc, '+RC.rbc+' RBC in small squares':r.d+' red cells counted'}):\nReticulocytes: ${r.pct.toFixed(2)} %`;
+  if(r.abs!=null)s+=`\nAbsolute: ${r.abs.toFixed(0)} ×10⁹/L`;if(r.corr!=null)s+=`\nCorrected (Hct ${r.hct} %): ${r.corr.toFixed(2)} %\nRPI: ${r.rpi.toFixed(2)} (maturation factor ${r.mf})`;copyText(s,'Result copied')};
+document.addEventListener('keydown',ev=>{if($('#view-counter').hidden||CM!=='retic'||ev.target.closest('input,select,textarea')||ev.metaKey||ev.ctrlKey||ev.altKey)return;
+  if(ev.key==='r'||ev.key==='R'){ev.preventDefault();rTally('ret')}else if(ev.key===' '||ev.key==='m'||ev.key==='M'){ev.preventDefault();rTally('rbc')}else if(ev.key==='Backspace'){ev.preventDefault();$('#rUndo').click()}});
+addEventListener('resize',()=>{if(CM==='retic'&&!$('#view-counter').hidden){clearTimeout(rDrawField.t);rDrawField.t=setTimeout(rDrawField,150)}});
 
 /* ---------- quiz ---------- */
 const Q={score:0,total:0,streak:0,best:store.get('best',0),cur:null,locked:false};
@@ -5218,7 +5381,7 @@ plt:`<svg viewBox="0 0 70 70" class="toon t-plt" aria-hidden="true"><g class="ho
 scope:`<svg class="toon t-scope scope" viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="97" rx="36" ry="3.5" fill="#000" opacity=".12"/><rect x="20" y="88" width="60" height="8" rx="4" fill="#45576b"/><path d="M62 88V56a24 24 0 0 0-24-24" fill="none" stroke="#5b6f86" stroke-width="7" stroke-linecap="round"/><rect x="24" y="10" width="14" height="34" rx="5" transform="rotate(-25 31 27)" fill="#dfe6ee" stroke="#5b6f86" stroke-width="2.5"/><rect x="22" y="70" width="34" height="5" rx="2.5" fill="#7f93a8"/><ellipse class="glow" cx="39" cy="67" rx="12" ry="5" fill="#e23b4e"/><circle class="cell" cx="30" cy="72.5" r="2" fill="#f0909e"/><circle class="cell c2" cx="38" cy="72.5" r="1.6" fill="#9b7cc7"/><circle class="cell c3" cx="46" cy="72.5" r="2" fill="#ffd36a"/></svg>`};
 TOON.lym=`<svg viewBox="0 0 100 100" class="toon t-lym" aria-hidden="true"><defs><radialGradient id="tL" cx="45%" cy="40%" r="60%"><stop offset="0" stop-color="#7d68c4"/><stop offset="1" stop-color="#47358f"/></radialGradient></defs><g class="sway"><ellipse cx="50" cy="96" rx="26" ry="3.5" fill="#000" opacity=".12"/><circle cx="50" cy="50" r="42" fill="#c6dcf5" stroke="#86a9d8" stroke-width="2"/><circle cx="50" cy="50" r="34" fill="url(#tL)"/><circle cx="40" cy="36" r="3" fill="#2f2370" opacity=".5"/><circle cx="66" cy="62" r="3.5" fill="#2f2370" opacity=".45"/><circle cx="64" cy="34" r="2.2" fill="#2f2370" opacity=".5"/><g class="eyes"><ellipse cx="41" cy="48" rx="5" ry="6" fill="#fff"/><ellipse cx="59" cy="48" rx="5" ry="6" fill="#fff"/><circle cx="41" cy="48.5" r="2.8" fill="#1d1640"/><circle cx="59" cy="48.5" r="2.8" fill="#1d1640"/></g><path d="M43 61 Q50 67 57 61" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><ellipse cx="34" cy="58" rx="4" ry="2.4" fill="#ff9fc0" opacity=".55"/><ellipse cx="66" cy="58" rx="4" ry="2.4" fill="#ff9fc0" opacity=".55"/></g></svg>`;
 TOON.eos=`<svg viewBox="0 0 100 100" class="toon t-eos" aria-hidden="true"><g class="wig"><ellipse cx="50" cy="96" rx="27" ry="3.5" fill="#000" opacity=".12"/><circle cx="50" cy="52" r="42" fill="#fde6da" stroke="#eab298" stroke-width="2"/><circle cx="60.0" cy="54.0" r="2.6" fill="#f0884f"/><circle cx="41.2" cy="62.9" r="2.6" fill="#f0884f"/><circle cx="50.9" cy="36.0" r="2.6" fill="#f0884f"/><circle cx="60.1" cy="71.8" r="2.6" fill="#f0884f"/><circle cx="32.2" cy="50.2" r="2.6" fill="#f0884f"/><circle cx="66.3" cy="48.8" r="2.6" fill="#f0884f"/><circle cx="45.6" cy="67.7" r="2.6" fill="#f0884f"/><circle cx="37.5" cy="37.8" r="2.6" fill="#f0884f"/><circle cx="75.1" cy="60.4" r="2.6" fill="#f0884f"/><circle cx="25.2" cy="67.4" r="2.6" fill="#f0884f"/><circle cx="59.9" cy="44.6" r="2.6" fill="#f0884f"/><circle cx="62.9" cy="67.7" r="2.6" fill="#f0884f"/><circle cx="18.8" cy="46.1" r="2.6" fill="#f0884f"/><circle cx="83.9" cy="45.5" r="2.6" fill="#f0884f"/><circle cx="45.0" cy="80.7" r="2.6" fill="#f0884f"/><circle cx="46.4" cy="43.4" r="2.6" fill="#f0884f"/><circle cx="62.9" cy="62.2" r="2.6" fill="#f0884f"/><circle cx="33.4" cy="58.4" r="2.6" fill="#f0884f"/><circle cx="60.9" cy="32.7" r="2.6" fill="#f0884f"/><circle cx="53.0" cy="84.7" r="2.6" fill="#f0884f"/><circle cx="32.1" cy="46.5" r="2.6" fill="#f0884f"/><circle cx="74.9" cy="52.7" r="2.6" fill="#f0884f"/><circle cx="31.7" cy="70.2" r="2.6" fill="#f0884f"/><circle cx="49.8" cy="27.0" r="2.6" fill="#f0884f"/><circle cx="71.3" cy="59.8" r="2.6" fill="#f0884f"/><circle cx="17.1" cy="53.2" r="2.6" fill="#f0884f"/><circle cx="77.0" cy="42.5" r="2.6" fill="#f0884f"/><circle cx="48.7" cy="76.8" r="2.6" fill="#f0884f"/><circle cx="43.0" cy="31.3" r="2.6" fill="#f0884f"/><circle cx="63.7" cy="55.7" r="2.6" fill="#f0884f"/><ellipse cx="36" cy="26" rx="12" ry="9" fill="#6a46a8"/><ellipse cx="64" cy="26" rx="12" ry="9" fill="#6a46a8"/><path d="M46 27 Q50 22 54 27" stroke="#6a46a8" stroke-width="4" fill="none"/><g class="eyes"><ellipse cx="41" cy="54" rx="4.2" ry="5.4" fill="#3a1d2c"/><ellipse cx="59" cy="54" rx="4.2" ry="5.4" fill="#3a1d2c"/><circle cx="42.5" cy="52" r="1.5" fill="#fff"/><circle cx="60.5" cy="52" r="1.5" fill="#fff"/></g><path d="M43 66 Q50 72 57 66" fill="none" stroke="#3a1d2c" stroke-width="2.6" stroke-linecap="round"/></g></svg>`;
-const GOINFO={atlas:['Atlas','145 cells in 2D & 3D','🔬'],dis:['Diseases','44 conditions, tests, next steps','🩺'],cbc:['CBC interpreter','Flags, indices, patterns','📊'],compare:['Compare','Tell look-alikes apart','⚖️'],counter:['Counter','100/200-cell differential','🔢'],report:['Report','Peripheral smear report','📝'],cases:['Cases','18 clinical cases','🧩'],quiz:['Quiz','Identify, find, flashcards','🎯']};
+const GOINFO={atlas:['Atlas','145 cells in 2D & 3D','🔬'],dis:['Diseases','44 conditions, tests, next steps','🩺'],cbc:['CBC interpreter','Flags, indices, patterns','📊'],compare:['Compare','Tell look-alikes apart','⚖️'],counter:['Counter','Differential and retic counts','🔢'],report:['Report','Peripheral smear report','📝'],cases:['Cases','18 clinical cases','🧩'],quiz:['Quiz','Identify, find, flashcards','🎯']};
 const TIMEICON={
  m:'<svg viewBox="0 0 32 32" class="ti ti-m"><path d="M3 23h26" stroke="#e8a33a" stroke-width="2.2" stroke-linecap="round"/><path d="M9 23a7 7 0 0 1 14 0z" fill="#ffc94a"/><g class="rays" stroke="#ffb627" stroke-width="2.2" stroke-linecap="round"><path d="M16 9v3M7.5 13.5l2 2M24.5 13.5l-2 2M4 19h2.5M28 19h-2.5"/></g></svg>',
  a:'<svg viewBox="0 0 32 32" class="ti ti-a"><g class="spin"><circle cx="16" cy="16" r="6.5" fill="#ffc94a"/><g stroke="#ffb627" stroke-width="2.2" stroke-linecap="round"><path d="M16 3v3.5M16 25.5V29M3 16h3.5M25.5 16H29M6.8 6.8l2.5 2.5M22.7 22.7l2.5 2.5M6.8 25.2l2.5-2.5M22.7 9.3l2.5-2.5"/></g></g></svg>',
@@ -5291,7 +5454,7 @@ function dcFun(on){dcPlace();const host=$('#homeQc');if(!host)return;cancelAnima
 /* ---------- tabs, theme, boot ---------- */
 const TABS=['home','atlas','dis','cbc','compare','counter','report','cases','quiz'];
 function showTab(t){if(!TABS.includes(t))t='atlas';document.body.dataset.tab=t;document.querySelectorAll('[data-view]').forEach(v=>{const on=v.dataset.view===t;if(on&&v.hidden&&!REDUCE){v.classList.remove('on');void v.offsetWidth;v.classList.add('on')}v.hidden=!on});hidePop();document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));try{const ab=document.querySelector(`[data-tab="${t}"]`);ab.parentElement.scrollTo({left:ab.offsetLeft-ab.parentElement.clientWidth/2+ab.offsetWidth/2,behavior:'smooth'})}catch(x){}store.set('tab',t);
-  if(t==='atlas'){drawLabels();fitSides()}if(t==='counter')renderCount();if(t==='quiz'&&!Q.cur)nextQ();if(t==='compare')renderCompare();if(t==='report')renderReport();if(t==='home')renderHome();dcFun(t==='home');if(t==='cases'&&$('#caseView').hidden)renderCases();if(t==='dis'&&$('#disView').hidden)renderDisList();if(t==='cbc')renderCbcForm();if(t==='atlas'&&BYID[cur])setEl(BYID[cur]);try{history.replaceState(null,'','#'+t)}catch(x){}}
+  if(t==='atlas'){drawLabels();fitSides()}if(t==='counter')setCMode(CM);if(t==='quiz'&&!Q.cur)nextQ();if(t==='compare')renderCompare();if(t==='report')renderReport();if(t==='home')renderHome();dcFun(t==='home');if(t==='cases'&&$('#caseView').hidden)renderCases();if(t==='dis'&&$('#disView').hidden)renderDisList();if(t==='cbc')renderCbcForm();if(t==='atlas'&&BYID[cur])setEl(BYID[cur]);try{history.replaceState(null,'','#'+t)}catch(x){}}
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
 const fmtMin=m=>{m=((Math.round(m)%1440)+1440)%1440;const h=Math.floor(m/60),mi=m%60;return `${(h%12)||12}:${String(mi).padStart(2,'0')} ${h<12?'AM':'PM'}`};
 function sunText(){const L=window.__csLoc(),s=window.__csSun(new Date(),L.lat,L.lon);return s.polar?'':`dark after sunset (${fmtMin(s.set)}), light after sunrise (${fmtMin(s.rise)})`}
