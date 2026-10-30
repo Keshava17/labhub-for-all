@@ -3636,7 +3636,7 @@ const ic={
 };
 
 /* ---------- theme ---------- */
-let theme=store.get('theme','light');
+let theme=store.get('theme','system');
 /* Auto theme: light from sunrise to sunset, dark otherwise (solar position, suncalc method) */
 function sunTimes(date,lat,lng){const rad=Math.PI/180,dayMs=864e5,J1970=2440588,J2000=2451545;
  const d=date.valueOf()/dayMs-.5+J1970-J2000,lw=-lng*rad,n=Math.round(d-.0009-lw/(2*Math.PI)),ds=.0009+lw/(2*Math.PI)+n;
@@ -3648,15 +3648,15 @@ function sunTimes(date,lat,lng){const rad=Math.PI/180,dayMs=864e5,J1970=2440588,
 function guessLoc(){const g=store.get('geo',null);if(g)return g;let tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
  const lng=-new Date().getTimezoneOffset()/4;const reg=tz.split('/')[0];
  const lat=/Calcutta|Kolkata|Colombo|Dhaka|Kathmandu/.test(tz)?20:{Europe:50,America:35,Australia:-30,Africa:5,Asia:28,Pacific:-15,Atlantic:30,Indian:-10,Antarctica:-75}[reg]??25;return {lat,lng,est:1}}
-function sunState(){const now=new Date(),g=guessLoc(),t=sunTimes(now,g.lat,g.lng);if(t.polar)return {day:t.polar==='day',t,g};return {day:now>=t.rise&&now<t.set,t,g}}
+function sunState(){return {day:!matchMedia('(prefers-color-scheme: dark)').matches,t:{polar:1},g:{}}}
 const hm=d=>d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
 function askGeo(){try{if(!navigator.geolocation)return;navigator.geolocation.getCurrentPosition(p=>{store.set('geo',{lat:+p.coords.latitude.toFixed(2),lng:+p.coords.longitude.toFixed(2)});applyTheme()},()=>{},{timeout:8000,maximumAge:864e5})}catch(e){}}
 function applyTheme(){const r=document.documentElement;let dk,tip='Theme: '+theme;
- if(theme==='system'){const s=sunState();dk=!s.day;r.setAttribute('data-theme',dk?'dark':'light');tip=s.t.polar?'Auto theme':`Auto: light ${hm(s.t.rise)} – ${hm(s.t.set)}${s.g.est?' (estimated)':''}`}
+ if(theme==='system'){const s=sunState();dk=!s.day;r.setAttribute('data-theme',dk?'dark':'light');tip=s.t.polar?'Auto theme (follows your phone)':`Auto: light ${hm(s.t.rise)} – ${hm(s.t.set)}${s.g.est?' (estimated)':''}`}
  else{r.setAttribute('data-theme',theme);dk=theme==='dark'}
  $('#themeBtn').innerHTML=(dk?ic.moon:ic.sun)+(theme==='system'?'<span class="ab">A</span>':'');$('#themeBtn').title=tip;$('#themeBtn').setAttribute('aria-label',tip);document.querySelectorAll('meta[name="theme-color"]').forEach(m=>{m.content=dk?'#1a2c34':'#e9ecef'})}
-$('#themeBtn').onclick=()=>{theme=theme==='system'?'light':theme==='light'?'dark':'system';store.set('theme',theme);if(theme==='system'&&!store.get('geo',null))askGeo();applyTheme();toast(theme==='system'?$('#themeBtn').title:'Theme: '+theme)};
-applyTheme();setInterval(()=>{if(theme==='system')applyTheme()},60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&theme==='system')applyTheme()});
+$('#themeBtn').onclick=()=>{theme=theme==='system'?'light':theme==='light'?'dark':'system';store.set('theme',theme);applyTheme();toast(theme==='system'?$('#themeBtn').title:'Theme: '+theme)};
+applyTheme();setInterval(()=>{if(theme==='system')applyTheme()},60000);try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(theme==='system')applyTheme()})}catch(e){}document.addEventListener('visibilitychange',()=>{if(!document.hidden&&theme==='system')applyTheme()});
 try{if(theme==='system'&&!store.get('geo',null)&&navigator.permissions)navigator.permissions.query({name:'geolocation'}).then(p=>{if(p.state==='granted')askGeo()},()=>{})}catch(e){}
 
 /* ---------- tabs ---------- */
