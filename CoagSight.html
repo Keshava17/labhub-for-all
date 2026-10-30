@@ -3121,5 +3121,5 @@ html.dk .labhub-home{background:rgba(30,41,52,.92);border-color:rgba(255,255,255
 function open(){d.hidden=false;setTimeout(function(){var c=d.querySelector('[data-refclose]');c&&c.focus()},30)}function close(){d.hidden=true;b.focus()}
 b.addEventListener('click',open);d.addEventListener('click',function(e){if(e.target===d||e.target.closest('[data-refclose]'))close()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!d.hidden){e.stopPropagation();close()}},true)})();</script>
-</body>
+<script>if('serviceWorker' in navigator){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(r=>{const chk=()=>{try{r.update()}catch(e){}};document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});setInterval(chk,30*60e3)}).catch(()=>{})});const had=!!navigator.serviceWorker.controller;let done=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||done)return;done=true;location.reload()})}</script></body>
 </html>
