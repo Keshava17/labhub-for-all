@@ -1,7 +1,0 @@
-[build]
-  publish = "."
-
-[[redirects]]
-  from = "/GeneLab.html"
-  to = "/GeneSight.html"
-  status = 301
