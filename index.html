@@ -365,7 +365,7 @@ footer{margin-top:auto;padding-top:26px}
   .hm-shd{transform-origin:center;animation:hmShd 2.6s ease-in-out infinite}
   .hm-eyes{transform-origin:center;animation:hmBlink 4.2s infinite}
   .hm-wave{transform-origin:0% 100%;animation:hmWave 1.2s ease-in-out infinite}
-  .hm-gog{animation:hmGog 4s ease-in-out infinite}
+  .hm-gog{animation:none}
 }
 @keyframes hmBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 @keyframes hmShd{50%{transform:scaleX(.9);opacity:.75}}
@@ -377,7 +377,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .lgd{display:none!important}
 html.dk .lgl{display:none!important}
 html.dk .lgd{display:inline-block!important}
-.bd-her{display:none}html[data-buddy="her"] .bd-him{display:none}html[data-buddy="her"] .bd-her{display:block}.bdpick{display:flex;gap:22px;margin:6px 0 8px}.bdpick button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:0;border:0;background:none;color:inherit;font:700 13px/1 inherit;cursor:pointer}.bdpick button svg{width:58px;height:58px;border-radius:50%;background:linear-gradient(180deg,#e8f1fb,#cfe0f2);border:2px solid var(--line);box-sizing:border-box;transition:transform .2s}.bdpick button[aria-pressed="true"] svg{border:3px solid #3b6a94;box-shadow:0 0 0 4px rgba(59,106,148,.18);transform:scale(1.06)}.bdpick button[aria-pressed="true"] span{color:#3b6a94}html.dk .bdpick button[aria-pressed="true"] span{color:#9cc3ec}
+.bd-her{display:none}html[data-buddy="her"] .bd-him{display:none}html[data-buddy="her"] .bd-her{display:block}.bdpick{display:flex;gap:22px;margin:6px 0 8px}.bdpick button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:0;border:0;background:none;color:inherit;font:700 13px/1 inherit;cursor:pointer}.bdpick button svg{width:66px;height:66px;padding:5px 4px 2px;border-radius:50%;background:linear-gradient(180deg,#e8f1fb,#cfe0f2);border:2px solid var(--line);box-sizing:border-box;transition:transform .2s}.bdpick button[aria-pressed="true"] svg{border:3px solid #3b6a94;box-shadow:0 0 0 4px rgba(59,106,148,.18);transform:scale(1.06)}.bdpick button[aria-pressed="true"] span{color:#3b6a94}html.dk .bdpick button[aria-pressed="true"] span{color:#9cc3ec}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png"><meta name="theme-color" content="#e9ebee" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#1e2934" media="(prefers-color-scheme: dark)"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Lab Hub"><meta name="apple-mobile-web-app-status-bar-style" content="default"><script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script></head>
 <body>
@@ -451,7 +451,7 @@ html.dk .lgd{display:inline-block!important}
     <p>Your name is shared with your apps, so they won't ask again.</p>
     <label for="nmF">First name</label><input id="nmF" autocomplete="given-name">
     <label for="nmL">Last name</label><input id="nmL" autocomplete="family-name">
-    <label>Pick your lab buddy</label><div class="bdpick" id="bdPick"><button type="button" data-bd="him" aria-pressed="true"><svg viewBox="28 4 64 64"><ellipse class="hm-shd" cx="60" cy="124" rx="30" ry="4.5" fill="rgba(28,44,60,.16)"/><g class="hm-bob">
+    <label>Pick your lab buddy</label><div class="bdpick" id="bdPick"><button type="button" data-bd="him" aria-pressed="true"><svg viewBox="8 2 108 128"><ellipse class="hm-shd" cx="60" cy="124" rx="30" ry="4.5" fill="rgba(28,44,60,.16)"/><g class="hm-bob">
 <path d="M34 120V84q0-16 26-16t26 16v36z" fill="#fbfdff" stroke="#c9d3dc" stroke-width="2"/>
 <path d="M60 70v50" stroke="#c9d3dc" stroke-width="1.6"/><path d="M52 70l8 12 8-12" fill="#7cc4e8"/>
 <circle cx="47" cy="98" r="1.6" fill="#9fb0bf"/><circle cx="47" cy="108" r="1.6" fill="#9fb0bf"/><rect x="64" y="88" width="10" height="7" rx="1.5" fill="#e0598a"/>
@@ -459,7 +459,7 @@ html.dk .lgd{display:inline-block!important}
 <g><rect x="22" y="86" width="20" height="26" rx="3" fill="#c9a87a"/><rect x="25" y="90" width="14" height="19" rx="1.5" fill="#fff"/><rect x="28" y="84" width="8" height="5" rx="1.5" fill="#7d8d9c"/><path d="M28 95h8M28 99h8M28 103h5" stroke="#9fb0bf" stroke-width="1.4" stroke-linecap="round"/><path d="M34 112q-2-4 2-7" stroke="#fbfdff" stroke-width="7" fill="none" stroke-linecap="round"/></g>
 <circle cx="60" cy="46" r="24" fill="#f2c9a8"/><path d="M36 42q2-22 24-22t24 22q-8-10-24-10t-24 10z" fill="#4b3a2f"/>
 <g class="hm-gog"><rect x="41" y="26" width="16" height="11" rx="5.5" fill="#bfe6f5" stroke="#3b6a94" stroke-width="2.4"/><rect x="63" y="26" width="16" height="11" rx="5.5" fill="#bfe6f5" stroke="#3b6a94" stroke-width="2.4"/><path d="M57 31h6" stroke="#3b6a94" stroke-width="2.4"/></g>
-<g class="hm-eyes"><ellipse cx="54" cy="48" rx="2.3" ry="3" fill="#1d2b3a"/><ellipse cx="66" cy="48" rx="2.3" ry="3" fill="#1d2b3a"/><circle cx="54.8" cy="46.8" r="0.85" fill="#fff"/><circle cx="66.8" cy="46.8" r="0.85" fill="#fff"/></g><ellipse cx="50" cy="52.5" rx="3" ry="1.8" fill="#ff8fb0" opacity=".6"/><ellipse cx="70" cy="52.5" rx="3" ry="1.8" fill="#ff8fb0" opacity=".6"/><path d="M56 52.5q4 3.6 8 0" stroke="#1d2b3a" stroke-width="1.7" fill="none" stroke-linecap="round"/></g></svg><span>Him</span></button><button type="button" data-bd="her" aria-pressed="false"><svg viewBox="28 4 64 64"><ellipse class="hm-shd" cx="60" cy="124" rx="30" ry="4.5" fill="rgba(28,44,60,.16)"/><g class="hm-bob">
+<g class="hm-eyes"><ellipse cx="54" cy="48" rx="2.3" ry="3" fill="#1d2b3a"/><ellipse cx="66" cy="48" rx="2.3" ry="3" fill="#1d2b3a"/><circle cx="54.8" cy="46.8" r="0.85" fill="#fff"/><circle cx="66.8" cy="46.8" r="0.85" fill="#fff"/></g><ellipse cx="50" cy="52.5" rx="3" ry="1.8" fill="#ff8fb0" opacity=".6"/><ellipse cx="70" cy="52.5" rx="3" ry="1.8" fill="#ff8fb0" opacity=".6"/><path d="M56 52.5q4 3.6 8 0" stroke="#1d2b3a" stroke-width="1.7" fill="none" stroke-linecap="round"/></g></svg><span>Him</span></button><button type="button" data-bd="her" aria-pressed="false"><svg viewBox="8 2 108 128"><ellipse class="hm-shd" cx="60" cy="124" rx="30" ry="4.5" fill="rgba(28,44,60,.16)"/><g class="hm-bob">
 <path d="M34 120V84q0-16 26-16t26 16v36z" fill="#fbfdff" stroke="#c9d3dc" stroke-width="2"/>
 <path d="M60 70v50" stroke="#c9d3dc" stroke-width="1.6"/><path d="M52 70l8 12 8-12" fill="#7cc4e8"/>
 <circle cx="47" cy="98" r="1.6" fill="#9fb0bf"/><circle cx="47" cy="108" r="1.6" fill="#9fb0bf"/><rect x="64" y="88" width="10" height="7" rx="1.5" fill="#e0598a"/>
