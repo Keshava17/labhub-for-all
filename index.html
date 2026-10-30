@@ -73,20 +73,14 @@ header.top{position:sticky;top:max(8px,env(safe-area-inset-top,0px));z-index:15;
 .pill{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:color-mix(in oklab,var(--card) 80%,transparent);font:600 12px var(--f-mono);letter-spacing:.03em;color:var(--ink-2)}
 .pill b{color:var(--head)}
 .orbit{position:relative;height:100%;min-height:240px}
-.orbit a{position:absolute;width:clamp(64px,6.4vw,104px);aspect-ratio:1;border-radius:24%;display:block;filter:drop-shadow(0 12px 14px rgba(var(--shc),.28));animation:bob 5s ease-in-out infinite;transition:transform .3s cubic-bezier(.34,1.5,.5,1)}
+.orbit a{position:absolute;--ow:clamp(64px,6.4vw,104px);width:var(--ow);margin:calc(var(--ow) / -2) 0 0 calc(var(--ow) / -2);aspect-ratio:1;border-radius:24%;display:block;filter:drop-shadow(0 12px 14px rgba(var(--shc),.28));animation:bob 5s ease-in-out infinite;transition:transform .3s cubic-bezier(.34,1.5,.5,1)}
 .orbit a img{width:100%;height:100%;display:block}
 .orbit a:hover{transform:scale(1.12) rotate(-4deg)!important;animation-play-state:paused}
 .orbit a.soon{opacity:.55;filter:grayscale(.4) drop-shadow(0 12px 14px rgba(var(--shc),.2))}
-.orbit .o1{left:8%;top:10%;animation-delay:-.4s}
-.orbit .o2{left:44%;top:0%;animation-delay:-1.6s}
-.orbit .o3{right:4%;top:24%;animation-delay:-2.8s}
-.orbit .o4{left:22%;bottom:6%;animation-delay:-3.6s}
-.orbit .o5{right:22%;bottom:0%;animation-delay:-1.1s}
-.orbit .o6{left:62%;top:36%;animation-delay:-2.2s}
-.orbit .o7{left:2%;top:52%;animation-delay:-3.1s}
-.orbit .o8{left:38%;top:40%;animation-delay:-4.2s}
-.orbit .ring{position:absolute;inset:8% 10%;border:1.5px dashed var(--line-2);border-radius:50%;opacity:.7}
+.orbit a{border-radius:50%!important;overflow:hidden;background:#fff}.orbit a img{transform:scale(.8);border-radius:50%}
+.orbit .ring{position:absolute;inset:14% 10%;border:1.5px dashed var(--line-2);border-radius:50%;opacity:.7}
 @keyframes bob{0%,100%{translate:0 0}50%{translate:0 -10px}}
+.orbit.moving a{animation:none}
 
 /* sections */
 .sh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:26px 2px 10px}
@@ -315,7 +309,7 @@ footer{margin-top:auto;padding-top:26px}
   .hero>div:first-child{align-self:center}
   .hero h2{font-size:clamp(34px,min(5.2vw,7.5vh),80px);margin:4px 0 8px}
   .orbit{min-height:0;height:100%;container-type:size}
-  .orbit a{width:clamp(44px,min(6.4cqw*1.4,30cqh),104px)}
+  .orbit a{--ow:clamp(44px,min(6.4cqw*1.4,30cqh),104px)}
   .sh{margin:clamp(10px,2vh,22px) 2px 8px}
   .app{min-height:0;padding:14px 16px;gap:9px}
   .alogo{width:50px;height:50px}
@@ -627,9 +621,33 @@ function renderApps(){
 }
 function renderOrbit(){
   const o=$('#orbit');o.querySelectorAll('a').forEach(x=>x.remove());
-  APPS.forEach((a,i)=>{const el=document.createElement('a');el.className='o'+(i+1)+(a.soon?' soon':'');el.title=a.name+(a.soon?' (coming soon)':'');
+  APPS.forEach((a,i)=>{const el=document.createElement('a');el.className='o'+(i+1)+(a.soon?' soon':'');el.style.animationDelay=(-i*.55).toFixed(2)+'s';el.title=a.name+(a.soon?' (coming soon)':'');
     if(!a.soon){el.href=a.file;el.dataset.id=a.id}el.tabIndex=-1;el.innerHTML=`<img src="${LOGO[a.id]}" alt="">`;o.appendChild(el)});
+  layoutOrbit();
 }
+/* orbit: icons sit in A–Z order clockwise and glide slowly anticlockwise around the oval ring, evenly spaced (one lap ≈ 4 min, a gentle drift).
+   Pauses while you hover or touch it; stays still (two neat arcs) if the device asks for reduced motion. */
+const ORB={phase:0,last:0,paused:false,raf:0,L:0,tab:null,rx:0,ry:0,W:0,H:0,LAP:240000};
+const ORB_STILL=matchMedia('(prefers-reduced-motion: reduce)');
+function orbitTable(){const o=$('#orbit');if(!o)return false;const W=o.clientWidth,H=o.clientHeight;if(!W||!H)return false;
+  if(W===ORB.W&&H===ORB.H&&ORB.tab)return true;ORB.W=W;ORB.H=H;ORB.rx=W*.40;ORB.ry=H*.38;const N=720,len=[0],pts=[];
+  for(let k=0;k<=N;k++){const t=Math.PI+k/N*2*Math.PI;pts.push([Math.cos(t)*ORB.rx,Math.sin(t)*ORB.ry]);if(k)len.push(len[k-1]+Math.hypot(pts[k][0]-pts[k-1][0],pts[k][1]-pts[k-1][1]))}
+  ORB.tab={pts,len};ORB.L=len[N];return true}
+function orbitPlace(){const o=$('#orbit');if(!o||!orbitTable())return;const els=[...o.querySelectorAll('a')],n=els.length,{pts,len}=ORB.tab,N=pts.length-1;
+  els.forEach((el,i)=>{const d=(((i+.5)/n+ORB.phase)%1)*ORB.L;let lo=1,hi=N;while(lo<hi){const m=(lo+hi)>>1;if(len[m]<d)lo=m+1;else hi=m}
+    const k=Math.max(1,lo),f=(d-len[k-1])/((len[k]-len[k-1])||1),x=pts[k-1][0]+(pts[k][0]-pts[k-1][0])*f,y=pts[k-1][1]+(pts[k][1]-pts[k-1][1])*f;
+    el.style.left=((ORB.W/2+x)/ORB.W*100).toFixed(3)+'%';el.style.top=((ORB.H/2+y)/ORB.H*100).toFixed(3)+'%'})}
+function orbitTick(now){ORB.raf=requestAnimationFrame(orbitTick);if(!ORB.last){ORB.last=now;return}const dt=Math.min(100,now-ORB.last);ORB.last=now;
+  if(ORB.paused||ORB_STILL.matches)return;ORB.phase=(ORB.phase-dt/ORB.LAP+1)%1;orbitPlace()}
+function layoutOrbit(){const o=$('#orbit');if(!o)return;const els=[...o.querySelectorAll('a')],n=els.length;if(!n)return;
+  if(ORB_STILL.matches){cancelAnimationFrame(ORB.raf);ORB.raf=0;o.classList.remove('moving');const top=Math.ceil(n/2),bot=n-top,pos=(k,m)=>m===1?0:-.78+k*1.56/(m-1);
+    els.forEach((el,i)=>{const up=i<top,u=up?pos(i,top):-pos(i-top,bot),y=Math.sqrt(Math.max(0,1-u*u))*(up?-1:1);
+      el.style.left=(50+40*u).toFixed(2)+'%';el.style.top=(50+38*y).toFixed(2)+'%'});return}
+  o.classList.add('moving');ORB.W=0;orbitPlace();if(!ORB.raf){ORB.last=0;ORB.raf=requestAnimationFrame(orbitTick)}
+  if(!o._orbBound){o._orbBound=1;o.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')ORB.paused=true});o.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')ORB.paused=false});
+    o.addEventListener('touchstart',()=>{ORB.paused=true;clearTimeout(ORB.tp);ORB.tp=setTimeout(()=>ORB.paused=false,3500)},{passive:true})}}
+ORB_STILL.addEventListener&&ORB_STILL.addEventListener('change',layoutOrbit);
+addEventListener('resize',()=>{clearTimeout(layoutOrbit.t);layoutOrbit.t=setTimeout(layoutOrbit,120)});
 function renderRecent(){
   const v=visits();const tot=Object.values(v).reduce((s,r)=>s+r.n,0);
   $('#footStat').textContent=tot?`${tot} app launch${tot>1?'es':''} from the Hub`:`${APPS.length} apps ready`;
@@ -856,7 +874,7 @@ const T_ICO={auto:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4
 const mq=matchMedia('(prefers-color-scheme: dark)');
 function theme(){return LS.raw('hub.theme')||'auto'}
 function applyTheme(){const t=theme();const dk=t==='dark'||(t==='auto'&&mq.matches);document.documentElement.classList.toggle('dk',dk);
-  $('#themeIco').innerHTML=T_ICO[t];$('#themeTag').hidden=t!=='auto';$('#themeBtn').title=`Theme: ${t==='auto'?'auto (follows your device)':t}`}
+  $('#themeIco').innerHTML=T_ICO[t==='auto'?(dk?'dark':'light'):t];$('#themeTag').hidden=t!=='auto';$('#themeBtn').title=`Theme: ${t==='auto'?'auto (follows your device)':t}`}
 $('#themeBtn').onclick=()=>{const order=['auto','light','dark'];const n=order[(order.indexOf(theme())+1)%3];try{localStorage.setItem('hub.theme',n)}catch(e){}applyTheme();toast(`Theme: ${n==='auto'?'auto':n}`)};
 mq.addEventListener&&mq.addEventListener('change',applyTheme);
 
