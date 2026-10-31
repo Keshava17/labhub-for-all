@@ -3341,6 +3341,11 @@ html:is(.dk,[data-theme="dark"]) body footer.hfoot .hft-brand :is(.logo,.hft-log
 /* footer logos: same full size as ChemSight's */
 html body footer.hfoot .hft-brand :is(.logo,.hft-logo),html body footer .fbar>img,html body .fbar .fbrand .logo{width:38px!important;height:38px!important;flex:0 0 38px!important}
 html body footer.hfoot .hft-brand .hft-logo svg,html body .fbar .fbrand .logo svg{width:100%!important;height:100%!important}
+/* profile button: always the person icon (name still saved and used in greetings) */
+html :is(#nameBtn,#roleBtn,#profBtn) .pav{display:none!important}
+html :is(#nameBtn,#roleBtn,#profBtn):has(.pav)::after{content:"";display:block;width:18px;height:18px;background:currentColor;
+ -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6'/%3E%3C/svg%3E") center/contain no-repeat;
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6'/%3E%3C/svg%3E") center/contain no-repeat}
 
 html header.top .brand>img{background:#fff!important;padding:3px!important;box-sizing:border-box!important;object-fit:contain!important}
 /* app logos: round glass bubbles with a white ring (like NurseSight) */
