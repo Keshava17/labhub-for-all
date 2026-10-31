@@ -5391,6 +5391,12 @@ html:is(.dk,[data-theme="dark"]) body footer.hfoot .hft-brand :is(.logo,.hft-log
 html body footer.hfoot .hft-brand :is(.logo,.hft-logo),html body footer .fbar>img,html body .fbar .fbrand .logo{width:38px!important;height:38px!important;flex:0 0 38px!important}
 html body footer.hfoot .hft-brand .hft-logo svg,html body .fbar .fbrand .logo svg{width:100%!important;height:100%!important}
 
+/* match CoagSight's header measurements exactly */
+html header.top nav.tabs{height:auto!important;min-height:58px!important;align-items:center!important}
+@media (max-width:760px){html header.top .topin{padding:9px 12px!important;row-gap:8px!important}
+html header.top .topin .brand{gap:8px!important}
+html header.top .topin .brand .logo{width:44px!important;height:44px!important}
+html header.top .topin .brand b{font-size:19px!important;font-weight:700!important;letter-spacing:-.015em!important}}
 html header.top .hbtns .ibtn{width:38px!important;height:38px!important}
 /* marching-microbes strip: computer screens only */
 @media (max-width:760px){html #appfoot .parade{display:none!important}}
