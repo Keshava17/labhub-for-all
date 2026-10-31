@@ -2703,6 +2703,8 @@ html header.top .brand>img{background:#fff!important;padding:3px!important;box-s
 html header.top .brand :is(img,.logo){border-radius:50%!important;overflow:hidden;box-shadow:0 0 0 2.5px rgba(255,255,255,.92),0 4px 12px rgba(0,0,0,.16)!important}
 html:is(.dk,[data-theme="dark"]) header.top .brand :is(img,.logo){box-shadow:0 0 0 2px rgba(255,255,255,.18),0 4px 12px rgba(0,0,0,.35)!important}
 
+/* capsule tall enough for icon + name tabs, same as Periodic Table and CellSight */
+html header.top nav.tabs{height:auto!important;min-height:57px!important;align-items:center!important}
 </style><script id="gs-skin-js">/* Glass capsule skin: icon + name tabs and one smooth "liquid" slide between them */
 (()=>{const nav=document.querySelector('nav.tabs');if(!nav)return;
  const P={home:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/>',
