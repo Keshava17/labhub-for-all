@@ -3368,6 +3368,7 @@ html body>nav.tabs.bb>button[role=tab]:not([aria-selected="true"]){color:var(--i
 html:not(.dk):not([data-theme="dark"]) body>nav.tabs.bb{background:rgba(255,255,255,.93)!important;box-shadow:inset 0 1px 0 #fff,0 10px 26px -8px rgba(20,30,50,.22),0 2px 6px rgba(20,30,50,.06)!important}
 html body>nav.tabs.bb>button[role=tab]{gap:4px!important;font-size:12.5px!important}
 html body>nav.tabs.bb>button[role=tab] svg{width:23px!important;height:23px!important;stroke-width:2.1!important}
+html body>nav.tabs.bb>button[role=tab]{touch-action:manipulation}
 html.bbon body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))!important}
 html.bbon header.top{row-gap:0!important}
 /* phones: exactly 4 tabs per screen, swipe for the rest */
@@ -3454,6 +3455,11 @@ const SHORT={"Calculators": "Calc", "Processing": "Process"};const lbl=bt=>{cons
 const place=()=>{let moved=false;if(mq.matches&&n.parentNode!==document.body){document.body.appendChild(n);n.classList.add('bb');R.classList.add('bbon');names(true);moved=true}
  else if(!mq.matches&&n.parentNode===document.body){home.insertBefore(n,next);n.classList.remove('bb');R.classList.remove('bbon');names(false);moved=true}
  edge();if(moved)requestAnimationFrame(()=>dispatchEvent(new Event('resize')))};
-mq.addEventListener?mq.addEventListener('change',place):mq.addListener(place);addEventListener('resize',edge);addEventListener('load',edge);place()})();</script>
+
+mq.addEventListener?mq.addEventListener('change',place):mq.addListener(place);addEventListener('resize',edge);addEventListener('load',edge);/* tap the tab you are on again (or double-tap any tab) to jump to the top of the page */
+let lastB=null,lastT=0;n.addEventListener('pointerdown',e=>{const bt=e.target.closest('button[role=tab]');if(bt)bt.dataset.was=bt.getAttribute('aria-selected')},{passive:true});
+n.addEventListener('click',e=>{const bt=e.target.closest('button[role=tab]');if(!bt)return;const now=Date.now(),again=bt.dataset.was==='true'||(lastB===bt&&now-lastT<450);lastB=bt;lastT=now;bt.dataset.was='';
+ if(again)setTimeout(()=>{window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});const v=document.querySelector('.view.on,.view.active,main');if(v&&v.scrollTop)v.scrollTo({top:0,behavior:'smooth'})},150);if(again)setTimeout(()=>{if(scrollY>2)window.scrollTo({top:0,behavior:'smooth'})},700)});
+place()})();</script>
 </body>
 </html>
