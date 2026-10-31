@@ -970,6 +970,8 @@ html :is(#nameBtn,#roleBtn,#profBtn):has(.pav)::after{content:"";display:block;w
 html header.top{background:color-mix(in oklab,var(--frame-1,var(--card)) 93%,transparent)!important;-webkit-backdrop-filter:blur(10px) saturate(1.2)!important;backdrop-filter:blur(10px) saturate(1.2)!important;border:1px solid rgba(255,255,255,.95)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 6px 16px -10px rgba(0,0,0,.22)!important}
 html.dk header.top{border-color:rgba(255,255,255,.13)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 6px 16px -10px rgba(0,0,0,.4)!important}
 html.dk .brand .logo{filter:drop-shadow(0 2px 4px rgba(0,0,0,.22))!important}
+/* phones: no footer, same as the apps */
+@media (max-width:760px){html body footer,html body footer[class]{display:none!important}}
 /* sit the header a little lower, like NurseSight */
 html header.top{margin-top:24px!important;top:calc(max(8px,env(safe-area-inset-top,0px)) + 14px)!important}
 </style><script id="gs-skin-js">/* Glass capsule skin: icon + name tabs and one smooth "liquid" slide between them */
