@@ -3175,6 +3175,9 @@ html body footer.hfoot .hft-brand .logo,html body footer.hfoot .hft-brand .hft-l
 html:is(.dk,[data-theme="dark"]) body footer.hfoot .hft-brand :is(.logo,.hft-logo){box-shadow:0 0 0 2px rgba(255,255,255,.16),0 3px 8px rgba(0,0,0,.3)!important}
 /* phones: leave room at the end of each page so the floating Lab Hub button never covers the footer */
 @media (max-width:760px){html body:has(.labhub-home){padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))!important}}
+/* footer logos: same full size as ChemSight's */
+html body footer.hfoot .hft-brand :is(.logo,.hft-logo),html body footer .fbar>img,html body .fbar .fbrand .logo{width:38px!important;height:38px!important;flex:0 0 38px!important}
+html body footer.hfoot .hft-brand .hft-logo svg,html body .fbar .fbrand .logo svg{width:100%!important;height:100%!important}
 
 html header.top .brand>img{background:#fff!important;padding:3px!important;box-sizing:border-box!important;object-fit:contain!important}
 /* app logos: round glass bubbles with a white ring (like NurseSight) */
