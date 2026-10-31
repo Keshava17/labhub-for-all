@@ -3121,5 +3121,49 @@ html.dk .labhub-home{background:rgba(30,41,52,.92);border-color:rgba(255,255,255
 function open(){d.hidden=false;setTimeout(function(){var c=d.querySelector('[data-refclose]');c&&c.focus()},30)}function close(){d.hidden=true;b.focus()}
 b.addEventListener('click',open);d.addEventListener('click',function(e){if(e.target===d||e.target.closest('[data-refclose]'))close()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!d.hidden){e.stopPropagation();close()}},true)})();</script>
-<script>if('serviceWorker' in navigator){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(r=>{const chk=()=>{try{r.update()}catch(e){}};document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});setInterval(chk,30*60e3)}).catch(()=>{})});const had=!!navigator.serviceWorker.controller;let done=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||done)return;done=true;location.reload()})}</script></body>
+<script>if('serviceWorker' in navigator){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(r=>{const chk=()=>{try{r.update()}catch(e){}};document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});setInterval(chk,30*60e3)}).catch(()=>{})});const had=!!navigator.serviceWorker.controller;let done=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||done)return;done=true;location.reload()})}</script><!--gs-skin--><style id="gs-skin">/* ===== Glass capsule skin: shapes and glass only — every colour comes from the app's own palette ===== */
+:root{--gs-shine:inset 0 1px 0 rgba(255,255,255,.75);--gs-shine-s:inset 0 1px 0 rgba(255,255,255,.45);--gs-blur:blur(20px) saturate(170%)}
+html:is(.dk,[data-theme="dark"]){--gs-shine:inset 0 1px 0 rgba(255,255,255,.08);--gs-shine-s:inset 0 1px 0 rgba(255,255,255,.12)}
+/* header: frosted capsule bar in the app's own card colour */
+html header.top{border-radius:28px!important;background:color-mix(in oklab,var(--frame-1,var(--card)) 74%,transparent)!important;box-shadow:var(--gs-shine),0 10px 26px -14px rgba(0,0,0,.25)!important;-webkit-backdrop-filter:var(--gs-blur);backdrop-filter:var(--gs-blur)}
+/* round glass icon buttons */
+html :is(.iconbtn,.themebtn,.ibtn):not(.pbtn){border-radius:999px!important;background:color-mix(in oklab,var(--card) 70%,transparent)!important;box-shadow:var(--gs-shine),0 3px 8px rgba(0,0,0,.08)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+/* tab bars and segmented controls: recessed glass capsule track (selected colours unchanged) */
+html :is(nav.tabs,.seg,.seg2,.grps,.titre,.lvlseg){border-radius:999px!important}
+html nav.tabs{background:color-mix(in oklab,var(--card-2) 70%,transparent)!important;box-shadow:inset 0 1px 3px rgba(0,0,0,.07)!important}
+html :is(nav.tabs,.seg,.seg2,.grps,.titre,.lvlseg) :is(button,.tpill){border-radius:999px!important}
+/* cards and dialogs: frosted glass in their own colours */
+html .card{background:linear-gradient(180deg,color-mix(in oklab,var(--frame-1,var(--card)) 80%,transparent),color-mix(in oklab,var(--frame-2,var(--card-2)) 80%,transparent))!important;box-shadow:var(--gs-shine),0 14px 30px -26px rgba(0,0,0,.45)!important;-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%)}
+html :is(.mcard,.mbox){border-radius:28px!important;background:color-mix(in oklab,var(--frame-1,var(--card)) 82%,transparent)!important;box-shadow:var(--gs-shine),0 30px 60px -30px rgba(0,0,0,.5)!important;-webkit-backdrop-filter:var(--gs-blur);backdrop-filter:var(--gs-blur)}
+/* buttons and chips: capsules with a glossy top shine (colours unchanged) */
+html :is(.btn,.chip,.nmgo,.installbtn,.afoot .go,.mx,.v3x){border-radius:999px!important}
+html :is(.btn,.nmgo,.installbtn,.afoot .go){box-shadow:var(--gs-shine-s),0 4px 12px -6px rgba(0,0,0,.35)!important}
+html .chip{box-shadow:var(--gs-shine-s)!important}
+/* text inputs: capsules */
+html :is(.inp,.fld input,.fld select,.mcard input:not([type=checkbox]):not([type=radio]),.mbox input:not([type=checkbox]):not([type=radio]),input[type=search],input[type=text]:not(.mono)){border-radius:999px!important;padding-left:16px!important;box-shadow:var(--gs-shine)!important}
+/* liquid sliding pill between tabs (same colour as each app's own selected tab) */
+html nav.tabs{position:relative;isolation:isolate}
+html nav.tabs>button[role=tab]{position:relative;z-index:1}
+html nav.tabs>button[role=tab][aria-selected="true"]{background:transparent!important;box-shadow:none!important}
+html nav.tabs .tpill{display:none!important}
+html nav.tabs .gs-ind{position:absolute;z-index:0;left:0;width:0;border-radius:999px;background:var(--ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 4px 12px -5px rgba(0,0,0,.45);pointer-events:none;transition:transform .26s cubic-bezier(.3,1.3,.5,1),width .26s cubic-bezier(.3,1.3,.5,1),opacity .2s}
+@media (prefers-reduced-motion:reduce){html nav.tabs .gs-ind{transition:none}}
+
+html header.top .brand>img{background:#fff!important;padding:3px!important;box-sizing:border-box!important;object-fit:contain!important}
+/* app logos: round glass bubbles with a white ring (like NurseSight) */
+html header.top .brand :is(img,.logo){border-radius:50%!important;overflow:hidden;box-shadow:0 0 0 2.5px rgba(255,255,255,.92),0 4px 12px rgba(0,0,0,.16)!important}
+html:is(.dk,[data-theme="dark"]) header.top .brand :is(img,.logo){box-shadow:0 0 0 2px rgba(255,255,255,.18),0 4px 12px rgba(0,0,0,.35)!important}
+
+</style><script id="gs-skin-js">/* Glass capsule skin: liquid sliding pill for the section tabs */
+(()=>{const nav=document.querySelector('nav.tabs');if(!nav)return;const ind=document.createElement('span');ind.className='gs-ind';ind.setAttribute('aria-hidden','true');nav.prepend(ind);
+ let cur=null;
+ const place=anim=>{const b=nav.querySelector('[role=tab][aria-selected="true"]');if(!b||!b.offsetWidth){ind.style.opacity=0;return}ind.style.opacity=1;
+  const l=b.offsetLeft,w=b.offsetWidth;ind.style.top=b.offsetTop+'px';ind.style.height=b.offsetHeight+'px';
+  if(!anim||!cur||matchMedia('(prefers-reduced-motion: reduce)').matches){ind.style.transition='none';ind.style.transform=`translateX(${l}px)`;ind.style.width=w+'px';ind.offsetWidth;ind.style.transition='';cur=[l,w];return}
+  const [l0,w0]=cur;if(l0===l&&w0===w)return;const L=Math.min(l0,l),R=Math.max(l0+w0,l+w);ind.style.transform=`translateX(${L}px)`;ind.style.width=(R-L)+'px';
+  setTimeout(()=>{ind.style.transform=`translateX(${l}px)`;ind.style.width=w+'px'},110);cur=[l,w]};
+ new MutationObserver(()=>place(true)).observe(nav,{attributes:true,subtree:true,attributeFilter:['aria-selected']});
+ addEventListener('resize',()=>place(false));requestAnimationFrame(()=>place(false));setTimeout(()=>place(false),500);
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>place(false))})();
+</script><!--/gs-skin--></body>
 </html>
