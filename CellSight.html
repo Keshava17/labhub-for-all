@@ -964,7 +964,7 @@ window.__csApply=function(){var m=window.__csMode(),d=m==='auto'?window.__csNigh
       <button role="tab" data-tab="quiz" aria-selected="false" id="tab-quiz">Quiz</button>
     </nav>
     
-    <button class="themebtn" id="roleBtn" type="button" aria-label="Write your name" title="Write your name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.4"/><path d="M2.8 20c.6-3.6 3.2-5.6 6.2-5.6s5.6 2 6.2 5.6"/><circle cx="17" cy="9" r="2.6"/><path d="M16.2 14.5c2.6-.2 4.6 1.5 5.1 4.6"/></svg></button>
+    <button class="themebtn" id="roleBtn" type="button" aria-label="Write your name" title="Write your name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button>
     <button class="themebtn" id="setBtn" type="button" aria-label="References" title="References"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v15H6.5A2.5 2.5 0 0 0 4 20.5 2.5 2.5 0 0 0 6.5 23H19v-5"/><path d="M8 7h7M8 11h5"/></svg></button>
     <button class="themebtn" id="themeBtn" type="button" aria-label="Theme: auto by sunrise and sunset, light, or dark" title="Theme"><span class="tb-auto" aria-hidden="true">A</span><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></button>
   </header>
@@ -5754,6 +5754,26 @@ html .chip{box-shadow:var(--gs-shine-s)!important}
 /* text inputs: capsules (their own padding kept, so search icons stay clear) */
 html :is(.inp,.fld input,.fld select,.mcard input:not([type=checkbox]):not([type=radio]),.mbox input:not([type=checkbox]):not([type=radio]),input[type=search],input[type=text]:not(.mono)){border-radius:999px!important;box-shadow:var(--gs-shine)!important}
 html :is(.inp,.fld input,.mcard input:not([type=checkbox]):not([type=radio]),.mbox input:not([type=checkbox]):not([type=radio])){padding-left:16px!important}
+/* theme button: no "A" badge; Auto mode shows a half-filled circle instead */
+html #themeBtn :is(.tag,.tb-auto,.ab){opacity:0!important;transform:scale(0)!important;pointer-events:none!important}
+html #themeBtn .gs-autoic{display:none}
+html #themeBtn.gs-auto>svg:not(.gs-autoic){display:none!important}
+html #themeBtn.gs-auto .gs-autoic{display:block!important;width:19px!important;height:19px!important}
+html .cathead .tag{padding-top:5px!important;padding-bottom:3px!important}
+/* floating Lab Hub button: round glass bubble so it reads as a button over content */
+html .labhub-home{border-radius:50%!important;width:46px!important;height:46px!important;padding:6px!important;box-sizing:border-box!important;display:grid!important;place-items:center!important;
+ background:color-mix(in oklab,var(--card) 72%,transparent)!important;border:1px solid rgba(255,255,255,.85)!important;
+ box-shadow:var(--gs-shine),0 6px 18px rgba(0,0,0,.18)!important;-webkit-backdrop-filter:var(--gs-blur)!important;backdrop-filter:var(--gs-blur)!important}
+html:is(.dk,[data-theme="dark"]) .labhub-home{border-color:rgba(255,255,255,.14)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 6px 18px rgba(0,0,0,.4)!important}
+html .labhub-home img{width:100%!important;height:100%!important;object-fit:contain;border-radius:50%}
+/* footer app logos: round glass bubbles like the header (Hub footer untouched) */
+html footer :is(.hft-logo,.logo,.fbrand .logo),html footer .fbar>img,html .fbar .fbrand .logo{border-radius:50%!important;overflow:hidden!important;box-shadow:0 0 0 2px rgba(255,255,255,.9),0 3px 8px rgba(0,0,0,.14)!important}
+html:is(.dk,[data-theme="dark"]) footer :is(.hft-logo,.logo,.fbrand .logo),html:is(.dk,[data-theme="dark"]) footer .fbar>img,html:is(.dk,[data-theme="dark"]) .fbar .fbrand .logo{box-shadow:0 0 0 2px rgba(255,255,255,.16),0 3px 8px rgba(0,0,0,.3)!important}
+html footer .fbar>img{background:#fff!important;padding:2px!important;box-sizing:border-box!important;object-fit:contain!important}
+html body footer.hfoot .hft-brand .logo,html body footer.hfoot .hft-brand .hft-logo{border-radius:50%!important;overflow:hidden!important;box-shadow:0 0 0 2px rgba(255,255,255,.9),0 3px 8px rgba(0,0,0,.14)!important}
+html:is(.dk,[data-theme="dark"]) body footer.hfoot .hft-brand :is(.logo,.hft-logo){box-shadow:0 0 0 2px rgba(255,255,255,.16),0 3px 8px rgba(0,0,0,.3)!important}
+/* phones: leave room at the end of each page so the floating Lab Hub button never covers the footer */
+@media (max-width:760px){html body:has(.labhub-home){padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))!important}}
 
 /* app logos: round glass bubbles with a white ring (like NurseSight) */
 html header.top .brand :is(img,.logo){border-radius:50%!important;overflow:hidden;box-shadow:0 0 0 2.5px rgba(255,255,255,.92),0 4px 12px rgba(0,0,0,.16)!important}
@@ -5812,4 +5832,14 @@ html:is(.dk,[data-theme="dark"]) header.top .brand :is(img,.logo){box-shadow:0 0
  new MutationObserver(m=>{if(m.some(x=>x.type==='childList')){deco();if(!ind.isConnected)nav.prepend(ind)}soon(true)}).observe(nav,{attributes:true,subtree:true,childList:true,attributeFilter:['aria-selected']});
  addEventListener('resize',()=>{cur=null;soon(false)});soon(false);setTimeout(()=>{cur=null;place(false)},500);
  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{cur=null;place(false)})})();
+/* theme button: Auto symbol instead of the "A" badge */
+(()=>{const t=document.getElementById('themeBtn');if(!t)return;
+ const AI='<svg class="gs-autoic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" stroke="none"/></svg>';
+ const sync=()=>{if(!t.querySelector('.gs-autoic'))t.insertAdjacentHTML('beforeend',AI);
+  const g=t.querySelector('.tag,.tb-auto,.ab');const auto=!!g&&!g.hidden&&getComputedStyle(g).display!=='none';
+  if(t.classList.contains('gs-auto')!==auto)t.classList.toggle('gs-auto',auto)};
+ let r=0;const soon=()=>{cancelAnimationFrame(r);r=requestAnimationFrame(sync)};
+ new MutationObserver(soon).observe(t,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','style']});
+ new MutationObserver(soon).observe(document.documentElement,{attributes:true,attributeFilter:['class','data-theme']});
+ t.addEventListener('click',()=>setTimeout(sync,60));sync()})();
 </script><!--/gs-skin--></body></html>
