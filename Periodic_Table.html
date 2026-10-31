@@ -2227,6 +2227,15 @@ html header.top .brand .logo .lg-z{top:8px!important;right:10px!important}
 html header.top .brand .logo .lg-bar{left:9px!important;top:12px!important;bottom:12px!important}
 html header.top .brand .logo .lg-s{margin:7px 0 0 6px!important}
 
+/* tab capsule: fade the edges like the other apps, keep tabs off the border */
+html nav.tabs{--fl:0px;--fr:0px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--fl),#000 calc(100% - var(--fr)),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 var(--fl),#000 calc(100% - var(--fr)),transparent 100%);scroll-padding-inline:4px}
+html nav.tabs>button[role=tab]:last-of-type{margin-right:8px!important}
+/* crisp header glass, same as Lab Hub */
+html header.top{background:color-mix(in oklab,var(--frame-1,var(--card)) 93%,transparent)!important;-webkit-backdrop-filter:blur(10px) saturate(1.2)!important;backdrop-filter:blur(10px) saturate(1.2)!important;border:1px solid rgba(255,255,255,.95)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 6px 16px -10px rgba(0,0,0,.22)!important}
+html:is(.dk,[data-theme="dark"]) header.top{border-color:rgba(255,255,255,.13)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 6px 16px -10px rgba(0,0,0,.4)!important}
+/* sit the header a little lower, like NurseSight (same as Lab Hub) */
+html header.top{margin-top:24px!important;top:calc(max(8px,env(safe-area-inset-top,0px)) + 14px)!important}
+@media (max-width:640px){html header.top{top:0!important}}
 </style><script id="gs-skin-js">/* Glass capsule skin: icon + name tabs and one smooth "liquid" slide between them */
 (()=>{const nav=document.querySelector('nav.tabs');if(!nav)return;
  const P={home:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/>',
@@ -2290,4 +2299,5 @@ html header.top .brand .logo .lg-s{margin:7px 0 0 6px!important}
  new MutationObserver(soon).observe(t,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','style']});
  new MutationObserver(soon).observe(document.documentElement,{attributes:true,attributeFilter:['class','data-theme']});
  t.addEventListener('click',()=>setTimeout(sync,60));sync()})();
-</script><!--/gs-skin--></body></html>
+</script><!--/gs-skin--><script>/* tab capsule edge fade */(function(){const t=document.querySelector('nav.tabs');if(!t)return;const u=()=>{const m=t.scrollWidth-t.clientWidth;t.style.setProperty('--fl',t.scrollLeft>2?'28px':'0px');t.style.setProperty('--fr',t.scrollLeft<m-2?'28px':'0px')};t.addEventListener('scroll',u,{passive:true});addEventListener('resize',u);addEventListener('load',u);u()})();</script>
+</body></html>
