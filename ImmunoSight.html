@@ -2597,6 +2597,15 @@ html:is(.dk,[data-theme="dark"]) header.top .brand :is(img,.logo){box-shadow:0 0
 html header.top nav.tabs{height:auto!important;min-height:57px!important;align-items:center!important}
 /* space after the last tab so it does not touch the capsule end */
 html nav.tabs>button[role=tab]:last-of-type{margin-right:8px!important}
+/* selected tab tinted in the app colour on every screen size (phones already have it in the bottom bar) */
+html nav.tabs:not(.bb) .gs-ind{background:color-mix(in oklab,var(--accent) 15%,transparent)!important;box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--accent) 32%,transparent),inset 0 1px 0 rgba(255,255,255,.18)!important}
+html:is(.dk,[data-theme="dark"]) nav.tabs:not(.bb) .gs-ind{background:color-mix(in oklab,var(--accent) 17%,transparent)!important;box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--accent) 30%,transparent),inset 0 1px 0 rgba(255,255,255,.06)!important}
+/* phones held upright: show the Quick quiz on the home page (like MicroSight) */
+@media (max-width:760px) and (orientation:portrait){
+html body .home .explore{display:block!important;margin-top:4px}
+html body .home .explore .xf,html body .home .explore .xc{display:none!important}
+html body .home .explore #hq{display:block!important;width:100%!important;grid-column:auto!important}
+}
 /* NurseSight-style tabs on phones: floating glass bar at the bottom, tinted selected tab */
 @media (max-width:760px){
 html body>nav.tabs.bb{position:fixed!important;left:var(--bbL,16px)!important;right:var(--bbL,16px)!important;bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;top:auto!important;z-index:52!important;margin:0!important;width:auto!important;height:auto!important;min-height:0!important;order:0!important;flex:none!important;padding:6px!important;background:color-mix(in oklab,var(--frame-1,var(--card)) 95%,transparent)!important;-webkit-backdrop-filter:blur(16px) saturate(1.3)!important;backdrop-filter:blur(16px) saturate(1.3)!important;border:1px solid rgba(255,255,255,.9)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 10px 28px -10px rgba(0,0,0,.35)!important}

@@ -528,6 +528,7 @@ nav.tabs,.mlist{scrollbar-width:none}nav.tabs::-webkit-scrollbar,.mlist::-webkit
       <div class="hside">
         <aside class="hroles" id="homeRoles" aria-label="Order of draw"></aside>
         <div class="hcod-w" id="homeCod"></div>
+        <div class="hqz-w" id="homeQzW"></div>
         <div class="hqc" id="homeQcW"><div class="hgh">QC watch</div><div class="qcfun" id="homeQc"></div></div>
       </div>
     </div>
@@ -1711,6 +1712,18 @@ function placeBubbles(st){const S=st.getBoundingClientRect();if(S.width<40)retur
       const sc=out*1000+hit*3+(c.d==='up'?0:c.d==='dn'?30:80)+c.k*10;if(!best||sc<best.sc)best={...c,sc}});
     bub.classList.add('auto');['below','side-l','side-r'].forEach(c=>bub.classList.remove(c));if(best.d==='dn')bub.classList.add('below');if(best.d==='rt')bub.classList.add('side-r');if(best.d==='lt')bub.classList.add('side-l');
     Object.assign(bub.style,{left:(best.x-sr.left)+'px',top:(best.y-sr.top)+'px',right:'auto',bottom:'auto'});bub.style.setProperty('--ax',Math.min(Math.max(me.cx-best.x,12),bw-12)+'px')})}
+
+/* ---------- phone home: quick quiz ---------- */
+const HQZ={s:0,t:0};
+function hqzMix(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function hqzShow(){const w=$('#homeQzW');if(!w)return;clearTimeout(HQZ.t);
+ const pool=QBANK.filter(q=>q&&q.q&&q.o&&q.o.length===4&&q.q.length<=120&&q.o.every(x=>String(x).length<=44));if(!pool.length)return;
+ const c=pool[Math.floor(Math.random()*pool.length)],ord=hqzMix([0,1,2,3]),ans=ord.indexOf(c.a);
+ w.innerHTML=`<div class="hqz" id="hqz"><div class="hqzh"><b>Quick quiz</b><span class="qs">streak <em>${HQZ.s}</em></span></div><div class="hqzq">${esc(c.q)}</div><div class="hqzo">${ord.map((k,i)=>`<button type="button" data-hq="${i}">${esc(c.o[k])}</button>`).join('')}</div></div>`;
+ const q=$('#hqz');w.querySelectorAll('[data-hq]').forEach(b=>b.onclick=()=>{if(q.dataset.lock)return;q.dataset.lock=1;const i=+b.dataset.hq;
+  w.querySelectorAll('[data-hq]').forEach(x=>{if(+x.dataset.hq===ans)x.classList.add('ok')});
+  if(i===ans)HQZ.s++;else{b.classList.add('no');HQZ.s=0}w.querySelector('.qs em').textContent=HQZ.s;
+  HQZ.t=setTimeout(()=>{q.classList.add('fade');setTimeout(hqzShow,250)},1800)})}
 function renderHome(){const st=$('#view-home .hstage');
   if(!st.dataset.ok){[['tt','Spin me before you test!',0,''],['cu','Read me at 505\u00a0nm',3,''],['fl','Mix gently,\u00a0no bubbles',6,'below'],['gl','I’m glucose.\u00a0Sweet!',9,''],['io','Don’t haemolyse me!',12,'below']].forEach(([k,t,d,c])=>{const sp=st.querySelector('.'+k);sp.innerHTML=TOON[k];const b=document.createElement('span');b.className='bub';b.style.setProperty('--d',d+'s');b.textContent=t;if(c)b.classList.add(c);sp.appendChild(b)});st.dataset.ok=1;placeBubbles(st);try{new ResizeObserver(()=>placeBubbles(st)).observe(st)}catch(e){addEventListener('resize',()=>placeBubbles(st))}try{document.fonts&&document.fonts.ready.then(()=>placeBubbles(st))}catch(e){}
     const kinds=['hex','na','k','cup','cl','drop','k','meter','na','scope'],sz={hex:42,na:44,cl:44,k:48,cup:34,meter:36,scope:42,drop:30};$('#ftrack').innerHTML=kinds.map((k,i)=>`<span class="fc" style="--i:${i};--s:${sz[k]}px;--bd:${(1.3+(i%3)*.35).toFixed(2)}s">${FTOON[k]}</span>`).join('');
@@ -1726,7 +1739,7 @@ function renderHome(){const st=$('#view-home .hstage');
   $('#homeCod').innerHTML=`<div class="hcod"><div class="hgh">Test of the hour</div><button class="cod" type="button" data-ot="${t.id}" style="--el:${pv(t.p)}"><span class="cth">${esc(t.ab)}</span><span><span class="lv">${esc(PN[t.p])}</span><b>${esc(t.nm)}</b><small>${esc(t.pe)}</small></span></button></div>
    <div class="hcod"><div class="hgh">Case of the day</div><button class="cod" type="button" data-oc="${c.id}" style="--el:${pv(c.p)}"><span class="cth">?</span><span><span class="lv">${esc(PN[c.p])}</span><b>${esc(c.nm)}</b><small>${esc(c.hx.slice(0,96))}…</small></span></button></div>`;
   $('#homeCod [data-ot]').onclick=e=>showTab('tests',e.currentTarget.dataset.ot);
-  $('#homeCod [data-oc]').onclick=e=>{showTab('cases');openCase(e.currentTarget.dataset.oc)}}
+  $('#homeCod [data-oc]').onclick=e=>{showTab('cases');openCase(e.currentTarget.dataset.oc)};hqzShow()}
 
 /* ---------- test atlas ---------- */
 let curTest='glu';
@@ -2692,6 +2705,25 @@ html:is(.dk,[data-theme="dark"]) header.top .brand :is(img,.logo){box-shadow:0 0
 
 /* space after the last tab so it does not touch the capsule end */
 html nav.tabs>button[role=tab]:last-of-type{margin-right:8px!important}
+/* selected tab tinted in the app colour on every screen size (phones already have it in the bottom bar) */
+html nav.tabs:not(.bb) .gs-ind{background:color-mix(in oklab,var(--accent) 15%,transparent)!important;box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--accent) 32%,transparent),inset 0 1px 0 rgba(255,255,255,.18)!important}
+html:is(.dk,[data-theme="dark"]) nav.tabs:not(.bb) .gs-ind{background:color-mix(in oklab,var(--accent) 17%,transparent)!important;box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--accent) 30%,transparent),inset 0 1px 0 rgba(255,255,255,.06)!important}
+/* phones held upright: Quick quiz on the home page (like MicroSight) */
+#homeQzW{display:none}
+@media (max-width:760px) and (orientation:portrait){
+html #view-home #homeQzW{display:block;order:5}
+.hqz{border:1px solid var(--line);border-radius:16px;padding:12px;background:var(--card);transition:opacity .25s}
+.hqz.fade{opacity:.25}
+.hqzh{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.hqzh b{font-size:15px;color:var(--head)}
+.hqzh .qs{margin-left:auto;font:600 11px var(--f-mono);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.hqzh .qs em{font-style:normal;font-weight:800;font-size:14px;color:var(--head);margin-left:4px}
+.hqzq{font-weight:700;font-size:14px;line-height:1.35;color:var(--head);margin-bottom:10px}
+.hqzo{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.hqzo button{border:1px solid var(--line-2);background:var(--card-2);border-radius:10px;padding:7px 8px;font-family:inherit;font-weight:600;font-size:12.5px;line-height:1.25;color:var(--ink);text-align:left;min-height:42px;cursor:pointer;overflow-wrap:break-word}
+.hqzo button.ok{background:color-mix(in srgb,#2e9d5b 22%,var(--card));border-color:#2e9d5b}
+.hqzo button.no{background:color-mix(in srgb,#d6304b 18%,var(--card));border-color:#d6304b}
+}
 /* NurseSight-style tabs on phones: floating glass bar at the bottom, tinted selected tab */
 @media (max-width:760px){
 html body>nav.tabs.bb{position:fixed!important;left:var(--bbL,16px)!important;right:var(--bbL,16px)!important;bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;top:auto!important;z-index:52!important;margin:0!important;width:auto!important;height:auto!important;min-height:0!important;order:0!important;flex:none!important;padding:6px!important;background:color-mix(in oklab,var(--frame-1,var(--card)) 95%,transparent)!important;-webkit-backdrop-filter:blur(16px) saturate(1.3)!important;backdrop-filter:blur(16px) saturate(1.3)!important;border:1px solid rgba(255,255,255,.9)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 10px 28px -10px rgba(0,0,0,.35)!important}

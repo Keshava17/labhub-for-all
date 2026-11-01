@@ -982,6 +982,7 @@ window.__csApply=function(){var m=window.__csMode(),d=m==='auto'?window.__csNigh
       </div>
       <div class="hside">
         <div class="hcod-w" id="homeCod"></div>
+        <div class="hqz-w" id="homeQzW"></div>
         <div class="hqc" id="homeQcW"><div class="hgh">Diff count</div><div class="qcfun" id="homeQc"></div></div>
       </div>
     </div>
@@ -5523,9 +5524,23 @@ placeBubbles(st);try{new ResizeObserver(()=>placeBubbles(st)).observe(st)}catch(
   $('#homeGo').innerHTML=`<div class="hgh">Explore</div>`+go.map((k,i)=>`<button class="hgo" type="button" data-hgo="${k}" style="animation-delay:${(.2+i*.08).toFixed(2)}s"><span class="ge">${GOINFO[k][2]}</span><b>${GOINFO[k][0]}</b><small>${GOINFO[k][1]}</small><i>›</i></button>`).join('');
   $('#homeGo').querySelectorAll('[data-hgo]').forEach(b=>b.onclick=()=>showTab(b.dataset.hgo));updateProfileBtn();
   document.querySelectorAll('.hfoot .fc').forEach(s=>{if(!s.firstChild)s.innerHTML=TOON[s.dataset.fc]});const _shareApp=()=>{const u=location.href.split('#')[0],d={title:'CellSight',text:'CellSight: microscopy atlas for medical learners',url:u};if(navigator.share)navigator.share(d).catch(()=>{});else copyText(u,'Link copied')};
-  const c=cellOfDay();$('#homeCod').innerHTML=`<div class="hgh">Cell of the day</div><button class="cod" type="button" data-open="${c.id}" style="--cat:var(--k-${c.c})"><span class="cth">${drawField(c,{uid:'cod',thumb:true}).svg}</span><span><span class="lv">${esc(SYSN[c.sys])} · ${esc(CATN[c.c])}</span><b>${esc(c.nm)}</b><small>${esc((c.sm||c.t).slice(0,110))}</small></span></button>`;bindOpen()}
+  const c=cellOfDay();$('#homeCod').innerHTML=`<div class="hgh">Cell of the day</div><button class="cod" type="button" data-open="${c.id}" style="--cat:var(--k-${c.c})"><span class="cth">${drawField(c,{uid:'cod',thumb:true}).svg}</span><span><span class="lv">${esc(SYSN[c.sys])} · ${esc(CATN[c.c])}</span><b>${esc(c.nm)}</b><small>${esc((c.sm||c.t).slice(0,110))}</small></span></button>`;bindOpen();hqzShow()}
 
 
+
+/* ---------- phone home: quick quiz (name the cell) ---------- */
+const HQZ={s:0,n:0,t:0};
+function hqzMix(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function hqzShow(){const w=$('#homeQzW');if(!w)return;clearTimeout(HQZ.t);
+ const pool=CELLS.filter(c=>c&&c.id&&c.nm&&['wbc','imm','lym','bmE','bmM','bmX'].includes(c.c));/* white cells and marrow cells only: easy to tell apart in a small picture */if(pool.length<4)return;
+ const c=pool[Math.floor(Math.random()*pool.length)];
+ let same=pool.filter(x=>x!==c&&x.sys===c.sys&&x.nm!==c.nm);if(same.length<3)same=pool.filter(x=>x!==c&&x.nm!==c.nm);
+ const opts=hqzMix([c,...hqzMix(same).slice(0,3)]),ans=opts.indexOf(c);HQZ.n++;
+ w.innerHTML=`<div class="hgh">Quick quiz</div><div class="hqz" id="hqz"><div class="hqzh"><b>Which cell is this?</b><span class="qs">streak <em>${HQZ.s}</em></span></div><div class="hqzb"><span class="cth">${drawField(c,{uid:'hqz'+HQZ.n,thumb:true}).svg}</span><div class="hqzo">${opts.map((x,i)=>`<button type="button" data-hq="${i}">${esc(x.nm)}</button>`).join('')}</div></div></div>`;
+ const q=$('#hqz');w.querySelectorAll('[data-hq]').forEach(b=>b.onclick=()=>{if(q.dataset.lock)return;q.dataset.lock=1;const i=+b.dataset.hq;
+  w.querySelectorAll('[data-hq]').forEach(x=>{if(+x.dataset.hq===ans)x.classList.add('ok')});
+  if(i===ans)HQZ.s++;else{b.classList.add('no');HQZ.s=0}w.querySelector('.qs em').textContent=HQZ.s;
+  HQZ.t=setTimeout(()=>{q.classList.add('fade');setTimeout(hqzShow,250)},1700)})}
 /* ---------- cartoon differential-count chart on the home page ---------- */
 const DC={raf:0,last:0,t:0,st:'',sc:0},DCT=13,DCX=[52,102,152,202,252],DCB=124;
 const DCK=[{n:'Neut',v:'60%',h:64,c:'#b79ae0',s:'#7d5cc0'},{n:'Lym',v:'30%',h:46,c:'#7a64d4',s:'#4b36a6'},{n:'Mono',v:'6%',h:20,c:'#9fb4ea',s:'#5f7fd0'},{n:'Eos',v:'3%',h:15,c:'#ff9d70',s:'#d9622f'},{n:'Baso',v:'1%',h:9,c:'#5a45a8',s:'#34267a'}];
@@ -5790,6 +5805,30 @@ html:is(.dk,[data-theme="dark"]) header.top .brand :is(img,.logo){box-shadow:0 0
 /* tab capsule: fade the edges like the other apps, keep tabs off the border */
 html nav.tabs{--fl:0px;--fr:0px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--fl),#000 calc(100% - var(--fr)),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 var(--fl),#000 calc(100% - var(--fr)),transparent 100%);scroll-padding-inline:4px}
 html nav.tabs>button[role=tab]:last-of-type{margin-right:8px!important}
+/* phones held upright: show Cell of the day and a Quick quiz on the home page (like MicroSight) */
+#homeQzW{display:none}
+@media (max-width:760px) and (orientation:portrait){
+html #view-home .hcod-w{display:block!important;order:4}
+html #view-home #homeQzW{display:block;order:5}
+html #view-home .hcod-w .cod{flex-direction:row!important;align-items:center!important}
+html #view-home .hcod-w .cod .cth{width:64px!important;height:64px!important;flex:0 0 auto!important}
+.hqz{border:1px solid var(--line);border-radius:16px;padding:12px;background:var(--card);transition:opacity .25s}
+.hqz.fade{opacity:.25}
+.hqzh{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.hqzh b{font-size:15px;color:var(--head)}
+.hqzh .qs{margin-left:auto;font:600 11px var(--f-mono);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.hqzh .qs em{font-style:normal;font-weight:800;font-size:14px;color:var(--head);margin-left:4px}
+.hqzb{display:flex;flex-direction:column;gap:10px;align-items:stretch}
+.hqzb .cth{width:104px;height:104px;flex:0 0 auto;border-radius:50%;overflow:hidden;align-self:center}
+.hqzb .cth svg{width:100%;height:100%}
+.hqzo{flex:1 1 auto;min-width:0;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.hqzo button{border:1px solid var(--line-2);background:var(--card-2);border-radius:10px;padding:7px 8px;font:600 12.5px/1.2 var(--f-body,inherit);color:var(--ink);text-align:center;min-height:42px;cursor:pointer;overflow-wrap:break-word;hyphens:auto}
+.hqzo button.ok{background:color-mix(in srgb,#2e9d5b 22%,var(--card));border-color:#2e9d5b}
+.hqzo button.no{background:color-mix(in srgb,#d6304b 18%,var(--card));border-color:#d6304b}
+}
+/* selected tab tinted in the app colour on every screen size (phones already have it in the bottom bar) */
+html nav.tabs:not(.bb) .gs-ind{background:color-mix(in oklab,var(--accent) 15%,transparent)!important;box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--accent) 32%,transparent),inset 0 1px 0 rgba(255,255,255,.18)!important}
+html:is(.dk,[data-theme="dark"]) nav.tabs:not(.bb) .gs-ind{background:color-mix(in oklab,var(--accent) 17%,transparent)!important;box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--accent) 30%,transparent),inset 0 1px 0 rgba(255,255,255,.06)!important}
 /* NurseSight-style tabs on phones: floating glass bar at the bottom, tinted selected tab */
 @media (max-width:760px){
 html body>nav.tabs.bb{position:fixed!important;left:var(--bbL,16px)!important;right:var(--bbL,16px)!important;bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;top:auto!important;z-index:52!important;margin:0!important;width:auto!important;height:auto!important;min-height:0!important;order:0!important;flex:none!important;padding:6px!important;background:color-mix(in oklab,var(--frame-1,var(--card)) 95%,transparent)!important;-webkit-backdrop-filter:blur(16px) saturate(1.3)!important;backdrop-filter:blur(16px) saturate(1.3)!important;border:1px solid rgba(255,255,255,.9)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 10px 28px -10px rgba(0,0,0,.35)!important}
