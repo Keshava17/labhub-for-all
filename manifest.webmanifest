@@ -1,7 +1,7 @@
 {
   "name": "Lab Hub",
   "short_name": "Lab Hub",
-  "description": "CellSight, ChemSight, MicroSight, ImmunoSight, Periodic Table, GeneSight and HistoSight in one app.",
+  "description": "AnatomySight, CellSight, ChemSight, CoagSight, GeneSight, HistoSight, ImmunoSight, MicroSight and Periodic Table in one app.",
   "id": "./",
   "start_url": "./index.html",
   "scope": "./",
