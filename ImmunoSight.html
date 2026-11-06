@@ -11,7 +11,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ImmunoSight">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>ImmunoSight</title>
 <meta name="description" content="ImmunoSight: an immunology learning app with antibodies, ELISA, ANA and ANCA patterns, protein electrophoresis, complement, hypersensitivity, immunodeficiencies, cases and quizzes.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect x=%222%22 y=%222%22 width=%2296%22 height=%2296%22 rx=%2222%22 fill=%22%23fff%22/%3E%3Cg stroke=%22%232f8f8a%22 stroke-width=%229%22 stroke-linecap=%22round%22 fill=%22none%22%3E%3Cpath d=%22M50 84V52%22/%3E%3Cpath d=%22M50 52L30 30%22/%3E%3Cpath d=%22M50 52L70 30%22/%3E%3C/g%3E%3Cg stroke=%22%23e08a3c%22 stroke-width=%225%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M33 40L24 50%22/%3E%3Cpath d=%22M67 40L76 50%22/%3E%3C/g%3E%3Ccircle cx=%2227%22 cy=%2225%22 r=%227%22 fill=%22%23e0598a%22/%3E%3Ccircle cx=%2273%22 cy=%2225%22 r=%227%22 fill=%22%23e0598a%22/%3E%3C/svg%3E">
@@ -631,7 +631,7 @@ body[data-page="home"] .fnotes{display:none}
 }
 @media (max-width:1100px) and (pointer:coarse) and (orientation:landscape){.home .lhide{display:none!important}.home{align-items:stretch!important}.home>div{display:flex!important;flex-direction:column}.home .hero{height:auto!important;flex:1 1 auto}}
 </style>
-</head>
+<style id="nozoom-fix">html,body{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}input,select,textarea{font-size:16px!important}</style><script id="nozoom-fix-js">(function(){var p=function(e){e.preventDefault()};["gesturestart","gesturechange","gestureend"].forEach(function(n){document.addEventListener(n,p,{passive:false})});})();</script></head>
 <body>
 <div class="wrap">
   <header class="top">
